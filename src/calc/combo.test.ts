@@ -111,3 +111,16 @@ test('현상수배 동료 추천: 참전 2명을 장착 서브 전체에서 고�
   const viaSub6 = score(bossWorth(s, undefined, custom, undefined, 6000, { main: ids[0], subs: [ids[1], ids[6], ids[2], ids[3], ids[4], ids[5]] })) // 캡틴(서브 6)을 둘째로 참전
   expect(recommendCompanions(s, undefined as never, custom, s.presets.relic[0].id, 6000).s).toBeGreaterThanOrEqual(viaSub6 - 1e-12)
 }, 60000)
+
+test('오차 범위: 시작 위상별 결과의 최소~최대가 평균 판정을 감쌈', async () => {
+  const { bossWorth } = await import('./worth')
+  const { spread, score } = await import('./combo')
+  const s = emptyStore()
+  ;(s.presets.stats[0].data as StatsData).attack = 1e9
+  ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [{ id: 114010, auto: true }]
+  const w = bossWorth(s, '32-15')
+  const p = spread(s, '32-15', undefined, s.presets.relic[0].id, undefined, w, 4)!.phase!
+  expect(p[0]).toBeLessThan(p[1])
+  expect(score(w)).toBeGreaterThanOrEqual(p[0])
+  expect(score(w)).toBeLessThanOrEqual(p[1])
+}, 60000)

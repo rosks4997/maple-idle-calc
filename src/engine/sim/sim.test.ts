@@ -45,6 +45,13 @@ test('simulateAvg: 시작 위상별 결과의 평균, 묶음 재계산도 같은
   expect(simTotal(a.groups, base.stats, base.target) / a.total).toBeCloseTo(1, 6)
 })
 
+test('simulateAvg + rng: 판마다 시작 위상을 굴림 (0ms만 돌던 것)', () => {
+  const rng = () => 0.99 // 위상 [0, 500] 중 500
+  const t = (p: number) => simulate({ ...base, rng, phaseMs: p }).total
+  expect(t(0)).not.toBeCloseTo(t(500), -2)
+  expect(simulateAvg({ ...base, rng }, [0, 500]).total).toBe(t(500))
+})
+
 test('현상수배 뿔피리: 동료가 겹친 동안 재발동 없이 한 번만 (지속 +20% → 41~42초 겹침)', () => {
   const wolf = { ...base, durationMs: 120000, companion: { id: 'viper:legendary', level: 5, at: 6000, next: [{ id: 'bishop:legendary', level: 5 }], gapMs: 35000 } }
   const run = (horn: boolean) => simulate({ ...wolf, relic: { summonMul: 1.2, ...(horn ? { horn: { self: 10, comp: 10 } } : {}) } }).hitLog.filter(h => h[2] === 0 && h[0] > 41500 && h[0] < 42000)

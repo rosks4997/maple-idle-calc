@@ -368,7 +368,8 @@ export function simulate(inp: SimInput): SimResult {
  * ponytail: 평균 지연 375ms만큼 살짝 낮게 나옴 (실제 반응 지연과 비슷해 둠)
  */
 export function simulateAvg(inp: SimInput, phases = [0, 250, 500, 750]): SimResult {
-  if (inp.rng) return simulate(inp)
+  // 굴릴 때는 판마다 시작 위상도 하나 뽑음 (0ms만 돌려서 오차 범위가 평균보다 늘 위에 있던 것)
+  if (inp.rng) return simulate({ ...inp, phaseMs: phases[Math.floor(inp.rng() * phases.length)] })
   const rs = phases.map(p => simulate({ ...inp, phaseMs: p })), n = rs.length, r0 = rs[0]
   const avg = (xs: number[][]) => xs[0].map((_, i) => xs.reduce((s, x) => s + (x[i] ?? 0), 0) / n)
   const by = new Map<string, number>()

@@ -13,6 +13,7 @@ import { Button, Card, Select, Thumb, gradeStyle, useIcons } from './ui'
 import { powerOf } from '../calc/worth'
 
 const SetupDetail = lazy(() => import('./SetupDetail'))
+const StatSync = lazy(() => import('../tabs/setup/StatSync')) // 장비 자료가 커서 따로
 const COMPS = new Map((companionData as { id: string; name: string; grade: string }[]).map(c => [c.id, c]))
 const RELIC = new Map((relicData as { id: string; name: string; grade: string }[]).map(r => [r.id, r]))
 const GRADE = ['노말', '레어', '에픽', '유니크', '레전드리', '미스틱'] // Grade1~6 (어빌리티·장비 잠재 공통)
@@ -76,6 +77,8 @@ export default function MySetup({ store, update, go, compact = false }: Props) {
 
   return (
     <div className="setup">
+      {/* 장비·어빌·용사의 힘을 바꾸면 여기서 바로 스탯 반영 (캐릭터 탭까지 안 가도 되게, 사용자 요청) */}
+      <Suspense fallback={null}><StatSync store={store} update={update} presetId={stats.id} onlyPending /></Suspense>
       <Card title={`${D.name} Lv.${store.profile.level}`} sub={`챕터 ${store.profile.chapter}-${store.profile.stage ?? 1}`}
         actions={<Button size="sm" variant="ghost" aria-label="캐릭터 정보 고치기" onClick={() => go('캐릭터')}>고치기</Button>}>
         <div className="setup-body">

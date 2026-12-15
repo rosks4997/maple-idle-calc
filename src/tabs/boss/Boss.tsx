@@ -116,8 +116,9 @@ export default function Boss({ store, update, goStats }: Props) {
     {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
   const vd = verdict(bw)
   // score 단위 → 화면 (score: 클리어면 2 - 초/1000, 아니면 깎은 비율, 허수아비는 총 피해)
-  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${pctOf(v)}`
+  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${pctOf(1 - v)} 남음`
   const spRange = ([lo, hi]: readonly [number, number]) => {
+    if (bossHp && hi <= 1) return `HP ${pctOf(1 - hi)} ~ ${pctOf(1 - lo)} 남음` // score는 깎은 비율 → 남은 HP로
     const [a, b] = lo > 1 ? [hi, lo] : [lo, hi] // 클리어 시간은 빠른 쪽부터
     return spText(a) === spText(b) ? spText(a) : `${spText(a)} ~ ${spText(b)}`
   }
@@ -162,6 +163,8 @@ export default function Boss({ store, update, goStats }: Props) {
             </div>
             <small className="hint">기준: {findPreset(store, 'stats', activeId(store, 'stats')).name} 스탯 · 스킬 {findPreset(store, 'skill', activeId(store, 'skill')).name} · MP {mpOn ? '반영' : '무한'}
               {summonAt != null && <><br />동료 소환 {summonTimes}</>}</small>
+            {/* 크확 100% 이상이면 크리 운은 없음. 최소~최대 데미지 운은 수천 타 평균이라 무시 (ponytail: 계산 안 함) */}
+            {sp && <small className="hint">오차 범위 · 확률 운 (파이널 어택·동료 발동·시작 타이밍, 40판 중 10~90%): {spRange(sp.luck)}{sp.phase ? ` · 시작 타이밍: ${spRange(sp.phase)}` : ''}{sp.timing ? ` · 동료 소환 ±4초: ${spRange(sp.timing)}` : ''}</small>}
             {/* 클리어하려면: 접어 둠 (판정에 '딜 더 필요'가 이미 있어서). 하나만 올린다면 얼마나 */}
             {!clear && needs.length > 0 && <Fold title={`클리어하려면 · 딜 ×${(effHp / sim.total).toFixed(2)}, 하나만 올린다면`}>
               <div className={exStale ? 'stack stale' : 'stack'} style={{ gap: 6 }} aria-busy={exStale}>
@@ -190,9 +193,6 @@ export default function Boss({ store, update, goStats }: Props) {
             <div className="kv"><span>실투력</span><b>{powerText(real)}</b></div>
             <div className="kv"><span>뻥 비율</span><b>{real ? `×${(power / real).toFixed(2)}` : '—'}</b></div>
           </div>
-          {sp && <small className="hint">
-            오차 범위 · 확률 운 (파이널 어택·동료 발동, 40판 중 10~90%): {spRange(sp.luck)}{sp.timing ? ` · 동료 소환 ±4초: ${spRange(sp.timing)}` : ''}
-          </small>}
           {sim.mp && <small className={sim.mp.short != null ? 'notice' : 'hint'}>
             MP {sim.mp.short != null ? <>부족 · <b>{(sim.mp.short / 1000).toFixed(1)}초</b>부터{sim.mp.waitMs ? ` · 기본 공격 못 하고 기다림 ${(sim.mp.waitMs / 1000).toFixed(1)}초` : ''}</> : `충분 · 최저 ${Math.round(sim.mp.min).toLocaleString()}`}
             {' '}· 물약 {sim.mp.potions}회{mpGain && <> · MP 무한이면 {mpGain.free >= 0.01 ? `+${mpGain.free.toFixed(2)}%` : '차이 없음'}{mpGain.up != null && ` · 물약 다음 레벨이면 ${mpGain.up >= 0.01 ? `+${mpGain.up.toFixed(2)}%` : '차이 없음'}`}{mpGain.needMax && <> · <b>최대 MP {mpGain.needMax.toLocaleString()}이면 부족 없음</b></>}{mpGain.auto && <> · <b>자동 사용 {mpGain.auto.a}% 미만으로 바꾸면 +{mpGain.auto.g.toFixed(2)}%</b></>}</>}

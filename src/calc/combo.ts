@@ -25,7 +25,7 @@ export function needMul(w: W): number | null {
   for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m }
   return hi
 }
-/** 오차 범위: 확률(파이널 어택·동료 발동·동료 FireRatio 선택)을 n판 굴린 10~90% 구간, 소환 시점 ±2·4초의 최소~최대 (점수 단위, score와 같음) */
+/** 오차 범위: 확률(파이널 어택·동료 발동·동료 FireRatio 선택·시작 위상)을 n판 굴린 10~90% 구간, 시작 위상(0·250·500·750ms)별 최소~최대, 소환 시점 ±2·4초의 최소~최대 (점수 단위, score와 같음) */
 export function spread(store: StoreData, stage: string, custom: CustomTarget | undefined, relicPresetId: string, summonAt: number | undefined, w: W, n = 40) {
   if (!w.sim) return null
   const of = (sim: NonNullable<W['sim']>) => score({ ...w, sim })
@@ -36,7 +36,8 @@ export function spread(store: StoreData, stage: string, custom: CustomTarget | u
   const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 0 // 길드는 동료 첫 준비 전엔 못 부름 (bestSummon과 같은 하한, Codex 2차 ⑦)
   const timing = at == null || !w.main ? null : [-4000, -2000, 2000, 4000].filter(d => at + d >= first)
     .map(d => score(bossWorth(store, stage, custom, relicPresetId, at + d))).concat(score(w))
-  return { luck: [luck[Math.floor(n * 0.1)], luck[Math.ceil(n * 0.9) - 1]] as const, timing: timing && [Math.min(...timing), Math.max(...timing)] as const }
+  const phase = (w.sim.phaseLogs ?? []).map(h => of({ ...w.sim!, hitLog: h, phaseLogs: [h], total: h.reduce((t, x) => t + x[1], 0) }))
+  return { luck: [luck[Math.floor(n * 0.1)], luck[Math.ceil(n * 0.9) - 1]] as const, phase: phase.length ? [Math.min(...phase), Math.max(...phase)] as const : null, timing: timing && [Math.min(...timing), Math.max(...timing)] as const }
 }
 /** 추천 동료 소환 시점: 6초부터 2초 간격으로 다 돌려 보고 가장 빨리 잡는/많이 깎는 시점 (메인 동료 없으면 at null) */
 export function bestSummon(store: StoreData, stage: string | undefined, custom: CustomTarget | undefined, relicPresetId?: string, ov?: Override) {

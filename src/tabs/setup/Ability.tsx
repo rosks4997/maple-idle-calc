@@ -7,6 +7,7 @@ import { ABILITY_LINES, activeId, findPreset, type AbilityLine, type AbilityPres
 import { Card, Field, NumberInput, Select, gradeStyle, ko } from '../../app/ui'
 import { bossWorth } from '../../calc/worth'
 import HeroPower from './HeroPower'
+import StatSync from './StatSync'
 
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void }
 
@@ -70,6 +71,7 @@ export default function Ability({ store, update }: Props) {
 
   return (
     <>
+      <StatSync store={store} update={update} presetId={activeId(store, 'stats')} onlyPending />
       <Card title="어빌리티" sub={`가치 = ${m.boss.stage} 보스전 딜 증가 (캐릭터 탭 활성 스탯 기준)`}>
         <div className="stack">
           <PresetBar kind="ability" store={store} selected={preset} onSelect={setPresetId} update={update} />
