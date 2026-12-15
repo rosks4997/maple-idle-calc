@@ -43,7 +43,8 @@ export default function Boss({ store, update, goStats }: Props) {
   const [view, setView] = useState<'추천' | '분석'>('추천')
   const [planRaw, setPlan] = useState<(Plan & { key: string }) | 'busy' | null>(null)
   const icons = useIcons()
-  const [dummy, setDummy] = useState<CustomTarget>({ defense: 10000, timeMs: 60000, ccImmune: false, summonAt: 6000 })
+  const dummy: CustomTarget = store.settings.dummy ?? { defense: 10000, timeMs: 60000, ccImmune: false, summonAt: 6000 } // 설정에 둬서 유지
+  const setDummy = (v: CustomTarget) => update(d => { d.settings.dummy = v })
   const isDummy = content === 'dummy'
   // 유물 프리셋: 기본은 스탯 프리셋에 연결된 것. 보스마다 다른 유물을 비교할 때 바꿈 (보호막 보스엔 불타는 용암 등)
   const [relicId, setRelicId] = useState(() => activeId(store, 'relic'))
@@ -51,7 +52,8 @@ export default function Boss({ store, update, goStats }: Props) {
   const [summonPick, setSummonPick] = useState<number | null>(null)
   // 길드 콘텐츠: 방어·시간은 콘텐츠 자료로 (worth.ts·engine/guild.ts)
   const guild = content === 'guildBoss' ? 'boss' as const : content === 'wolf' ? 'wolf' as const : undefined
-  const [wolfLv, setWolfLv] = useState(1)
+  const wolfLv = store.settings.wolfLv ?? 1 // 설정에 둬서 프리셋을 바꿔 탭이 다시 열려도·새로 고쳐도 유지
+  const setWolfLv = (v: number) => update(d => { d.settings.wolfLv = v })
   const custom = isDummy ? dummy : guild ? { defense: 0, timeMs: GUILD[guild].timeMs, ccImmune: true, summonAt: GUILD[guild].firstReadyMs, guild, level: wolfLv } : undefined
   const ck = JSON.stringify(custom)
   const job = store.profile.job ?? DEFAULT_JOB
