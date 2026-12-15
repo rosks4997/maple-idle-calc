@@ -22,6 +22,20 @@ function Pot({ title, pot }: { title: string; pot?: GearPot }) {
   return <Sec title={`${title} · ${g}`} grade={g}>{lines.map((l, i) => <div key={i} className="kv"><span>{label(l!.stat)}</span><b>{show(l!.stat, l!.value)}</b></div>)}</Sec>
 }
 
+/** 홈(PC) 내 세팅: 장비 잠재·에디셔널과 장착 유물 잠재를 옵션별로 합산 (부위마다 눌러 보지 않아도 한눈에) */
+export function PotSums({ store, relics }: { store: StoreData; relics: (string | null)[] }) {
+  const sum = (m: Map<string, number>, k: string, v: number) => m.set(k, (m.get(k) ?? 0) + v)
+  const gear = new Map<string, number>(), rel = new Map<string, number>()
+  for (const s of Object.values(store.gear ?? {})) for (const p of [s.pot, s.add]) for (const l of p?.lines ?? []) if (l) sum(gear, l.stat, l.value)
+  const unit = new Map<string, string>()
+  for (const id of relics) for (const l of (id && store.inventory.relics[id]?.potentials) || []) if (l) { sum(rel, l.stat, l.value); unit.set(l.stat, l.unit) }
+  const rows = (m: Map<string, number>, f: (k: string, v: number) => [string, string]) => [...m].map(([k, v]) => [k, ...f(k, v)]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n, t]) => <span key={k} className="pot-tag">{n}<b>{t}</b></span>) // 줄마다 늘어놓으면 혼자 길어져서 태그로
+  return <>
+    {gear.size > 0 && <><h4>장비 잠재·에디셔널 합</h4><div className="pot-tags">{rows(gear, (k, v) => [label(k), show(k, v)])}</div></>}
+    {rel.size > 0 && <><h4>장착 유물 잠재 합</h4><div className="pot-tags">{rows(rel, (k, v) => [k, `${+v.toFixed(2)}${unit.get(k) ?? ''}`])}</div></>}
+  </>
+}
+
 export default function SetupDetail({ store, pick, img }: { store: StoreData; pick: Pick; img?: string }) {
   if (pick.kind === 'gear') {
     const g = gearOf(store, activeId(store, 'gear'))[pick.part] ?? {}

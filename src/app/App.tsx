@@ -153,7 +153,7 @@ export default function App() {
   const tryRun = (fn: () => void) => { try { fn() } catch (err) { alert((err as Error).message) } }
 
   return (
-    <div className="app">
+    <div className={tab === '홈' ? 'app home' : 'app'}>{/* 홈은 내 세팅을 본문에 크게 → 오른쪽 열 숨김 */}
       {/* PC: 세 열 = 메뉴(화면 높이 고정: 제목·메뉴·백업) | 본문 | 내 세팅(스크롤 따라옴). 폰: 위 제목 줄(따라오지 않음) + 하단 메뉴, 내 세팅은 홈 카드. 부제 자리에 동기화 상태 */}
       <div className="rail">
         <header className="app-header">

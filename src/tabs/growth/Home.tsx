@@ -30,10 +30,12 @@ export default function Home({ store, update, go, openBackup, startGuide }: { st
   )
 
   return (
-    <div className="stack one">{/* 카드가 적어 PC 2단에 흘리면 왼쪽이 비어 보임 → 한 단 */}
+    <div className="home-grid one">{/* PC: 왼쪽 내 세팅 크게(오른쪽 열 대신), 오른쪽 판정. 폰: 한 단 */}
+      <div className="pc-only"><MySetup store={store} update={update} go={go} wide /></div>
+      <div className="stack">
       <Summary store={store} onOpen={() => go('보스')} onEmpty={() => go('캐릭터')} noNext /> {/* 진행도는 아래 목표 보스 카드에 */}
 
-      <div className="pc-hide"><MySetup store={store} update={update} go={go} compact /></div>{/* PC는 왼쪽 열에 */}
+      <div className="pc-hide"><MySetup store={store} update={update} go={go} compact /></div>{/* PC는 왼쪽 단에 크게 */}
 
       {/* 도전 전 체크: 판정 + 직접 칠 때 주의할 것 (소환 시각·70초 경계). 옵션 효율은 성장 추천 탭에 */}
       <Card title={`목표 보스 ${h?.stage ?? targetStage(store)}`} sub="직접 도전하기 전에 볼 것"
@@ -54,6 +56,7 @@ export default function Home({ store, update, go, openBackup, startGuide }: { st
           </div>
         </div>}
       </Card>
+      </div>
     </div>
   )
 }

@@ -464,6 +464,9 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 /* ── 내 세팅 (MySetup): PC는 왼쪽 열(페이지와 같이 스크롤), 폰은 홈 카드. 배치는 Codex 설계안 ── */
 .side { display: none; }
 .main, .setup { min-width: 0; }
+.pc-only { display: none; }
+.pane > .one { column-span: all; } /* 홈: PC 2단 흘림 대신 자체 배치 (home-grid) */
+.home-grid { display: grid; gap: var(--sp-4); }
 .setup .card-head { align-items: center; flex-wrap: nowrap; }
 .setup .card-head > :first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .setup .card-sub { margin-top: var(--sp-1); }
@@ -511,11 +514,16 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 .setup-companions .setup-empty::before { width: min(100%, 40px); }
 .setup-relics .setup-empty::before { width: min(100%, 40px); }
 /* 장비: 테두리 = 잠재 등급(Thumb grade), 오른쪽 아래 점 = 에디셔널 등급 */
-.setup-add { position: absolute; right: 4px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); border: 2px solid var(--surface); pointer-events: none; }
+.setup-dot.pot { bottom: 15px; } /* 잠재 위, 에디셔널 아래 */
+.setup-dot { position: absolute; right: 4px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); border: 2px solid var(--surface); pointer-events: none; }
 /* 내 세팅 팝오버: 누른 아이콘 옆 (MySetup이 top·left를 넣음). 가운데 모달·어두운 배경 없음 */
 .setup-pop { position: fixed; inset: auto; margin: 0; box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
 .setup-pop::backdrop { background: none; }
 /* 팝오버 내용 (SetupDetail.tsx): 머리 + 묶음(제목 · 이름 | 값). 등급 묶음은 제목·왼쪽 줄이 등급 색 */
+.pot-sums > h4 { margin: var(--sp-2) 0 0; font-size: .8rem; font-weight: 700; color: var(--text-dim); }
+.pot-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pot-tag { display: inline-flex; gap: 4px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); font-size: .78rem; white-space: nowrap; }
+.pot-tag > b { color: var(--text); }
 .sd { display: grid; gap: 10px; font-size: .85rem; }
 .sd-head { display: flex; align-items: center; gap: 10px; }
 .sd-head > div { display: grid; gap: 2px; min-width: 0; }
@@ -531,8 +539,7 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 /* 동료 레벨·유물 각성: 아이콘 아래 작은 글씨 (아이콘을 가리지 않게) */
 .setup-companions, .setup-relics { align-items: start; }
 .setup-cap { display: block; margin-top: 2px; font-size: .68rem; line-height: 1.2; font-weight: 700; font-style: normal; color: var(--text-2); white-space: nowrap; }
-.setup-main::after { content: "★"; position: absolute; top: -3px; right: 0; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--accent); color: var(--accent-ink); font-size: .65rem; line-height: 1; pointer-events: none; }
+.setup-main { margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
 .setup-abilities { display: grid; gap: var(--sp-1); }
 .setup-abilities .kv { align-items: center; min-width: 0; gap: var(--sp-2); font-size: .87rem; line-height: 1.55; }
 .setup-abilities .kv > span { display: flex; flex: 1 1 auto; align-items: center; gap: var(--sp-2); min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
@@ -557,6 +564,16 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
   .rail, .main, .side { grid-row: 1; }
   .side { display: block; min-width: 0; margin-top: var(--sp-3); position: sticky; top: var(--side-top, var(--sp-3)); } /* 스크롤 따라옴. 화면보다 길면 아래 끝이 보이게 위로 올려 붙음 (App.tsx --side-top) */
   .pc-hide { display: none !important; }
+  .pc-only { display: block; }
+  .app.home { grid-template-columns: 72px minmax(0, 1fr); }
+  .app.home .side { display: none; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-4); align-items: start; }
+  .setup.wide .setup-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
+  .setup.wide .setup-sec { align-content: start; }
+  .setup.wide .setup-empty::before { width: min(100%, 47px); } /* 아이콘 1.3배(MySetup z)에 맞춤 */
+  .setup.wide :is(.setup-companions, .setup-relics) .setup-empty::before { width: min(100%, 52px); }
+  .setup.wide .setup-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .setup.wide .setup-primary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .setup-details > .fold { min-height: 40px; }
   .setup-head { min-height: 36px; }
   .setup-icons > button, .setup-relics > span { min-height: 44px; }
@@ -566,7 +583,6 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
   .pane { display: block; columns: 2; column-gap: var(--sp-4); }
   .pane > * { break-inside: avoid; margin-bottom: var(--sp-4); }
   /* 보스: 왼쪽 보스 시뮬·수치, 오른쪽 하위 탭 + 추천/분석 (흘리지 않고 단 고정) */
-  .pane > .one { column-span: all; max-width: 760px; } /* 홈: 카드 2~3장이라 한 단 */
   .pane > .split { column-span: all; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
 }
 
