@@ -67,4 +67,6 @@ export function Sequence({ sim, name, base }: { sim: SimResult; name: (sid: numb
   )
 }
 /** 비율 표시: 1 미만은 %, 100 이상은 배 */
+/** 남은 HP: 소수 한 자리 (사용자 지정) */
+export const hpPct = (r: number) => `${(r * 100).toFixed(1)}%`
 export const pctOf = (r: number) => r >= 100 ? `${Math.round(r).toLocaleString()}배` : `${(r * 100).toFixed(r < 0.1 ? 1 : 0)}%`

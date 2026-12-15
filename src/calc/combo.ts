@@ -40,11 +40,16 @@ export function spread(store: StoreData, stage: string, custom: CustomTarget | u
   return { luck: [luck[Math.floor(n * 0.1)], luck[Math.ceil(n * 0.9) - 1]] as const, phase: phase.length ? [Math.min(...phase), Math.max(...phase)] as const : null, timing: timing && [Math.min(...timing), Math.max(...timing)] as const }
 }
 /** 추천 동료 소환 시점: 6초부터 2초 간격으로 다 돌려 보고 가장 빨리 잡는/많이 깎는 시점 (메인 동료 없으면 at null) */
+/**
+ * 소환 후보를 2초 격자에서 100ms(1틱) 늦춤: 같은 틱이면 동료 스탯 복사가 유물 타이머(육각 중첩)보다 먼저라 (B14)
+ * 40.0초 소환은 1중첩, 40.1초는 2중첩을 계승. 사람은 중첩이 뜬 걸 보고 부르므로 뒤쪽이 실제에 가까움 (2026-12-15 사용자 실측 13% ↔ 40.1초 12.9%)
+ */
+export const SUMMON_LAG = 100
 export function bestSummon(store: StoreData, stage: string | undefined, custom: CustomTarget | undefined, relicPresetId?: string, ov?: Override) {
   const T = bossWorth(store, stage, custom).timeMs // 길드 보스는 사망 보너스까지 (custom.timeMs = 기본 50초, Codex 점검 ⑤)
   let best: { at: number | null; w: W; s: number } | null = null
   const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000 // 길드: 동료 첫 준비(토벌 12초)부터
-  for (let at = first; at < T - 2000; at += 2000) {
+  for (let at = first + SUMMON_LAG; at < T - 2000; at += 2000) {
     const w = bossWorth(store, stage, custom, relicPresetId, at, ov)
     if (!w.sim?.events.some(e => e[1] === -1)) return { at: null, w, s: score(w) } // 메인 동료 없음
     const s = score(w)
@@ -96,7 +101,7 @@ export interface Combo { ov: Override; w: W; s: number; at?: number | null }
 function autoAt(store: StoreData, stage: string, custom: CustomTarget | undefined, relicPresetId: string, ov: Override, T: number): Combo {
   const at = (t: number) => { const w = bossWorth(store, stage, custom, relicPresetId, t, ov); return { ov, w, s: score(w), at: t } }
   const pick = (ts: number[]) => ts.map(at).reduce((a, b) => b.s > a.s ? b : a)
-  const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000
+  const first = (custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000) + SUMMON_LAG
   const coarse = pick(Array.from({ length: Math.max(1, Math.ceil((T - first - 2000) / 6000)) }, (_, i) => first + i * 6000))
   return pick([-4000, -2000, 0, 2000, 4000].map(d => coarse.at + d).filter(t => t >= first && t < T - 2000))
 }

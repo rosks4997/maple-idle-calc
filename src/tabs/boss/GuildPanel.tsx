@@ -3,7 +3,7 @@ import { GUILD, GUILD_SKILLS, NOBLESSE, guildBossRun, orbText, wolfBest, wolfBes
 import { activeId, findPreset, type StatsData, type StoreData } from '../../state/store'
 import { Field, Fold, NumberInput, Select } from '../../app/ui'
 import { GUILD_OFF, type bossWorth } from '../../calc/worth'
-import { big, pctOf } from './SimCharts'
+import { big, hpPct } from './SimCharts'
 
 type W = ReturnType<typeof bossWorth>
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; bw: W; kind: GuildKind; level: number; setLevel: (v: number) => void }
@@ -55,7 +55,7 @@ export default function GuildPanel({ store, update, bw, kind, level, setLevel }:
       </Select>
     </Field>
     <div className={v.kill != null ? 'notice ok' : 'notice'} style={{ fontSize: '1.05rem' }}>
-      <b>{v.kill != null ? `클리어 · 약 ${Math.ceil(v.kill)}초` : `실패 · HP ${pctOf(1 - v.done)} 남음`}</b>
+      <b>{v.kill != null ? `클리어 · 약 ${Math.ceil(v.kill)}초` : `실패 · HP ${hpPct(1 - v.done)} 남음`}</b>
       <small> (제한 {GUILD.wolf.timeMs / 1000}초 · HP {big(hp)} · 방어 {def.toLocaleString()} · 회피 {eva})</small>
     </div>
     <small className="hint">추천 구슬 (2 · 37 · 72초): <b>{orbText(v.orbs)}</b></small>

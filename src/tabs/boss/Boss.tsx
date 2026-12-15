@@ -4,7 +4,7 @@ import type { Move } from '../../engine/sim/bossPlan'
 import type { Plan } from '../../calc/optimize'
 import { calc, useCalc } from '../../calc/useCalc'
 import { jobLevel } from '../../engine/sim/skillLevel'
-import { needMul, verdict } from '../../calc/combo'
+import { needMul, SUMMON_LAG, verdict } from '../../calc/combo'
 import { GUILD } from '../../engine/growth/guild'
 import GuildPanel from './GuildPanel'
 import { activeId, findPreset, selectStats, relicsOffOf, SKILL_SLOTS, JUMP_MS, type SkillPreset, type StatsData, type StoreData } from '../../state/store'
@@ -13,7 +13,7 @@ import { powerText } from '../../engine/growth/combatPower'
 import { bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
 import BossPattern from './BossPattern'
 import ComboCard from './ComboCard'
-import { DpsChart, Sequence, big, pctOf } from './SimCharts'
+import { DpsChart, Sequence, big, hpPct, pctOf } from './SimCharts'
 import { activesOf } from '../setup/Skills'
 import { DEFAULT_JOB, MOVE_ONLY, VERIFIED, jobData } from '../../engine/sim/jobData'
 
@@ -116,9 +116,9 @@ export default function Boss({ store, update, goStats }: Props) {
     {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
   const vd = verdict(bw)
   // score 단위 → 화면 (score: 클리어면 2 - 초/1000, 아니면 깎은 비율, 허수아비는 총 피해)
-  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${pctOf(1 - v)} 남음`
+  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${hpPct(1 - v)} 남음`
   const spRange = ([lo, hi]: readonly [number, number]) => {
-    if (bossHp && hi <= 1) return `HP ${pctOf(1 - hi)} ~ ${pctOf(1 - lo)} 남음` // score는 깎은 비율 → 남은 HP로
+    if (bossHp && hi <= 1) return `HP ${hpPct(1 - hi)} ~ ${hpPct(1 - lo)} 남음` // score는 깎은 비율 → 남은 HP로
     const [a, b] = lo > 1 ? [hi, lo] : [lo, hi] // 클리어 시간은 빠른 쪽부터
     return spText(a) === spText(b) ? spText(a) : `${spText(a)} ~ ${spText(b)}`
   }
@@ -128,7 +128,7 @@ export default function Boss({ store, update, goStats }: Props) {
     const [lo, hi] = sp.luck
     if (lo > 1) return ` (${Math.ceil((2 - hi) * 1000)}~${Math.ceil((2 - lo) * 1000)}초)`
     if (hi > 1) return ' (운 따라 실패)'
-    return ` (${pctOf(1 - hi)}~${pctOf(1 - lo)})`
+    return ` (${hpPct(1 - hi)}~${hpPct(1 - lo)})`
   })()
   // 전투력(스탯창 그대로) vs 실투력(보스 딜에 상관없는 항목 뺀 같은 식)
   const sd = findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data
@@ -163,7 +163,7 @@ export default function Boss({ store, update, goStats }: Props) {
             {/* 판정: 대표 숫자 하나를 크게, 나머지는 줄 맞춘 보조 정보 */}
             <div className="verdict" data-ok={clear || undefined}>
               <span>{clear ? '클리어 예상' : '실패 예상'}</span>
-              <b>{clear ? `약 ${kt}초` : `HP ${pctOf(1 - (vd?.done ?? 0))} 남음`}{luckNote && <small className="hint">{luckNote}</small>}</b>
+              <b>{clear ? `약 ${kt}초` : `HP ${hpPct(1 - (vd?.done ?? 0))} 남음`}{luckNote && <small className="hint">{luckNote}</small>}</b>
               <div className="summary-bar"><i style={{ width: `${Math.min(100, (vd?.done ?? 0) * 100)}%` }} /></div>
               <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
               {clear ? <div className="kv"><span>딜 여유</span><b>{pctOf(sim.total / effHp - 1)}</b></div>
@@ -212,7 +212,7 @@ export default function Boss({ store, update, goStats }: Props) {
               {bestAt != null && <Field label="동료 소환">
                 <Select value={summonPick ?? ''} onChange={e => setSummonPick(e.target.value ? +e.target.value : null)}>
                   <option value="">추천 · {bestAt / 1000}초</option>
-                  {Array.from({ length: Math.floor((bw.timeMs - (custom?.summonAt ?? 6000)) / 2000) }, (_, i) => (custom?.summonAt ?? 6000) + i * 2000).map(t => <option key={t} value={t}>{t / 1000}초</option>)}
+                  {Array.from({ length: Math.floor((bw.timeMs - (custom?.summonAt ?? 6000)) / 2000) }, (_, i) => (custom?.summonAt ?? 6000) + SUMMON_LAG + i * 2000).map(t => <option key={t} value={t}>{t / 1000}초</option>)}
                 </Select>
               </Field>}
               {ex?.subDelays && <small className="hint">현상수배 서브 동료: 준비되면(앞 동료 소환 35초 뒤) {ex.subDelays.map((d, i) => `서브 ${i + 1} ${d ? `${d / 1000}초 늦게` : '바로'}`).join(' · ')} 부르는 게 가장 좋아요</small>}

@@ -7,7 +7,7 @@ import Summary from '../../app/Summary'
 import { Bars, Button, Card } from '../../app/ui'
 import { useCalc } from '../../calc/useCalc'
 import { targetStage } from '../../calc/worth'
-import { pctOf } from '../boss/SimCharts'
+import { hpPct, pctOf } from '../boss/SimCharts'
 
 import type { Go } from '../../app/navigation'
 
@@ -51,7 +51,7 @@ export default function Home({ store, update, go, openBackup, startGuide }: { st
         {!h ? <p className="hint" style={{ minHeight: 260 }}>계산 중…</p> : <div className={stale ? 'stack stale' : 'stack'} aria-busy={stale}>
           <div className="verdict" data-ok={h.kill != null || undefined}>
             <span>{h.kill != null ? '클리어 예상' : '실패 예상'}</span>
-            <b>{h.kill != null ? `약 ${Math.ceil(h.kill)}초` : `HP ${pctOf(1 - h.done)} 남음`}</b>
+            <b>{h.kill != null ? `약 ${Math.ceil(h.kill)}초` : `HP ${hpPct(1 - h.done)} 남음`}</b>
             <div className="summary-bar"><i style={{ width: `${Math.min(100, h.done * 100)}%` }} /></div>
             {h.need != null && <div className="kv"><span>딜 더 필요</span><b>+{pctOf(h.need)}</b></div>}
           </div>

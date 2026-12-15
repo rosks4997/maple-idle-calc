@@ -1,5 +1,5 @@
 import type { StoreData } from '../state/store'
-import { pctOf } from '../tabs/boss/SimCharts'
+import { hpPct } from '../tabs/boss/SimCharts'
 import { useCalc } from '../calc/useCalc'
 
 /** 모든 탭 위: 지금 세팅의 핵심 결과 (깰 수 있는 최고 챕터 보스, 그 다음 보스 진행도). 누르면 보스 탭 (스탯이 없으면 캐릭터 탭) */
@@ -14,7 +14,7 @@ export default function Summary({ store, onOpen, onEmpty, noNext }: { store: Sto
       <span>최고 클리어 예상{stale && ' · 다시 계산 중'}</span>
       <b>{r.best ?? '없음'}</b>
       {r.next && !noNext && <>
-        <span className="summary-next">다음 {r.next} · HP {pctOf(1 - r.done)} 남음</span>
+        <span className="summary-next">다음 {r.next} · HP {hpPct(1 - r.done)} 남음</span>
         <i className="summary-bar"><i style={{ width: `${Math.min(100, r.done * 100)}%` }} /></i>
       </>}
     </button>

@@ -124,3 +124,15 @@ test('오차 범위: 시작 위상별 결과의 최소~최대가 평균 판정�
   expect(score(w)).toBeGreaterThanOrEqual(p[0])
   expect(score(w)).toBeLessThanOrEqual(p[1])
 }, 60000)
+
+test('동료 소환 추천: 2초 격자에서 100ms 늦춘 시점 (같은 틱 육각 중첩 놓침 방지)', async () => {
+  const { bestSummon, SUMMON_LAG } = await import('./combo')
+  const s = emptyStore()
+  ;(s.presets.stats[0].data as StatsData).attack = 1e9
+  ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [{ id: 114010, auto: true }]
+  ;(s.presets.companion[0].data as { main: string }).main = 'viper:legendary'
+  s.inventory.companions = { 'viper:legendary': 1 } as never
+  const at = bestSummon(s, '32-15', undefined, s.presets.relic[0].id).at
+  expect(at).not.toBeNull()
+  expect(at! % 1000).toBe(SUMMON_LAG)
+}, 120000)

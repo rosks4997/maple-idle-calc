@@ -8,7 +8,7 @@ import { activeId, findPreset, type StatsData, type StoreData } from '../../stat
 import { Bars, Button, Card, Field, Select } from '../../app/ui'
 import { GROWTH_STEPS as STEPS, bossWorth, targetStage } from '../../calc/worth'
 import type { Go } from '../../app/navigation'
-import { pctOf } from '../boss/SimCharts'
+import { hpPct } from '../boss/SimCharts'
 
 
 export default function Growth({ store, update, go }: { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; go: Go }) {
@@ -37,7 +37,7 @@ export default function Growth({ store, update, go }: { store: StoreData; update
             </Select>
           </Field>
           <div className={kill ? 'notice ok' : 'notice'}>
-            <b>{kill ? `클리어 예상 · 약 ${Math.ceil(vd!.kill!)}초` : `HP ${pctOf(1 - (vd?.done ?? 0))} 남음`}</b>
+            <b>{kill ? `클리어 예상 · 약 ${Math.ceil(vd!.kill!)}초` : `HP ${hpPct(1 - (vd?.done ?? 0))} 남음`}</b>
             <small> (동료 소환 기본 시점 기준. 추천 시점·필요량은 보스 탭)</small>
           </div>
           {miss > 0 && <div className="notice">명중 부족: 보스 회피 {boss.evasion}, 빗나갈 확률 {(miss * 100).toFixed(1)}% — 명중부터</div>}
