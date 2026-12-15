@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import bosses from '../../../data/stage-bosses.json'
 import type { Move } from '../../engine/sim/bossPlan'
 import type { Plan } from '../../calc/optimize'
@@ -63,7 +63,11 @@ export default function Boss({ store, update, goStats }: Props) {
   const plan = planRaw && planRaw !== 'busy' && planRaw.key !== planKey ? null : planRaw
   // 무거운 부분(추천 소환 시점·오차 범위·MP 차이·최고 챕터·칸별 기여·필요량)은 워커에서 (src/calc/calc.ts bossExtras). 끝날 때까지 이전 결과
   const { res: ex, stale: exStale, err: exErr } = useCalc('boss', { store, stage, custom, relicId, summonPick, job }, [store, stage, ck, relicId, summonPick])
-  const bestAt = ex?.bestAt
+  // 새로고침 직후 워커가 끝나기 전엔 지난번 추천 소환 시점(이 기기 저장)으로 먼저 계산 → 21%→12.9%로 튀던 것. 입력이 같으면 결과도 같음
+  const atKey = `bestAt|${stage}|${ck}`
+  const bestAt = ex?.bestAt ?? (Number(localStorage.getItem(atKey)) || undefined)
+  useEffect(() => { if (ex && !exStale && ex.bestAt != null) localStorage.setItem(atKey, String(ex.bestAt)) }, [ex, exStale, atKey])
+  const busy = exStale && summonPick == null // 추천 소환 시점을 다시 찾는 중
   const summonAt = summonPick ?? bestAt ?? undefined
   // 현상수배: 워커가 찾은 서브 동료별 늦게 부르기를 붙여서 계산 (보스 계산 입력엔 안 넣음 — 넣으면 다시 계산이 돌아서)
   const subKey = JSON.stringify(ex?.subDelays ?? null)
@@ -161,8 +165,8 @@ export default function Boss({ store, update, goStats }: Props) {
               </Select>
             </Field>
             {/* 판정: 대표 숫자 하나를 크게, 나머지는 줄 맞춘 보조 정보 */}
-            <div className="verdict" data-ok={clear || undefined}>
-              <span>{clear ? '클리어 예상' : '실패 예상'}</span>
+            <div className={busy ? 'verdict stale' : 'verdict'} data-ok={clear || undefined} aria-busy={busy}>
+              <span>{clear ? '클리어 예상' : '실패 예상'}{busy && ' · 계산 중…'}</span>
               <b>{clear ? `약 ${kt}초` : `HP ${hpPct(1 - (vd?.done ?? 0))} 남음`}{luckNote && <small className="hint">{luckNote}</small>}</b>
               <div className="summary-bar"><i style={{ width: `${Math.min(100, (vd?.done ?? 0) * 100)}%` }} /></div>
               <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
