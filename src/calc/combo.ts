@@ -33,7 +33,8 @@ export function spread(store: StoreData, stage: string, custom: CustomTarget | u
   const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 } // ponytail: 고정 시드 → 같은 입력이면 같은 범위
   const luck = Array.from({ length: n }, () => of(w.run(w.stats, 0, w.slots, w.tgt, rng))).sort((a, b) => a - b)
   const at = summonAt ?? custom?.summonAt
-  const timing = at == null || !w.main ? null : [-4000, -2000, 2000, 4000].filter(d => at + d >= 0)
+  const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 0 // 길드는 동료 첫 준비 전엔 못 부름 (bestSummon과 같은 하한, Codex 2차 ⑦)
+  const timing = at == null || !w.main ? null : [-4000, -2000, 2000, 4000].filter(d => at + d >= first)
     .map(d => score(bossWorth(store, stage, custom, relicPresetId, at + d))).concat(score(w))
   return { luck: [luck[Math.floor(n * 0.1)], luck[Math.ceil(n * 0.9) - 1]] as const, timing: timing && [Math.min(...timing), Math.max(...timing)] as const }
 }
@@ -203,8 +204,13 @@ export function recommendCompanions(store: StoreData, stage: string, custom: Cus
     }
     return subs.join() === c.ov.subs!.join() ? c : evalOv({ main: c.ov.main, subs })
   }
-  // 현상수배: 서브 1이 먼저 참전 → 서브 1·2 순서도 바꿔 봄 (Codex 점검 ⑥)
-  const swap = (x: Combo) => { const s = x.ov.subs!; return custom?.guild === 'wolf' && s.length > 1 ? [x, evalOv({ main: x.ov.main, subs: [s[1], s[0], ...s.slice(2)] })] : [x] }
+  // 현상수배: 장착 서브 중 앞 두 명만 차례로 참전(나머지는 장착 스탯만) → 참전 2명·순서를 장착 서브 전체에서 고름 (서브 1·2만 바꾸던 것, Codex 점검 ⑥·2차 ②)
+  // ponytail: 서브 n명이면 후보마다 n(n−1)번. 장착 칸이 늘어 느려지면 상위 후보에만
+  const swap = (x: Combo) => {
+    const s = x.ov.subs!
+    if (custom?.guild !== 'wolf' || s.length < 2) return [x]
+    return s.flatMap((a, i) => s.flatMap((b, j) => i === j ? [] : [i === 0 && j === 1 ? x : evalOv({ main: x.ov.main, subs: [a, b, ...s.filter((_, k) => k !== i && k !== j)] })]))
+  }
   best = [...climbed, best].map(upgrade).flatMap(swap).map(fine).reduce((a, b) => better(b, a) ? b : a)
   return best
 }

@@ -82,7 +82,8 @@ export function expectedHit(s: Stats, t: Target, kind: HitKind, curve?: AvoidCur
     * (1 + pct(s.finalDamage)) * hit
 }
 
-const CAPS: Partial<Record<keyof Stats, number>> = { piercePower: 100, attackSpeed: 150 }
+// 쿨감 %도 체감 누적 (상한 100, docs/calc-notes.md 누적 방식 · guild-content.md 마스터리 81: 20% + 10% = 28%)
+const CAPS: Partial<Record<keyof Stats, number>> = { piercePower: 100, attackSpeed: 150, coolPct: 100 }
 
 /** 옵션 한 줄 종류: 스탯 키(합산) + 공격력 % 줄 + 주스탯 % 줄. */
 export type OptionKey = keyof Stats | 'attackPctLine' | 'mainStatPctLine' | 'attackFlatLine'

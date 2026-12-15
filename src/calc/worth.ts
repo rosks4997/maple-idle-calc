@@ -6,7 +6,7 @@ import { allSkillEffect, jobLevel } from '../engine/sim/skillLevel'
 import { combatPower, powerInput } from '../engine/growth/combatPower'
 import { code, optionOf, setJobStats } from '../engine/sim/statCode'
 import { jobData } from '../engine/sim/jobData'
-import { applyOption, defaultAvoidCurve, expectedHit, tableAvoidCurve, type OptionKey, type Stats, type Target } from '../engine/sim/damage'
+import { applyOption, defaultAvoidCurve, stackDiminishing, expectedHit, tableAvoidCurve, type OptionKey, type Stats, type Target } from '../engine/sim/damage'
 import { bossCc } from '../engine/sim/bossCc'
 import { mergeFx, relicModel, subOption, swapRelicStats, type RelicFx } from '../engine/growth/relic'
 import { MP_POTION_COOL, MP_REGEN_BASE, clearCheck, potionAmount, simTotal, simulateAvg, type BossEvent, type SimInput } from '../engine/sim/sim'
@@ -85,6 +85,7 @@ export interface CustomTarget { defense: number; timeMs: number; ccImmune: boole
   /** 현상수배: 서브 1·2를 준비된 뒤 몇 ms 늦게 부를지 (combo.ts bestSubDelays) */
   subDelays?: number[] }
 /** 시전 시점이 바뀌는 옵션 (공속·쿨감·명중 → 발동 확률): 묶음 재계산 대신 다시 시뮬 (쿨감 1초가 0%로 나오던 것, Codex 점검 ①) */
+const SKILL_LV = /^(AllSkillLevel|JobStep[1-4]SkillLevel)$/
 const SIM_KEYS = new Set<string>(['attackSpeed', 'coolSec', 'coolPct', 'accuracy'])
 /** 목표 보스: 직접 고른 것, 없으면 진행 챕터의 보스 (앱 전체 공통 기준) */
 export function targetStage(store: StoreData): string {
@@ -99,7 +100,7 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   const job = setupJob(store).job
   // 쿨감(스탯창 '스킬 재사용 대기시간 감소' 초·%)은 캐릭터 탭 추가 항목에 적음 → 시뮬 스탯으로
   const raw0 = withoutGuild(findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data, custom?.guild)
-  const raw: StatsData = { ...raw0, coolSec: (raw0.coolSec ?? 0) + (raw0.power?.coolSec ?? 0), coolPct: (raw0.coolPct ?? 0) + (raw0.power?.coolPct ?? 0) } // 앞 = 토벌전 길드 쿨감
+  const raw: StatsData = { ...raw0, coolSec: (raw0.coolSec ?? 0) + (raw0.power?.coolSec ?? 0), coolPct: stackDiminishing(raw0.power?.coolPct ?? 0, raw0.coolPct ?? 0, 100) } // 스탯창 쿨감 % 위에 토벌전 길드 쿨감을 체감 누적 (Codex 2차 ①)
   const boss = bosses.bosses.find(b => b.stage === (stage ?? targetStage(store))) ?? bosses.bosses[bosses.bosses.length - 1]
   // 길드: 첫 티어·1단계 방어·회피로 돌리고 단계별로는 engine/guild.ts가 환산
   const g0 = custom?.guild === 'boss' ? GUILD.boss.tiers[0] : custom?.guild === 'wolf' ? GUILD.wolf.levels[0] : null
@@ -144,7 +145,8 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   // 버프 지속시간 raw = 스탯창 % × 10 − 낀 유물(무녀의 구슬) + 새 유물 (B13) + 토벌전 길드 마스터리 82
   const sumBd = (ms: ReturnType<typeof models>) => ms.reduce((a, m) => a + (m.fx.buffDur ?? 0), 0)
   const m82 = custom?.guild === 'boss' ? raw.guild?.['mastery:82'] ?? 0 : 0
-  const buffRaw = Math.round((raw.power?.buffDuration ?? 0) * 10) - sumBd(models(inStats)) + sumBd(rm) + (m82 > 0 ? [60, 120, 200][Math.min(m82, 3) - 1] : 0)
+  // 스탯창 칸이 비어 있으면 낀 유물 몫만 든 것으로 (0에서 빼서 음수가 되던 것, Codex 2차 ④)
+  const buffRaw = (raw.power?.buffDuration != null ? Math.round(raw.power.buffDuration * 10) : sumBd(models(inStats))) - sumBd(models(inStats)) + sumBd(rm) + (m82 > 0 ? [60, 120, 200][Math.min(m82, 3) - 1] : 0)
   const masteries = new Set(jobData(job).masteries.filter(m => m.req <= (masteryLv ?? level)).map(m => m.id))
   /** jobs = 차수별 스킬 레벨 추가 [1차..4차] */
   // MP: 스탯 프리셋에 MP 설정이 있을 때만 추적 (물약 단계를 모르면 시뮬이 틀어져서)
@@ -178,14 +180,8 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
     if (memo.has(k)) return memo.get(k)!
     let r: number
     if (key === 'allSkillLevel') {
-      // 패시브 스탯 증가 + 스킬 계수(시뮬). 음수(빼기)는 v만큼 낮춘 상태와 비교
-      const lo = v < 0 ? bonus[4] + v : bonus[4]
-      const e = allSkillEffect(level, Math.abs(v), lo, undefined, job, lvs)
-      const shift = (s: Stats, sign: number) => Object.entries(e.deltas).reduce((n, [k2, d]) => applyOption(n, k2 as OptionKey, sign * d), s)
-      const hi = v > 0 ? run(shift(stats, 1), v) : sim
-      const low = v > 0 ? sim : run(shift(stats, -1), v)
-      r = hi.total / low.total
-      r = v > 0 ? r : 1 / r
+      // 장비 비교와 같은 계산: 패시브 스탯 변화 → 유물 파생(크확→크뎀 등) 다시 → 스킬 계수 시뮬 (Codex 2차 ⑥). 음수 = 낮춘 상태 대비
+      r = 1 + gainLines([['AllSkillLevel', v]]).gain / 100
     } else if (key === 'attackSpeedLine' || SIM_KEYS.has(key)) {
       r = run(bump(key === 'attackSpeedLine' ? 'attackSpeed' : key, v)).total / sim.total
     } else {
@@ -215,8 +211,8 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   const MP_CODES = new Set(['MaxMp', 'MaxMpR', 'MpRegen', 'MpRegenRatio', 'MpRecoverPower', 'MpPotionPower', 'MpPotionCoolTimeReduceRatio', 'MpConsumeRatio'])
   /** 게임 스탯 코드 한 줄(화면 수치) → 딜 증가율(%). 장비 잠재·어빌리티·용사의 힘 공통 */
   const gainCode = (stat: string, v: number): number => {
-    if (stat === 'AllSkillLevel') return gain('allSkillLevel', v) // 스킬 계수(시뮬) + 상시 패시브 (engine/skillLevel)
-    if (/^JobStep[1-4]SkillLevel$/.test(stat)) { const k = `job|${stat}|${v}`; if (!memo.has(k)) memo.set(k, gainLines([[stat, v]]).gain); return memo.get(k)! } // 차수 스킬 레벨: optionOf에 없어 0이던 것 (Codex 점검 ①)
+    // 모든·차수 스킬 레벨: 장비 비교와 같은 계산(gainLines: 패시브 변화 뒤 유물 파생까지). 차수는 optionOf에 없어 0이던 것 (Codex 점검 ①·2차 ⑥)
+    if (SKILL_LV.test(stat)) { const k = `lv|${stat}|${v}`; if (!memo.has(k)) memo.set(k, gainLines([[stat, v]]).gain); return memo.get(k)! }
     if (MP_CODES.has(stat)) {
       if (!sim || !mp || !v) return 0
       const k = `mp|${stat}|${v}`
@@ -261,10 +257,16 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
     for (const [k, v] of removed) { const o = optionOf(k, -v, level, stats.subStat); if (o) b = applyOption(b, o[0], o[1]) }
     const at = (x: Stats) => ({ ...swapRelicStats(x, [], rm, tgt.evasion), skillBonus: raw.skillBonus } as StatsData)
     const base = at(b), m = new Map<string, number>()
-    let baseHit = 0, baseRun = 0
+    let baseHit = 0, baseRun = 0, baseLv: number | undefined
+    const neg = removed.map(([k, x]) => [k, -x] as [string, number])
     return (stat, v) => {
       if (!v) return 0
-      if (stat === 'AllSkillLevel' || /^JobStep/.test(stat) || MP_CODES.has(stat)) return gainCode(stat, v) // 잠재 다른 줄과 거의 독립
+      if (MP_CODES.has(stat)) return gainCode(stat, v) // 잠재 다른 줄과 거의 독립
+      if (SKILL_LV.test(stat)) { // 스킬 레벨: 뺀 줄을 반영한 기준에서 (이미 +5가 있으면 그걸 뺀 뒤 +5의 가치, Codex 2차 ⑥)
+        const k = `lv|${stat}|${v}`
+        if (!m.has(k)) { baseLv ??= gainLines(neg).gain; m.set(k, ((1 + gainLines([...neg, [stat, v]]).gain / 100) / (1 + baseLv / 100) - 1) * 100) }
+        return m.get(k)!
+      }
       const o = optionOf(stat, v, level, base.subStat)
       if (!o) return 0
       const k = `${stat}|${v}`

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import companionsJson from '../../data/companions.json'
 import relicData from '../../data/relics.json'
 import type { CALC } from '../../calc/calc'
-import { verdict } from '../../calc/combo'
+import { score, verdict } from '../../calc/combo'
 import { activeId, findPreset, SUB_COMPANION_SLOTS, type CompanionPreset, type RelicPreset, type StoreData } from '../../state/store'
 import { Button, Card, ThumbRow, useIcons } from '../../app/ui'
 import { calc } from '../../calc/useCalc'
@@ -14,13 +14,16 @@ interface Props { kind: Kind; store: StoreData; update: (fn: (d: StoreData) => v
 
 const COMPS = new Map((companionsJson as unknown as { id: string; name: string; grade: string }[]).map(c => [c.id, c]))
 const RELIC = new Map((relicData as { id: string; grade: string }[]).map(r => [r.id, r.grade]))
-type R = { total: number; kill: number | null; done: number | null }
+type R = { total: number; score: number; kill: number | null; done: number | null }
 /** 지금 결과는 보스 탭 위 판정에 있으니, 카드엔 바꾸면 달라지는 것만: 딜 증가 + 클리어 여부·시간 변화 */
-const gainText = (r: R, w: W) => {
+// 길드 콘텐츠는 딜 총합이 아니라 그 콘텐츠 판정으로 (토벌전 점수, 현상수배 구슬·약점·단계 보정 뒤 깎은 HP) — 총합으로 보이면 반대 방향이 나옴 (Codex 2차 ③)
+export const gainText = (r: R, w: W) => {
   const v = verdict(w), base = w.sim?.total ?? 0
-  const dmg = base ? `딜 ${r.total >= base ? '+' : ''}${(r.total / base * 100 - 100).toFixed(2)}%` : ''
+  const pct = (a: number, b: number) => `${b >= a ? '+' : ''}${(b / a * 100 - 100).toFixed(2)}%`
+  if (w.guild === 'boss') { const a = score(w); return a ? `점수 ${Math.floor(a).toLocaleString()} → ${Math.floor(r.score).toLocaleString()} (${pct(a, r.score)})` : '' }
+  const dmg = w.guild !== 'wolf' ? (base ? `딜 ${pct(base, r.total)}` : '') : v && r.done != null && r.kill == null ? `HP ${(v.done * 100).toFixed(2)}% → ${(r.done * 100).toFixed(2)}% 깎음` : ''
   if (r.kill == null) return dmg
-  return `${dmg} · ${v?.kill != null ? `클리어 ${Math.ceil(v.kill)}초 → ${Math.ceil(r.kill)}초` : `클리어 가능 · 약 ${Math.ceil(r.kill)}초`}`
+  return [dmg, v?.kill != null ? `클리어 ${Math.ceil(v.kill)}초 → ${Math.ceil(r.kill)}초` : `클리어 가능 · 약 ${Math.ceil(r.kill)}초`].filter(Boolean).join(' · ')
 }
 type Res = ReturnType<(typeof CALC)['combo']>
 

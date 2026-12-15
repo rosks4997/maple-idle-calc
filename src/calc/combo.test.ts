@@ -63,3 +63,51 @@ test('동료 지속: 스탯창 동료 소환 지속시간 %·현상수배 마스
   sd.power = { summonDuration: 50 }
   expect(last()).toBeGreaterThan(a + 10000) // 30초 → 45초
 })
+
+test('쿨감 %: 스탯창 20% + 토벌전 길드 10%는 체감 누적 28% (Codex 2차 ①)', async () => {
+  const { bossWorth } = await import('./worth')
+  const s = emptyStore()
+  const sd = s.presets.stats[0].data as StatsData
+  sd.attack = 1e5; sd.power = { coolPct: 20 }; sd.guild = { 'mastery:81': 3 }
+  expect(bossWorth(s, undefined, { defense: 0, timeMs: 50000, ccImmune: true, summonAt: 12000, guild: 'boss' }).stats.coolPct).toBeCloseTo(28)
+})
+
+test('버프 지속: 스탯창 칸이 비어 있으면 낀 유물(무녀의 구슬)을 빼도 처음부터 안 낀 것과 같음 (Codex 2차 ④)', async () => {
+  const { bossWorth } = await import('./worth')
+  const s = emptyStore(); s.profile.level = 140
+  const sd = s.presets.stats[0].data as StatsData
+  sd.attack = 1e5
+  ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [114010, 114020, 114030, 114040, 114050, 114060].map(id => ({ id, auto: true }))
+  const dummy = { defense: 0, timeMs: 60000, ccImmune: true, summonAt: 6000 }
+  const none = bossWorth(s, undefined, dummy).sim!.total
+  s.inventory.relics = { '무녀의 구슬': { awakening: 0 } } as never
+  sd.relicsAt = ['무녀의 구슬']
+  expect(bossWorth(s, undefined, dummy, undefined, undefined, { relics: [] }).sim!.total).toBeCloseTo(none, 0)
+})
+
+test('모든 스킬 레벨 한 줄 가치 = 장비 비교 계산, 큐브 기준(그 줄을 뺀 상태)에서도 (Codex 2차 ⑥)', async () => {
+  const { bossWorth } = await import('./worth')
+  const s = emptyStore(); s.profile.level = 140
+  ;(s.presets.stats[0].data as StatsData).attack = 1e5
+  ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [114010, 114020, 114030, 114040, 114050, 114060].map(id => ({ id, auto: true }))
+  const w = bossWorth(s, undefined, { defense: 0, timeMs: 60000, ccImmune: true, summonAt: 6000 })
+  expect(w.gainCode('AllSkillLevel', 5)).toBeCloseTo(w.gainLines([['AllSkillLevel', 5]]).gain, 9)
+  const down = w.gainLines([['AllSkillLevel', -5]]).gain
+  expect(w.gainCodeWithout([['AllSkillLevel', 5]])('AllSkillLevel', 5)).toBeCloseTo((1 / (1 + down / 100) - 1) * 100, 9)
+})
+
+test('현상수배 동료 추천: 참전 2명을 장착 서브 전체에서 고름 (서브 1·2만 바꾸면 놓침, Codex 2차 ②)', async () => {
+  const { bossWorth } = await import('./worth')
+  const { recommendCompanions, score } = await import('./combo')
+  const s = emptyStore(); s.profile.level = 140
+  const sd = s.presets.stats[0].data as StatsData
+  sd.attack = 1e6; sd.accuracy = 500
+  ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [114010, 114020, 114030, 114040, 114050, 114060].map(id => ({ id, auto: true }))
+  const ids = ['hero', 'viper', 'bishop', 'night-lord', 'bowmaster', 'marksman', 'captain'].map(j => `${j}:legendary`)
+  s.inventory.companions = Object.fromEntries(ids.map(i => [i, 5]))
+  const cp = s.presets.companion[0].data as { main: string; subs: string[] }
+  cp.main = ids[0]; cp.subs = ids.slice(1)
+  const custom = { defense: 0, timeMs: 120000, ccImmune: true, summonAt: 6000, guild: 'wolf' as const, level: 5, subDelays: [4000, 0] }
+  const viaSub6 = score(bossWorth(s, undefined, custom, undefined, 6000, { main: ids[0], subs: [ids[1], ids[6], ids[2], ids[3], ids[4], ids[5]] })) // 캡틴(서브 6)을 둘째로 참전
+  expect(recommendCompanions(s, undefined as never, custom, s.presets.relic[0].id, 6000).s).toBeGreaterThanOrEqual(viaSub6 - 1e-12)
+}, 60000)

@@ -96,3 +96,9 @@ test('큐브: 분포 반올림(6자리) 때문에 지금과 같은 결과를 더
   expect(o.pBetter).toBe(0)
   expect(o.atLeast).toBeCloseTo(0.5)
 })
+
+test('큐브: 세 줄이 모두 최대값이면 더 좋을 확률 0 (줄마다 6자리 반올림한 합이 지금 합보다 커 보이던 것, Codex 2차 ⑧)', () => {
+  const x = 101.9417475728 / 3
+  const d = sumDist([0, 1, 2].map(() => [{ w: x, p: 0.5 }, { w: x / 2, p: 0.5 }]))
+  expect(cubeOutlook(d, x + x + x, 0.1).pBetter).toBe(0)
+})

@@ -96,7 +96,7 @@ export interface ComboArgs { kind: 'relic' | 'comp'; store: StoreData; stage: st
 function comboOf({ kind, store, stage, custom, relicId, summonAt, auto }: ComboArgs) {
   const c: Combo = (kind === 'relic' ? recommendRelics : recommendCompanions)(store, stage, custom, relicId, summonAt, auto)
   const v = verdict(c.w)
-  return { ov: c.ov, at: c.at, total: c.w.sim?.total ?? 0, kill: v?.kill ?? null, done: v ? v.done : null }
+  return { ov: c.ov, at: c.at, total: c.w.sim?.total ?? 0, score: c.s, kill: v?.kill ?? null, done: v ? v.done : null }
 }
 
 export const CALC = { summary: summaryOf, boss: bossExtras, optimize: optimizePlan, combo: comboOf, home: homeOf }
