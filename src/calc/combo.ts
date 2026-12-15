@@ -51,8 +51,8 @@ export function bestSummon(store: StoreData, stage: string | undefined, custom: 
   const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000 // 길드: 동료 첫 준비(토벌 12초)부터
   for (let at = first + SUMMON_LAG; at < T - 2000; at += 2000) {
     const w = bossWorth(store, stage, custom, relicPresetId, at, ov)
-    if (!w.sim?.events.some(e => e[1] === -1)) return { at: null, w, s: score(w) } // 메인 동료 없음
-    const s = score(w)
+    if (!w.sim?.events.some(e => e[1] === -1)) return { at: null, w, s: score(w, true) } // 메인 동료 없음
+    const s = score(w, true)
     if (!best || s > best.s) best = { at, w, s }
   }
   return best ?? { at: null, w: bossWorth(store, stage, custom, relicPresetId, undefined, ov), s: 0 }
@@ -86,10 +86,20 @@ export function bestStage(store: StoreData, relicPresetId?: string) {
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (kills(m)) lo = m; else hi = m }
   return { best: lo >= 0 ? list[lo].stage : null, next: hi < list.length ? list[hi].stage : null }
 }
-/** 클리어면 빨리 잡을수록, 아니면 많이 깎을수록 (허수아비는 총 피해) */
-export function score(w: W) {
+/**
+ * 챕터 보스 판정을 시작 위상마다 따로 해서 가장 잘 나온 것 (무한 도전이라 추천은 고점 기준, 사용자 지정 2026-12-15).
+ * 화면 판정·오차 범위는 평균(verdict) 그대로. ponytail: 토벌전·현상수배는 평균 판정 유지 (위상별 판정 함수가 따로라)
+ */
+export function verdictBest(w: W) {
+  const ls = w.sim?.phaseLogs
+  if (!w.sim || !w.bossHp || w.guild || !ls || ls.length < 2) return verdict(w)
+  return ls.map(h => clearCheck({ ...w.sim!, hitLog: h, total: h.reduce((t, x) => t + x[1], 0) }, w.bossHp!, w.bossEvents, w.shieldMul, w.healCut))
+    .reduce((a, b) => (b.kill != null ? a.kill == null || b.kill < a.kill : a.kill == null && b.done > a.done) ? b : a)
+}
+/** 클리어면 빨리 잡을수록, 아니면 많이 깎을수록 (허수아비는 총 피해). best = 추천용 (위상 중 고점) */
+export function score(w: W, best = false) {
   if (w.guild === 'boss' && w.sim) return guildBossRun(w.sim, w.stats, w.curve, w.stunAt).score
-  const v = verdict(w)
+  const v = best ? verdictBest(w) : verdict(w)
   return !v ? w.sim?.total ?? 0 : v.kill != null ? 2 - v.kill / 1000 : v.done
 }
 /** b가 a보다 나은가: 상대 오차 (HP가 아주 크면 done 차이가 1e-9보다 작아 큰 개선도 묻히던 것, B21) */
@@ -99,7 +109,7 @@ export interface Combo { ov: Override; w: W; s: number; at?: number | null }
 
 /** 이 조합의 소환 시점까지 다시 찾음 (공속·육각 중첩 등이 바뀌면 최적 시점이 바뀜). ponytail: 6초 간격으로 찾고 그 주변 2초 간격 (2초 전수 31번 대신 ~14번) */
 function autoAt(store: StoreData, stage: string, custom: CustomTarget | undefined, relicPresetId: string, ov: Override, T: number): Combo {
-  const at = (t: number) => { const w = bossWorth(store, stage, custom, relicPresetId, t, ov); return { ov, w, s: score(w), at: t } }
+  const at = (t: number) => { const w = bossWorth(store, stage, custom, relicPresetId, t, ov); return { ov, w, s: score(w, true), at: t } }
   const pick = (ts: number[]) => ts.map(at).reduce((a, b) => b.s > a.s ? b : a)
   const first = (custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000) + SUMMON_LAG
   const coarse = pick(Array.from({ length: Math.max(1, Math.ceil((T - first - 2000) / 6000)) }, (_, i) => first + i * 6000))
@@ -112,7 +122,7 @@ export function recommendRelics(store: StoreData, stage: string, custom: CustomT
   // auto: 세트마다 소환 시점도 다시 (육각 중첩이 쌓인 뒤 소환하면 동료도 그 중첩을 계승)
   const run = (relics: string[]): Combo => {
     if (auto && summonAt != null) return autoAt(store, stage, custom, relicPresetId, { relics }, T)
-    const w = bossWorth(store, stage, custom, relicPresetId, summonAt, { relics }); return { ov: { relics }, w, s: score(w), at: summonAt }
+    const w = bossWorth(store, stage, custom, relicPresetId, summonAt, { relics }); return { ov: { relics }, w, s: score(w, true), at: summonAt }
   }
   const owned = Object.keys(store.inventory.relics) // 콘텐츠 전용 유물도 잠재는 적용돼서 후보에 둠
   const n = store.inventory.relicSlots
@@ -143,7 +153,7 @@ export function recommendCompanions(store: StoreData, stage: string, custom: Cus
   const owned = Object.keys(store.inventory.companions).filter(id => store.inventory.companions[id] > 0)
   const now = bossWorth(store, stage, custom, relicPresetId, summonAt)
   const nSubs = Math.min(store.inventory.companionSlots ?? SUB_COMPANION_SLOTS, Math.max(0, owned.length - 1)) // 개방된 서브 칸을 다 채움 (메인 1명 빼고)
-  if (!now.sim) return { ov: {}, w: now, s: score(now) }
+  if (!now.sim) return { ov: {}, w: now, s: score(now, true) }
   const memo = new Map<string, Combo>()
   const evalOv = (ov: Override): Combo => {
     const k = `${ov.main}|${ov.subs!.join()}`
@@ -151,7 +161,7 @@ export function recommendCompanions(store: StoreData, stage: string, custom: Cus
     if (!c) {
       // ponytail: 찾는 동안은 소환 시점 고정 (조합마다 시점을 찾으면 10배 느림). auto면 마지막 후보들만 2초 간격 전수(fine)로 다시 잼.
       // 메인 후보를 고정 시점으로 거른 위 3명 밖에 늦게 불러야 좋은 메인이 있으면 놓침 → 후보 수를 늘리면 됨
-      const w = bossWorth(store, stage, custom, relicPresetId, summonAt, ov); c = { ov, w, s: score(w), at: summonAt }
+      const w = bossWorth(store, stage, custom, relicPresetId, summonAt, ov); c = { ov, w, s: score(w, true), at: summonAt }
       memo.set(k, c)
     }
     return c
@@ -166,7 +176,7 @@ export function recommendCompanions(store: StoreData, stage: string, custom: Cus
   // 지금 조합도 개방 칸만큼 (빈 칸은 위 순서대로 채움, 넘치면 자름)
   const curSubs = now.team.filter(x => x !== now.main).slice(0, nSubs)
   for (const id of order) if (curSubs.length < nSubs && id !== now.main && !curSubs.includes(id)) curSubs.push(id)
-  const cur: Combo = curSubs.join() === now.team.filter(x => x !== now.main).join() ? { ov: { main: now.main, subs: curSubs }, w: now, s: score(now), at: summonAt } : evalOv({ main: now.main, subs: curSubs })
+  const cur: Combo = curSubs.join() === now.team.filter(x => x !== now.main).join() ? { ov: { main: now.main, subs: curSubs }, w: now, s: score(now, true), at: summonAt } : evalOv({ main: now.main, subs: curSubs })
   const job = (id: string) => id.split(':')[0]
   const lvVal = (id: string) => { const e = eqOf(id)[0], lv = store.inventory.companions[id] ?? 1; return e?.values[Math.min(Math.max(1, Math.round(lv)), e.values.length) - 1] ?? 0 }
   // 같은 직업·같은 장착 스탯에 보유 레벨 값이 같거나 큰 높은 등급이 남아 있으면 이건 볼 필요 없음 (등급만으로 거르면 에픽 30레벨 19.5% > 유니크 1레벨 10%를 놓침)

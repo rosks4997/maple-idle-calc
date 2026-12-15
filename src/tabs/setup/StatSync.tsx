@@ -126,10 +126,11 @@ export default function StatSync({ store, update, presetId, onlyPending }: { sto
           })}
         </div>
         <div className="grid">
-          <Button variant="primary" onClick={() => save(true)}>스탯에 반영</Button>
-          <Button onClick={() => save(false)}>반영 없이 기준만 갱신</Button>
+          <Button variant="primary" onClick={() => save(true)}>게임에서 바꿨음 → 스탯에 반영</Button>
+          <Button onClick={() => save(false)}>기록만 게임에 맞춤 → 기준만 갱신</Button>
         </div>
-        <p className="hint">스탯창을 새로 옮겨 적었다면 '기준만 갱신' (스킬 레벨 옵션은 반영 안 함)</p>
+        {/* 이미 스탯창에 든 변경(기록만 늦게 고친 것)을 반영하면 두 번 들어감 (2026-12-15 어빌·용사의 힘 이중 반영) */}
+        <p className="hint">게임 스탯창에 이미 들어 있는 변경(기록만 늦게 고쳤거나 스탯창을 새로 옮겨 적음)은 '기준만 갱신'. 반영하면 두 번 더해져요. 스킬 레벨 옵션은 반영 안 함</p>
       </div>}
     </Card>
   )

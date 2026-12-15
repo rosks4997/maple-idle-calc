@@ -1,7 +1,7 @@
 // 보스 탭 '추천 세팅 계산' (워커에서 돌림: src/calc/calc.ts, src/calc/useCalc.ts)
 import { optimizeSlots } from '../engine/sim/bossPlan'
 import { DEFAULT_JOB, MOVE_ONLY, jobData } from '../engine/sim/jobData'
-import { score, verdict } from './combo'
+import { score, verdictBest } from './combo'
 import { activeId, findPreset, SKILL_SLOTS, type SkillPreset, type StoreData } from '../state/store'
 import { bossWorth, type CustomTarget } from './worth'
 
@@ -37,7 +37,7 @@ export function optimizePlan({ store, stage, custom, relicId, bestAt, summonAt, 
   const tot = (w: typeof bw, sl: number[]) => {
     const sim = w.run(w.stats, 0, [...fixed, ...sl])
     if (custom?.guild) return score({ ...w, sim })
-    const v = verdict({ ...w, sim })
+    const v = verdictBest({ ...w, sim }) // 무한 도전: 위상 중 고점 (combo.ts verdictBest)
     return !v || !w.bossHp ? sim.total : v.kill != null ? w.bossHp * w.timeMs / 1000 / Math.max(v.kill, 0.001) : v.done * w.bossHp
   }
   const memo = new Map<string, number>()

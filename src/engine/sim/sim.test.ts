@@ -59,3 +59,10 @@ test('현상수배 뿔피리: 동료가 겹친 동안 재발동 없이 한 번�
   expect(a.length).toBeGreaterThan(0)
   a.forEach((h, i) => expect(h[1] / b[i][1]).toBeCloseTo(1.1)) // 겹쳐 두 번 곱하면 1.21
 })
+
+test('경계 스킬: 제한시간 넘어 도착하는 노틸러스는 버려지고 edge에 late로 남음', () => {
+  const r = simulate({ ...base, slots: [114030, 114010], durationMs: 34500 }) // 0초·33초 시전 → 2회차 피해는 35초대
+  const e = r.edge?.find(x => x.sid === 114030)
+  expect(e?.late).toBe(true)
+  expect(e!.at).toBeGreaterThanOrEqual(34500)
+})

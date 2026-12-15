@@ -74,6 +74,8 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
   })
   const pick = (grade: string, tier: number) => retarget(itemAt(part, grade, tier))
   const same = it ? G.items.filter(i => fits(i, part) && i.grade === it.grade && i.tier === it.tier) : []
+  // 레이드·파티 던전·이벤트 장비는 등급·티어를 맞춰야 출처 칸이 보여 찾기 어려움 → 이 부위 특수 장비를 바로 고르는 칸 (사용자 댓글 '카오스 자쿰 투구')
+  const special = G.items.filter(i => fits(i, part) && i.source !== '일반').sort((a, b) => a.code.localeCompare(b.code) || a.id - b.id)
   const fixed = it?.fixedSub.map(optStat) ?? []
   const randomStats = [...new Set(it?.randomSub.map(optStat) ?? [])]
   const maxRandom = it ? it.countP.reduce((m, p, n) => p > 0 ? n : m, 0) : 0
@@ -141,6 +143,12 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
         </Select>
         <NumberInput value={e.level ?? 0} min={0} aria-label="장비 레벨" placeholder="레벨" onValue={v => setItem(g => { g.level = v })} />
       </div>
+      {special.length > 0 && (
+        <Select value={it && it.source !== '일반' ? it.id : ''} aria-label="레이드·특수 장비" onChange={ev => ev.target.value && retarget(itemById.get(+ev.target.value))}>
+          <option value="">레이드·파티 던전·이벤트 장비 고르기</option>
+          {special.map(i => <option key={i.id} value={i.id} style={optColor(G.grades[i.grade])}>{sourceName(i).split(' · ')[0]} · {G.grades[i.grade]} {G.tiers[i.tier - 1]}</option>)}
+        </Select>
+      )}
       {same.length > 1 && (
         <Select value={it!.id} aria-label="출처" onChange={ev => retarget(itemById.get(+ev.target.value))}>
           {same.map(i => <option key={i.id} value={i.id}>{sourceName(i)}</option>)}

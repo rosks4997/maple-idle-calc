@@ -62,6 +62,8 @@ export interface SimResult { groups: SimGroup[]; casts: Record<number, number>; 
   /** 그래프·시퀀스용: 시전 [초 ms, 스킬], 초별 스킬별 딜, 버프·상대 디버프 구간 */
   /** 타격마다 [ms, 피해, 동료면 소환 ms + 1 (내 타격 0)] (보호막·회복·길드 콘텐츠 계산용) */
   hitLog: [number, number, number][]
+  /** 70초 경계에 걸린 스킬 (표시용, 첫 위상): 마지막 타격이 끝 1초 안 = 여유, 버려진 타격 = late */
+  edge?: { sid: number; at: number; late: boolean }[]
   /** simulateAvg: 위상별 hitLog (피해 안 나눔). 처치·무적처럼 비선형인 계산은 위상마다 따로 한 뒤 평균 (Codex 점검 ②) */
   phaseLogs?: [number, number, number][][]
   /** 내 공격 빈도 (피해 작업 수 / ms, Dot 표시 제외): 유물 '공격 시' 확률 발동용 */
@@ -80,6 +82,8 @@ type Sv = Iv
 /** 시간 구간 상태. 내 쪽(fd·pierce·as·dice·horn·pmods)은 시전 시점, 보스 쪽(weak·stun)은 맞는 시점으로 읽음 */
 export interface Track {
   fd: Iv[]; pierce: Iv[]; weak: Iv[]; stun: Iv[]; as: Iv[]; dice: Iv[]; horn: Iv[]
+  /** 제한시간 넘어 도착해 버려진 타격 [스킬, 도착 ms] (기본 공격 제외, 경계 표시용) */
+  late?: [number, number][]
   /** 보스 방어력 증감 % (동료 방깎, 음수) */
   def?: Iv[]
   /** 샤프 아이즈: 크뎀 = 그 순간 최종 크뎀 × v (버프 도중 크뎀이 바뀌면 따라 바뀜) */
@@ -359,6 +363,7 @@ export function simulate(inp: SimInput): SimResult {
       ...([[inp.job && inp.job !== DEFAULT_JOB ? '받는 피해 증가' : '어썰트 마크', tr.weak], ['기절', tr.stun]] as const).filter(([, v]) => v.length).map(([name, v]) => ({ name, debuff: true, spans: spans(v) }))],
     uptime: Object.fromEntries(Object.entries(tr.buffs).map(([k, v]) => [k, up(v)])),
     mp: rot.mp, unsupported: rot.unsupported?.size ? [...rot.unsupported] : undefined,
+    edge: edgeOf(rot.hits, tr.late ?? [], T, tr.events),
   }
 }
 
@@ -386,6 +391,21 @@ export function simulateAvg(inp: SimInput, phases = [0, 250, 500, 750]): SimResu
   }
 }
 
+/**
+ * 경계 스킬: 버려진 타격이 있으면 그 첫 도착, 아니면 마지막 타격이 끝 1초 안인 것 (기본 공격·도트 제외).
+ * 한 판에 1~4번 시전하는 긴 쿨 스킬만 (자주 쓰는 스킬은 끝에 걸쳐도 한 번 몫이 작음). ponytail: 4번은 감, 70초 기준 쿨 약 15초 이상
+ */
+function edgeOf(hits: Hit[], late: [number, number][], T: number, events: [number, number][]) {
+  const n = new Map<number, number>()
+  for (const [, sid] of events) n.set(sid, (n.get(sid) ?? 0) + 1)
+  const rare = (sid: number) => (n.get(sid) ?? 0) >= 1 && n.get(sid)! <= 4
+  const out = new Map<number, { sid: number; at: number; late: boolean }>()
+  for (const [sid, at] of late) if (rare(sid) && (!out.has(sid) || at < out.get(sid)!.at)) out.set(sid, { sid, at, late: true })
+  const last = new Map<number, number>()
+  for (const h of hits) if (!h.base && !h.dot && h.sid > 0) last.set(h.sid, Math.max(last.get(h.sid) ?? 0, h.t))
+  for (const [sid, t] of last) if (rare(sid) && !out.has(sid) && t > T - 1000) out.set(sid, { sid, at: t, late: false })
+  return [...out.values()]
+}
 /** 묶음별 피해 (스탯만 바꿔 다시 계산할 때) */
 export function groupDamage(groups: SimGroup[], stats: Stats, target: Target, curve?: AvoidCurve): number[] {
   const cache = new Map<string, number>()

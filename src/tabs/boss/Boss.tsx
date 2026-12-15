@@ -176,6 +176,8 @@ export default function Boss({ store, update, goStats }: Props) {
             <small className="hint">기준: {findPreset(store, 'stats', activeId(store, 'stats')).name} 스탯 · 스킬 {findPreset(store, 'skill', activeId(store, 'skill')).name} · MP {mpOn ? '반영' : '무한'}
               {summonAt != null && <><br />동료 소환 {summonTimes}</>}</small>
             {/* 크확 100% 이상이면 크리 운은 없음. 최소~최대 데미지 운은 수천 타 평균이라 무시 (ponytail: 계산 안 함) */}
+            {/* 70초 경계에 걸린 긴 쿨 스킬: 실전에서 몇백 ms 밀리면 빠짐 (노틸러스 3회차, 2026-12-15 실측 13% ↔ 18%) */}
+            {!!sim.edge?.length && <small className="notice">경계 · {sim.edge.map(e => `${sim.bySkill.find(b => b.sid === e.sid)?.name ?? name(e.sid)} ${e.late ? `${(e.at / 1000).toFixed(1)}초 도착 → 시간 초과로 빠짐` : `마지막 타격 ${(e.at / 1000).toFixed(1)}초 (여유 ${((bw.timeMs - e.at) / 1000).toFixed(1)}초)`}`).join(' · ')}</small>}
             {sp && <small className="hint">오차 범위 · 확률 운 (파이널 어택·동료 발동·시작 타이밍, 40판 중 10~90%): {spRange(sp.luck)}{sp.phase ? ` · 시작 타이밍: ${spRange(sp.phase)}` : ''}{sp.timing ? ` · 동료 소환 ±4초: ${spRange(sp.timing)}` : ''}</small>}
             {/* 클리어하려면: 접어 둠 (판정에 '딜 더 필요'가 이미 있어서). 하나만 올린다면 얼마나 */}
             {!clear && needs.length > 0 && <Fold title={`클리어하려면 · 딜 ×${(effHp / sim.total).toFixed(2)}, 하나만 올린다면`}>

@@ -355,7 +355,7 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
       const dot = d.dot || dotNow
       for (const tk of tks) {
         const c = t0 + tk / r, when = c + reserveMs(d.delay, d.dist) + q
-        if (when >= T) continue
+        if (when >= T) { if (!base && !dot) (tr.late ??= []).push([sid, when]); continue }
         // MaxHitCount(블러디 파킷 개수 × 3 등)는 대상 수 상한 → 단일 보스 타수엔 안 곱함 (B01, docs/job-sim-rules.md 3)
         const n = d.hits + (hitsAdd[`${sid}:${op}`] ?? 0)
         const raw = num(d.coef) ?? calc(String(d.coef), c) // 계수 식(#FlashSlash 등)은 그때 상태로

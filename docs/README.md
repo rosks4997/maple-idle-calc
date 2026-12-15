@@ -31,6 +31,8 @@
 
 - [gear-data.md](gear-data.md) — 장비 옵션·잠재·마법 부여·옵션 변환·스타포스
 - [gear-ring-slot.md](gear-ring-slot.md) — 반지1·반지2 장착 칸 판정
+- [nautilus-timing.md](nautilus-timing.md) — 전함 노틸러스 행동 틱·큐 지연·쿨 시작·70초 경계
+- [companion-exit-buffs.md](companion-exit-buffs.md) — 동료 퇴장 시 나에게 건 버프 제거(OnStart만)
 - [jump-timing.md](jump-timing.md) — 점프 체공 시간, 공중 공격 가능 여부, 보스 기절기 점프 공백(기본 400ms 근거)
 - [hero-ability.md](hero-ability.md), [hero-power.md](hero-power.md) — 어빌리티, 용사의 힘
 - [leveling.md](leveling.md) — 레벨업 계산기

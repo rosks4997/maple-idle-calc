@@ -1,5 +1,7 @@
 # 메인 동료 퇴장과 플레이어 버프
 
+> 표의 스킬 번호(8113xx)는 바이퍼 **3차**(viper:unique, 공속·크뎀 12%) 것. 4차(viper:legendary)는 811400 소환 공속·크뎀 15%, 811420 스톤, 811440 OnStart 크리티컬로 같은 구조 → 같은 결론 (Claude 확인, companion-combat.json)
+
 클라이언트 1.19.0, 테이블 133. GameAssembly.dll RVA와 IL2CPP 메타데이터, `src/data/companion-combat.json`의 `skills[id].raw.Operations` 및 `stateRows`를 대조했다. 정상 전투 중 메인 동료의 소환 시간 만료를 다룬다.
 
 **퇴장 시 동료의 OnStart 목록에 등록된 스킬이 다른 생존 개체에 건 작업을 시전자와 스킬 번호로 찾아 제거한다.** 전설 바이퍼의 경우 크리티컬 두 효과는 제거되고 스톤과 소환 공속은 자체 만료까지 유지되는 것으로 판단한다. 다른 해제나 덮어쓰기가 없다는 조건이다.
