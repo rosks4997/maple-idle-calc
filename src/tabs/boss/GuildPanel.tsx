@@ -28,7 +28,7 @@ export default function GuildPanel({ store, update, bw, kind, level, setLevel }:
         </div>
         <small className="hint">
           스탯창(일반 사냥)엔 일반 사냥 데미지 길드 스킬·노블레스가 들어 있고 이 콘텐츠 전용 길드 스킬은 없어요. 앞의 것은 빼고 뒤의 것은 더해요.
-          노블레스는 스탯창에 보이는 % 그대로. 현상수배 동료 지속 길드 스킬은 아직 안 넣었어요.
+          노블레스는 스탯창에 보이는 % 그대로.
         </small>
       </div>
     </Fold>

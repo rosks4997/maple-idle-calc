@@ -39,7 +39,7 @@ export function spread(store: StoreData, stage: string, custom: CustomTarget | u
 }
 /** 추천 동료 소환 시점: 6초부터 2초 간격으로 다 돌려 보고 가장 빨리 잡는/많이 깎는 시점 (메인 동료 없으면 at null) */
 export function bestSummon(store: StoreData, stage: string | undefined, custom: CustomTarget | undefined, relicPresetId?: string, ov?: Override) {
-  const T = custom ? custom.timeMs : bossWorth(store, stage).timeMs
+  const T = bossWorth(store, stage, custom).timeMs // 길드 보스는 사망 보너스까지 (custom.timeMs = 기본 50초, Codex 점검 ⑤)
   let best: { at: number | null; w: W; s: number } | null = null
   const first = custom?.guild ? GUILD[custom.guild].firstReadyMs : 6000 // 길드: 동료 첫 준비(토벌 12초)부터
   for (let at = first; at < T - 2000; at += 2000) {
@@ -203,7 +203,9 @@ export function recommendCompanions(store: StoreData, stage: string, custom: Cus
     }
     return subs.join() === c.ov.subs!.join() ? c : evalOv({ main: c.ov.main, subs })
   }
-  best = [...climbed, best].map(upgrade).map(fine).reduce((a, b) => better(b, a) ? b : a)
+  // 현상수배: 서브 1이 먼저 참전 → 서브 1·2 순서도 바꿔 봄 (Codex 점검 ⑥)
+  const swap = (x: Combo) => { const s = x.ov.subs!; return custom?.guild === 'wolf' && s.length > 1 ? [x, evalOv({ main: x.ov.main, subs: [s[1], s[0], ...s.slice(2)] })] : [x] }
+  best = [...climbed, best].map(upgrade).flatMap(swap).map(fine).reduce((a, b) => better(b, a) ? b : a)
   return best
 }
 const eqOf = (id: string) => (companionsJson as unknown as { id: string; equipped: { stat: string; values: number[] }[] }[]).find(c => c.id === id)?.equipped ?? []

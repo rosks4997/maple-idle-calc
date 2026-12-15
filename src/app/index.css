@@ -618,3 +618,58 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
   .head-actions { margin-top: auto; flex-direction: column; }
   .head-actions .btn.sm { padding: 0 4px; font-size: .78rem; }
 }
+
+/* 선택 목록: 항목은 자기 색(--oc, 등급 색) 아니면 기본 글자색. select 색(고른 등급)을 물려받아 전부 한 색이 되던 것 */
+select option { color: var(--oc, var(--text)); }
+/* 장비 비교: 지금 | 새 장비 나란히, 맨 위 결과 */
+.cmp-result { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); box-shadow: 0 4px 12px rgb(0 0 0 / .18); }
+.cmp-result > b { font-size: 1.05rem; }
+.cmp-result.good { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent-text); }
+.cmp-result.bad { background: color-mix(in srgb, var(--warn) 14%, var(--surface)); }
+.cmp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cmp-chips span { padding: 1px 7px; border-radius: 999px; background: var(--surface); color: var(--text-2); font-size: .78rem; font-weight: 600; }
+.cmp-grid { display: grid; grid-template-columns: minmax(3.6em, auto) minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px var(--sp-2); align-items: center; }
+.cmp-grid > .cmp-h { color: var(--text-dim); font-size: .78rem; font-weight: 700; }
+.cmp-grid > .cmp-sec { grid-column: 1 / -1; margin-top: var(--sp-2); color: var(--text-dim); font-size: .8rem; font-weight: 700; border-bottom: 1px solid var(--surface-3); padding-bottom: 2px; }
+.cmp-grid > .cmp-cur { color: var(--text-2); font-size: .88rem; overflow-wrap: anywhere; }
+.cmp-grid > .cmp-cur small { color: var(--text-dim); }
+.cmp-new { display: flex; gap: 4px; min-width: 0; }
+.cmp-new > * { min-width: 0; flex: 1 1 0; }
+.cmp-new > input { flex: 0 1 6.5em; }
+
+/* 장비 상세: 머리(그림·이름·칩·동작) → 탭 → 구역 카드. 옵션 한 줄 = 이름 · 값 (· 부여) · 단계 */
+.detail-head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.detail-head .item-name { color: var(--c, var(--text)); font-size: 1.1rem; }
+.detail-head .cmp-chips { margin-top: 4px; }
+.detail-head .cmp-chips span { background: var(--surface-2); }
+.detail-acts { display: flex; gap: 4px; margin-left: auto; }
+.detail-sec { padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-md); }
+.sec-title small { margin-left: 6px; font-weight: 600; }
+.opt-row { display: grid; grid-template-columns: minmax(0, 1fr) 6.4em 3.4em; gap: 6px; align-items: center; }
+.opt-row.sub { grid-template-columns: minmax(0, 1fr) 6em 5.6em 3.4em; }
+.opt-row > span:first-child { font-size: .9rem; font-weight: 600; }
+.step { justify-self: end; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text-dim); font-size: .72rem; font-weight: 800; white-space: nowrap; cursor: default; }
+.step.max { color: var(--accent-text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.step.off { color: var(--danger, #e5484d); }
+.pot-box { padding-left: var(--sp-2); border-left: 3px solid var(--c, var(--line)); }
+.pot.pot2 > .select { color: var(--c, inherit); }
+@media (max-width: 480px) {
+  .opt-row.sub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 3.4em; }
+  .opt-row.sub > :first-child { grid-column: 1 / -1; }
+}
+
+/* 비교·보관함 탭: 왼쪽 지금 장비 고정, 오른쪽 새 장비·보관함 (좁으면 위아래) */
+.cmp-cols { display: flex; flex-direction: column; gap: var(--sp-3); }
+.cmp-now { display: flex; flex-direction: column; gap: var(--sp-1); }
+.gear-card { gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line)); border-radius: var(--r-md); background: var(--surface); }
+.gear-card .item-name { color: var(--c, var(--text)); }
+.gear-lines { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px var(--sp-2); margin: 0; font-size: .86rem; }
+.gear-lines dt { color: var(--text-2); }
+.gear-lines dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gear-lines .sub { color: var(--text-dim); font-weight: 600; }
+.gear-pick { gap: var(--sp-2); }
+.cmp-grid.two { grid-template-columns: minmax(3.6em, auto) minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .cmp-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--sp-4); }
+  .cmp-now { position: sticky; top: var(--sp-2); }
+}

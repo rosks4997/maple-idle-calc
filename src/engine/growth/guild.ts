@@ -7,9 +7,9 @@ import type { SimResult } from '../sim/sim'
 export type GuildKind = 'boss' | 'wolf'
 export const GUILD = G
 /** 콘텐츠 전용 길드 스킬 [키, 이름, 콘텐츠, 스탯, 레벨별 raw] */
-// 토벌전 마스터리 81(쿨감 %)·82(버프 지속 %)는 docs/guild-content.md 표 값 (쿨감·버프 지속 계산이 생겨서 추가)
+// 토벌전 마스터리 81(쿨감 %)·82(버프 지속 %)·현상수배 1007(동료 지속 %)은 docs/guild-content.md 표 값 (쿨감·버프·동료 지속 계산이 생겨서 추가)
 export const GUILD_SKILLS = [...G.skills, ['mastery:81', '토벌전 재사용 대기시간 감소', 'boss', 'CoolTimeReduceRatio', [30, 60, 100]],
-  ['mastery:82', '토벌전 버프 지속시간', 'boss', 'BuffDurationRatio', [60, 120, 200]]] as [string, string, GuildKind, string, number[]][]
+  ['mastery:82', '토벌전 버프 지속시간', 'boss', 'BuffDurationRatio', [60, 120, 200]], ['mastery:1007', '현상수배 동료 지속시간', 'wolf', 'SupporterDurationRatio', [30, 60, 100]]] as [string, string, GuildKind, string, number[]][]
 /** 길드 콘텐츠에선 꺼지는 노블레스 (스탯창엔 있음): [키, 이름, 스탯] — 화면 % 그대로 입력 */
 export const NOBLESSE: [string, string, string][] = [
   ['noble:AttackPower', '노블레스 데미지 %', 'AttackPower'], ['noble:AttackPowerToBoss', '노블레스 보스 데미지 %', 'AttackPowerToBoss'],
@@ -47,12 +47,17 @@ const downMul = (down: [number, number, number][], t: number, mine: boolean, sta
  * 초과 피해도 점수에 들어감 (Codex 확인). 변신(1065) 후에도 보스 데미지 적용
  */
 export function guildBossRun(sim: SimResult, s: Stats, curve?: AvoidCurve, down: [number, number, number][] = []) {
+  // 위상마다 처치·무적을 따로 판정하고 피해·점수를 평균 (합친 로그로 하면 위상 넷의 타격이 한 무적 창에 같이 빠짐, Codex 점검 ②). 처치 수·전투 시간은 0ms 위상 (표시용)
+  const rs = (sim.phaseLogs ?? [sim.hitLog]).map(l => bossRun1(l, s, curve, down)), avg = (k: 'dealt' | 'score') => rs.reduce((a, r) => a + r[k], 0) / rs.length
+  return { ...rs[0], dealt: avg('dealt'), score: avg('score') }
+}
+function bossRun1(log: SimResult['hitLog'], s: Stats, curve: AvoidCurve | undefined, down: [number, number, number][]) {
   const B = G.boss, T = B.tiers as [number, number, number][]
   const base = factor(s, T[0][1], T[0][2], curve)
   let tier = 0, deaths = 0, left = T[0][0], dealt = 0, end = B.timeMs, immune = 0
   let f = 1
   const setTier = () => { const [, def, eva] = T[tier]; f = factor(s, def * (1 + Math.min(deaths, B.defUp.max) * B.defUp.raw / 1000), eva, curve) / base }
-  for (const [t, d, comp] of sim.hitLog) {
+  for (const [t, d, comp] of log) {
     if (t >= end) break
     if (t < immune) continue
     const x = d * f * downMul(down, t, !comp, s.statusDamage)

@@ -84,6 +84,8 @@ export function powerOf(store: StoreData, sd: StatsData, relicPresetId = activeI
 export interface CustomTarget { defense: number; timeMs: number; ccImmune: boolean; summonAt: number; guild?: GuildKind; level?: number
   /** 현상수배: 서브 1·2를 준비된 뒤 몇 ms 늦게 부를지 (combo.ts bestSubDelays) */
   subDelays?: number[] }
+/** 시전 시점이 바뀌는 옵션 (공속·쿨감·명중 → 발동 확률): 묶음 재계산 대신 다시 시뮬 (쿨감 1초가 0%로 나오던 것, Codex 점검 ①) */
+const SIM_KEYS = new Set<string>(['attackSpeed', 'coolSec', 'coolPct', 'accuracy'])
 /** 목표 보스: 직접 고른 것, 없으면 진행 챕터의 보스 (앱 전체 공통 기준) */
 export function targetStage(store: StoreData): string {
   const t = store.settings.target
@@ -134,7 +136,11 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   const lvOf = (id: string) => store.inventory.companions[id] ?? 1
   const chain = custom?.guild === 'wolf' ? { next: team.filter(x => x !== main).slice(0, 2).map((id, i) => ({ id, level: lvOf(id), delay: custom.subDelays?.[i] })), gapMs: GUILD.wolf.gapMs } : {}
   const companion = main ? { id: main, level: lvOf(main), at: summonAt ?? custom?.summonAt, ...chain } : undefined
-  const relic = mergeFx(rm)
+  // 동료 지속 raw = 스탯창 동료 소환 지속시간 % × 10 − 낀 유물 + 새 유물 + 현상수배 길드 마스터리 1007 (docs/guild-content.md, Codex 점검 ③). 스탯창 칸이 비어 있으면 낀 유물만 든 것으로
+  const sumSd = (ms: ReturnType<typeof models>) => ms.reduce((a, m) => a + ((m.fx.summonMul ?? 1) - 1) * 1000, 0)
+  const m1007 = custom?.guild === 'wolf' ? raw.guild?.['mastery:1007'] ?? 0 : 0
+  const sdRaw = (raw.power?.summonDuration != null ? Math.round(raw.power.summonDuration * 10) : sumSd(models(inStats))) - sumSd(models(inStats)) + sumSd(rm) + (m1007 > 0 ? [30, 60, 100][Math.min(m1007, 3) - 1] : 0)
+  const relic = { ...mergeFx(rm), summonMul: 1 + sdRaw / 1000 }
   // 버프 지속시간 raw = 스탯창 % × 10 − 낀 유물(무녀의 구슬) + 새 유물 (B13) + 토벌전 길드 마스터리 82
   const sumBd = (ms: ReturnType<typeof models>) => ms.reduce((a, m) => a + (m.fx.buffDur ?? 0), 0)
   const m82 = custom?.guild === 'boss' ? raw.guild?.['mastery:82'] ?? 0 : 0
@@ -157,7 +163,7 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   const run1 = (s: Stats, all: number, sl: number[], t: Target, rng: (() => number) | undefined, jobs: number[], m: SimInput['mp'] | null, bossLow?: [number, number][]) => simulateAvg({ bossLow,
     job, stats: s, target: t, curve, charLevel: level, baseLevels,
     bonus: bonus.slice(0, 4).map((b, i) => b + jobs[i]), allBonus: bonus[4] + all, masteries, slots: sl, durationMs: cb?.timeLimitMs ?? 60000, ccImmune: cb?.ccImmune, companion, relic, rng, mp: m ?? undefined, buffRaw,
-    bossBuff: custom ? undefined : fight.buffs, openWeakAt: fight.openAt,
+    bossBuff: custom ? undefined : fight.buffs, openWeakAt: custom ? undefined : fight.openAt, // 허수아비·길드엔 챕터 보스 버프가 없음 (천도나무용 명약이 배경 스테이지 따라 켜지던 것, Codex 점검 ④)
     playerCc: custom || store.settings.bossCc === 'off' ? undefined
       : bossCc(boss.stage, cb?.timeLimitMs ?? 60000, raw.power?.avoid ?? 0, curve, store.settings.bossCc === 'hit' ? undefined : store.settings.bossJumpMs ?? 700),
   })
@@ -180,8 +186,8 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
       const low = v > 0 ? sim : run(shift(stats, -1), v)
       r = hi.total / low.total
       r = v > 0 ? r : 1 / r
-    } else if (key === 'attackSpeedLine' || key === 'attackSpeed') {
-      r = run(bump('attackSpeed', v)).total / sim.total
+    } else if (key === 'attackSpeedLine' || SIM_KEYS.has(key)) {
+      r = run(bump(key === 'attackSpeedLine' ? 'attackSpeed' : key, v)).total / sim.total
     } else {
       r = simTotal(sim.groups, bump(key, v), tgt, curve) / sim.total
     }
@@ -210,6 +216,7 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
   /** 게임 스탯 코드 한 줄(화면 수치) → 딜 증가율(%). 장비 잠재·어빌리티·용사의 힘 공통 */
   const gainCode = (stat: string, v: number): number => {
     if (stat === 'AllSkillLevel') return gain('allSkillLevel', v) // 스킬 계수(시뮬) + 상시 패시브 (engine/skillLevel)
+    if (/^JobStep[1-4]SkillLevel$/.test(stat)) { const k = `job|${stat}|${v}`; if (!memo.has(k)) memo.set(k, gainLines([[stat, v]]).gain); return memo.get(k)! } // 차수 스킬 레벨: optionOf에 없어 0이던 것 (Codex 점검 ①)
     if (MP_CODES.has(stat)) {
       if (!sim || !mp || !v) return 0
       const k = `mp|${stat}|${v}`
@@ -257,13 +264,13 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
     let baseHit = 0, baseRun = 0
     return (stat, v) => {
       if (!v) return 0
-      if (stat === 'AllSkillLevel' || MP_CODES.has(stat)) return gainCode(stat, v) // 잠재 다른 줄과 거의 독립
+      if (stat === 'AllSkillLevel' || /^JobStep/.test(stat) || MP_CODES.has(stat)) return gainCode(stat, v) // 잠재 다른 줄과 거의 독립
       const o = optionOf(stat, v, level, base.subStat)
       if (!o) return 0
       const k = `${stat}|${v}`
       if (!m.has(k)) {
         const n = at(applyOption(b, o[0], o[1]))
-        const r = o[0] === 'attackSpeed' ? run(n).total / (baseRun ||= run(base).total)
+        const r = SIM_KEYS.has(o[0]) ? run(n).total / (baseRun ||= run(base).total)
           : simTotal(sim.groups, n, tgt, curve) / (baseHit ||= simTotal(sim.groups, base, tgt, curve))
         m.set(k, (r - 1) * 100)
       }

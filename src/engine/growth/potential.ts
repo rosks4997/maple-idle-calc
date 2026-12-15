@@ -15,7 +15,7 @@ export function sumDist(lines: W[][]): W[] {
 /** 현재 합 cur 대비 한 번 돌렸을 때: 더 좋을 확률, 기억하기로 좋은 것만 남길 때 1회 기대 상승,
  *  상위 top 목표(나올 때까지 돌림)의 기준·평균 횟수·기대 상승 */
 export function cubeOutlook(dist: W[], cur: number, top: number) {
-  const eps = 1e-9
+  const eps = 1e-6 // 분포 합은 소수 6자리로 묶어서(merge) 지금 값도 같은 해상도로 비교. 1e-9면 같은 결과(8.955224 vs 8.9552238…)를 개선으로 셈 (Codex 점검 ⑦)
   const pBetter = dist.filter(d => d.w > cur + eps).reduce((t, d) => t + d.p, 0)
   const keepGain = dist.reduce((t, d) => t + d.p * Math.max(d.w - cur, 0), 0)
   const atLeast = dist.filter(d => d.w >= cur - eps).reduce((t, d) => t + d.p, 0) // 현재가 상위 몇 %

@@ -90,3 +90,9 @@ test('큐브 목표: 지금이 이미 상위 기준 안이면 상승 0 (위쪽 �
   expect(cubeOutlook(d, 6, 0.1).gain).toBe(0)
   expect(cubeOutlook(d, 4, 0.1).gain).toBeGreaterThan(0)
 })
+
+test('큐브: 분포 반올림(6자리) 때문에 지금과 같은 결과를 더 좋다고 세지 않음', () => {
+  const o = cubeOutlook([{ w: 8.955224, p: 0.5 }, { w: 1, p: 0.5 }], 8.955223880597, 0.1)
+  expect(o.pBetter).toBe(0)
+  expect(o.atLeast).toBeCloseTo(0.5)
+})

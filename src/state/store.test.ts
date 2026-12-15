@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { brokenData, dropBroken, load, parse, save, emptyStore } from './store'
+import { brokenData, dropBroken, load, parse, save, emptyStore, stash, boxPart } from './store'
 
 // node엔 localStorage가 없어서 간단한 가짜
 const mem = new Map<string, string>()
@@ -51,4 +51,11 @@ test('불러오기: 프리셋 모양이 틀려도 기본값으로 채움', () =>
   expect(p.presets.ability).toHaveLength(1)
   expect(p.inventory.relics).toEqual({})
   expect(() => parse('{"version":2}')).toThrow()
+})
+
+test('보관함: 반지1·2는 같은 보관함 (같은 반지면 한 번만)', () => {
+  const d = emptyStore(), g = { item: 110003, level: 100 }
+  stash(d, 'Ring', g); stash(d, 'Ring2', g)
+  expect(d.inventory.gearBox!.length).toBe(1)
+  expect(boxPart('Ring2')).toBe(boxPart('Ring'))
 })

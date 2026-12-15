@@ -38,11 +38,13 @@ export interface Inventory {
   gearBox?: BoxGear[]
 }
 export interface BoxGear { id: string; part: string; gear: GearItem }
+/** 보관함 칸: 반지1·2는 같은 반지를 끼는 두 칸이라 보관함을 같이 씀 (사용자 지정) */
+export const boxPart = (p: string) => p === 'Ring2' ? 'Ring' : p
 /** 장비를 보관함에 넣기 (같은 장비가 이미 있으면 안 넣음) */
 export function stash(d: StoreData, part: string, g?: GearItem) {
   if (!g?.item) return
   const box = d.inventory.gearBox ??= [], json = JSON.stringify(g)
-  if (!box.some(b => b.part === part && JSON.stringify(b.gear) === json)) box.push({ id: newId(), part, gear: JSON.parse(json) })
+  if (!box.some(b => boxPart(b.part) === boxPart(part) && JSON.stringify(b.gear) === json)) box.push({ id: newId(), part, gear: JSON.parse(json) })
 }
 
 export interface Settings {

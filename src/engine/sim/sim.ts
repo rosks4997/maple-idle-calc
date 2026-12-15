@@ -62,6 +62,8 @@ export interface SimResult { groups: SimGroup[]; casts: Record<number, number>; 
   /** 그래프·시퀀스용: 시전 [초 ms, 스킬], 초별 스킬별 딜, 버프·상대 디버프 구간 */
   /** 타격마다 [ms, 피해, 동료면 소환 ms + 1 (내 타격 0)] (보호막·회복·길드 콘텐츠 계산용) */
   hitLog: [number, number, number][]
+  /** simulateAvg: 위상별 hitLog (피해 안 나눔). 처치·무적처럼 비선형인 계산은 위상마다 따로 한 뒤 평균 (Codex 점검 ②) */
+  phaseLogs?: [number, number, number][][]
   /** 내 공격 빈도 (피해 작업 수 / ms, Dot 표시 제외): 유물 '공격 시' 확률 발동용 */
   atkPerMs: number
   events: [number, number][]; perSecond: Record<number, number[]>; bars: { name: string; debuff: boolean; spans: [number, number][] }[]
@@ -377,6 +379,7 @@ export function simulateAvg(inp: SimInput, phases = [0, 250, 500, 750]): SimResu
     total: rs.reduce((s, r) => s + r.total, 0) / n,
     timeline: avg(rs.map(r => r.timeline)),
     perSecond: Object.fromEntries([...new Set(rs.flatMap(r => Object.keys(r.perSecond)))].map(k => [k, avg(rs.map(r => r.perSecond[+k] ?? []))])),
+    phaseLogs: rs.map(r => r.hitLog),
     hitLog: rs.flatMap(r => r.hitLog.map(([t, d, c]) => [t, d / n, c] as [number, number, number])).sort((a, b) => a[0] - b[0]),
     bySkill: r0.bySkill.map(b => ({ ...b, dmg: by.get(b.name) ?? 0 })).sort((a, b) => b.dmg - a.dmg),
   }
