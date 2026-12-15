@@ -15,7 +15,7 @@ import BossPattern from './BossPattern'
 import ComboCard from './ComboCard'
 import { DpsChart, Sequence, big, pctOf } from './SimCharts'
 import { activesOf } from './Skills'
-import { DEFAULT_JOB, MOVE_ONLY, jobData } from '../engine/jobs'
+import { DEFAULT_JOB, MOVE_ONLY, VERIFIED, jobData } from '../engine/jobs'
 
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goStats?: () => void }
 
@@ -27,7 +27,15 @@ const moveTextOf = (name: (id: number) => string) => (m: Move) => m.kind === 're
   : m.kind === 'replace' ? `${name(m.a)} → ${name(m.b!)}` : m.kind === 'swap' ? `${name(m.a)} ↔ ${name(m.b!)} 자리 바꾸기` : `${name(m.a)} ${slot(m.to!)}으로 옮기기`
 
 export default function Boss({ store, update, goStats }: Props) {
-  const [content, setContent] = useState<(typeof CONTENTS)[number]['id']>('chapter')
+  // 스탯 프리셋을 바꾸면 탭이 다시 열리므로(App key) 보던 콘텐츠는 설정에 둠
+  type ContentId = (typeof CONTENTS)[number]['id']
+  const content = (CONTENTS.some(c => c.id === store.settings.bossContent) ? store.settings.bossContent : 'chapter') as ContentId
+  const setContent = (c: ContentId) => update(d => {
+    d.settings.bossContent = c
+    const p = d.settings.contentStats?.[c]
+    if (p && d.presets.stats.some(x => x.id === p)) d.settings.activeStats = p
+  })
+  const pickStats = (id: string) => update(d => { d.settings.activeStats = id; (d.settings.contentStats ??= {})[content] = id })
   // 목표 보스는 앱 공통 (홈·성장 추천·효율 계산이 같은 보스를 봄)
   const stage = targetStage(store)
   const setStage = (v: string) => update(d => { d.settings.target = v })
@@ -116,7 +124,12 @@ export default function Boss({ store, update, goStats }: Props) {
           <div className="seg" role="tablist">
             {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
           </div>
-          {job !== DEFAULT_JOB && <div className="notice">
+          <Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
+            <Select value={activeId(store, 'stats')} onChange={e => pickStats(e.target.value)}>
+              {store.presets.stats.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </Select>
+          </Field>
+          {!VERIFIED.has(job) && <div className="notice">
             <b>{jobData(job).name}: 검증 전</b>
             <small> 클라이언트 스킬 자료를 그대로 해석한 결과라 게임과 다를 수 있어요 (바이퍼만 실측 대조).{sim.unsupported ? ` 아직 해석 못 하는 동작: ${sim.unsupported.join(', ')}` : ''}</small>
           </div>}

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { DEFAULT_STATS } from './damage'
 import { JOBS } from './jobs'
 import { evalCond, evalExpr } from './jobSim'
-import { simulate } from './viperSim'
+import { simulate } from './sim'
 
 test('조건식', () => {
   const look = (n: string, a: string[]) => n === 'CreatureStateCount' ? (a[1] === 'X' ? 10 : 0) : n === 'Trigger.StateName' ? 'HolyCharge' : 1

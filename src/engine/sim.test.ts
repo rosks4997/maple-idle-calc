@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { DEFAULT_STATS } from './damage'
-import { MASTERIES, mpCost, potionAmount, simTotal, simulate, simulateAvg } from './viperSim'
+import { potionAmount, simTotal, simulate, simulateAvg } from './sim'
+import { MASTERIES, mpCost } from './viper'
 
 const base = {
   stats: { ...DEFAULT_STATS, attack: 1e6, attackSpeed: 50 }, target: { defense: 0, evasion: 0, isBoss: true }, charLevel: 130,

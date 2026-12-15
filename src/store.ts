@@ -61,6 +61,9 @@ export interface Settings {
   target?: string
   /** 캐릭터 탭에서 고른 스탯 프리셋. 다른 탭은 여기 연결된 프리셋으로 열림 */
   activeStats?: string
+  /** 보스 탭에서 보던 콘텐츠, 콘텐츠별로 마지막에 고른 스탯 프리셋 (그 콘텐츠로 가면 활성 스탯을 그걸로) */
+  bossContent?: string
+  contentStats?: Record<string, string>
   /** 레벨업 계산기 입력 */
   leveling?: LevelPlan
   /** 마법 부여·옵션 변환 추천에서 일반 몬스터 사냥 비중 (0~1, 기본 0.5) */

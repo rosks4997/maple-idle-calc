@@ -1,5 +1,5 @@
 // 바이퍼 외 직업 보스전 시뮬: Codex 추출 스킬 작업(Operations)을 그대로 해석 (자료 docs/<job>-combat.md, scripts/slim-jobs.mjs).
-// 손으로 맞춘 바이퍼(viperSim)와 달리 인게임 대조 전 = 미검증. 모르는 작업 종류는 건너뛰고 unsupported에 모음
+// 손으로 맞춘 바이퍼(viper.ts)와 달리 인게임 대조 전 = 미검증. 모르는 작업 종류는 건너뛰고 unsupported에 모음
 // 해석하는 것: 피해(GetDamageR·GetDotR), 나·적 스탯 버프(ModStat·ModStatR·ModStatOnTick), 상태 중첩·지우기, 연계 스킬·투사체,
 // 공격 시·액티브 사용 시·타이머·상태 발동 패시브(확률은 기대값 누적), 스킬별 최종뎀(메이플 용사), 차수 스킬 레벨 버프
 // + Codex 보완 규칙(docs/job-sim-rules.md): 피해 파이프라인 채널, 계수 매크로, 스킬 교체·값 덮어쓰기·작업 끄기, 투사체 보정·발사, 서번트 복제, 쿨 줄이기, 중첩 상한
@@ -7,7 +7,7 @@
 import { MOVE_ONLY, addState, at, curve as F, isBuffState, jobData, masteryMods, type Iv, type JSkill, type Op } from './jobs'
 import { avoidChance } from './damage'
 import { optionOf } from './statCode'
-import type { Ctx, Hit, Hooks } from './viperSim'
+import type { Ctx, Hit, Hooks } from './sim'
 
 const PER_TICK = new Set(['GetDamageR', 'GetDotR', 'UseSkill', 'UseSkillToTarget', 'CreateProjectile', 'CreateServantProjectile', 'FireProjectile', 'State'])
 const jobOf = (id: number) => Math.floor(id / 1000) % 10

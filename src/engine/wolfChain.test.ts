@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { DEFAULT_STATS } from './damage'
-import { simulate } from './viperSim'
+import { simulate } from './sim'
 import companions from '../data/companions.json'
 
 test('현상수배: 메인 → 서브 1 → 서브 2를 35초 간격 + 늦게 부르기만큼 (Codex 1.19.0 대조)', () => {

@@ -18,6 +18,8 @@ const FILES = import.meta.glob<JobData>('../data/jobs/[a-z]*.json', { eager: tru
 export const JOBS: Record<string, JobData> = Object.fromEntries(Object.values(FILES).map(d => [d.job, d]))
 export type Job = string
 export const DEFAULT_JOB = 'viper'
+/** 인게임 대조로 맞춘 직업 ('검증 전' 안내 안 띄움). 손으로 맞춘 동작은 sim.ts HOOKS에 등록 */
+export const VERIFIED = new Set([DEFAULT_JOB])
 export const jobData = (job?: string) => JOBS[job ?? DEFAULT_JOB] ?? JOBS[DEFAULT_JOB]
 /** 버프 지속시간(스탯 87)이 늘리는 상태 = StateData.Buff (src/data/buff-duration.json, Codex 정리. 축약 직업 자료엔 Buff 표시가 없음) */
 const BUFF_STATES = new Map(Object.entries(buffDur.buffStatesByJob).map(([j, l]) => [j, new Set(l.map(x => x.state))]))

@@ -1,6 +1,6 @@
 // 유물·동료 조합 추천. 보스 탭에서 고른 보스·동료 소환 시점 그대로, 조합만 바꿔 다시 시뮬
 import { inheritRatio } from './engine/companionSim'
-import { clearCheck } from './engine/viperSim'
+import { clearCheck } from './engine/sim'
 import { GUILD, guildBossRun, wolfBestOrbs } from './engine/guild'
 import bosses from '../data/stage-bosses.json'
 import companionsJson from './data/companions.json'

@@ -2,7 +2,7 @@
 import { needed } from './engine/bossPlan'
 import { applyOption, type OptionKey } from './engine/damage'
 import { jobData, statName } from './engine/jobs'
-import { simTotal } from './engine/viperSim'
+import { simTotal } from './engine/sim'
 import { bestStage, bestSubDelays, bestSummon, recommendCompanions, recommendRelics, needMul, spread, verdict, type Combo } from './combo'
 import { optimizePlan } from './optimize'
 import { activeId, findPreset, type StatsData, type StoreData } from './store'

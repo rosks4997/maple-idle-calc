@@ -2,7 +2,7 @@
 // 시뮬은 첫 단계 방어·회피로 한 번 돌리고, 단계가 바뀌면 타격마다 방어·명중 비율만 다시 곱함 (ponytail: 타격별 방관 변화는 스탯창 방관으로 근사)
 import G from '../data/guild-calc.json'
 import { avoidChance, type AvoidCurve, type Stats } from './damage'
-import type { SimResult } from './viperSim'
+import type { SimResult } from './sim'
 
 export type GuildKind = 'boss' | 'wolf'
 export const GUILD = G

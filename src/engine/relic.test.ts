@@ -102,7 +102,7 @@ test('확률 중첩 평균: 포아송 E[min(N, max)]', async () => {
 })
 
 test('은 펜던트: 보스 회복량이 붙은 평균 중첩만큼 줄어듦', async () => {
-  const { clearCheck } = await import('./viperSim')
+  const { clearCheck } = await import('./sim')
   const r = { hitLog: [[1000, 50, 0], [20000, 30, 0]], atkPerMs: 0.01 } as never // 초당 10번 공격 → 30초 안에 중첩 가득
   const ev = [{ t: 10000, kind: 'heal' as const, amt: 20 }]
   expect(clearCheck(r, 100, ev).done).toBeCloseTo(0.6) // 100 − 50 + 20 − 30 = 40 남음

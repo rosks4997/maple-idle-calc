@@ -1,6 +1,6 @@
 // 보스 탭 그래프: 초별 딜(스킬별 누적 막대) + 스킬 시퀀스·버프/디버프 구간. 라이브러리 없이 SVG
 import { useState } from 'react'
-import type { SimResult } from '../engine/viperSim'
+import type { SimResult } from '../engine/sim'
 
 const COLORS = ['#4e79a7', '#f28e2b', '#e15759', '#59a14f', '#b07aa1', '#edc948', '#76b7b2']
 const OTHER = '#8b95a1'

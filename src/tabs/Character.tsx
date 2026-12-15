@@ -3,10 +3,10 @@ import { DEFAULT_STATS, type Stats } from '../engine/damage'
 import PresetBar from '../PresetBar'
 import { activeId, findPreset, switchJob, type CompanionPreset, type PresetKind, type StatsData, type StoreData } from '../store'
 import { Button, Card, Check, Field, Fold, NumberInput, Select, Sheet } from '../ui'
-import { MP_REGEN_BASE, potionAmount } from '../engine/viperSim'
+import { MP_REGEN_BASE, potionAmount } from '../engine/sim'
 import { GUILD_OFF, autoSkillBonus, equippedRelics, powerOf } from '../worth'
 import { powerText, type PowerExtra } from '../engine/combatPower'
-import { DEFAULT_JOB, JOB_LIST, jobData, ownerOf, statName } from '../engine/jobs'
+import { DEFAULT_JOB, JOB_LIST, VERIFIED, jobData, ownerOf, statName } from '../engine/jobs'
 
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goBoss?: () => void }
 
@@ -89,7 +89,7 @@ export default function Character({ store, update, goBoss }: Props) {
         <div className="stack">
           <Field label="직업">
             <Select value={profile.job ?? DEFAULT_JOB} onChange={e => update(d => switchJob(d, e.target.value, ownerOf, d.profile.job ?? DEFAULT_JOB))}>
-              {JOB_LIST.map(j => <option key={j.job} value={j.job}>{j.name}{j.job === DEFAULT_JOB ? '' : ' (검증 전)'}</option>)}
+              {JOB_LIST.map(j => <option key={j.job} value={j.job}>{j.name}{VERIFIED.has(j.job) ? '' : ' (검증 전)'}</option>)}
             </Select>
           </Field>
           <div className="grid g3">
