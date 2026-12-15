@@ -1,0 +1,1437 @@
+{
+  "version": {
+    "client": "1.19.0",
+    "table": 133,
+    "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f",
+    "asOf": "2026-12-14",
+    "region": "KR",
+    "scope": "공유용 제외 권고. 출시 일정 미확인"
+  },
+  "relics": [],
+  "companions": [],
+  "gear": [
+    "603001",
+    "603002",
+    "603003",
+    "603004",
+    "603005",
+    "603006",
+    "603007",
+    "603008",
+    "604001",
+    "604002",
+    "604003",
+    "604004",
+    "604005",
+    "604006",
+    "604007",
+    "604008",
+    "611001",
+    "611002",
+    "611003",
+    "611004",
+    "611005",
+    "611006",
+    "611007",
+    "611008",
+    "612001",
+    "612002",
+    "612003",
+    "612004",
+    "612005",
+    "612006",
+    "612007",
+    "612008",
+    "613001",
+    "613002",
+    "613003",
+    "613004",
+    "613005",
+    "613006",
+    "613007",
+    "613008",
+    "614001",
+    "614002",
+    "614003",
+    "614004",
+    "614005",
+    "614006",
+    "614007",
+    "614008"
+  ],
+  "skills": [],
+  "stages": [],
+  "images": [],
+  "uncertain": [
+    {
+      "kind": "gear",
+      "id": "101006",
+      "reason": "GEAR_10_1_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "102006",
+      "reason": "GEAR_10_2_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "103006",
+      "reason": "GEAR_10_3_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "104006",
+      "reason": "GEAR_10_4_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "201006",
+      "reason": "GEAR_20_1_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "202006",
+      "reason": "GEAR_20_2_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "203006",
+      "reason": "GEAR_20_3_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "204006",
+      "reason": "GEAR_20_4_SHOULDER 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "101007",
+      "reason": "GEAR_10_1_BELT 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "102007",
+      "reason": "GEAR_10_2_BELT 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "103007",
+      "reason": "GEAR_10_3_BELT 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "104007",
+      "reason": "GEAR_10_4_BELT 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "101008",
+      "reason": "GEAR_10_1_SHOES 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "gear",
+      "id": "102008",
+      "reason": "GEAR_10_2_SHOES 일반 소환 보상 미등록. 초기·구형 데이터와 미출시를 구별할 수 없음."
+    },
+    {
+      "kind": "skill",
+      "id": 72031,
+      "reason": "icons.skills에만 매핑되고 SkillTable·HeroSkillTable에 행 없음. 잔존 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/72031.png",
+      "reason": "스킬 72031 본문 없음. 공개 이력 미확인."
+    },
+    {
+      "kind": "skill",
+      "id": 73090,
+      "reason": "icons.skills에만 매핑되고 SkillTable·HeroSkillTable에 행 없음. 잔존 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/73090.png",
+      "reason": "스킬 73090 본문 없음. 공개 이력 미확인."
+    },
+    {
+      "kind": "image",
+      "id": "skills/GUILD_ATTACKPOWER_FINAL.png",
+      "reason": "skillSprites에 있으나 테이블에서 해당 이름의 직접 참조 미확인. 별칭·구형 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/GUILD_ATTACKPOWER_DAMAGE.png",
+      "reason": "skillSprites에 있으나 테이블에서 해당 이름의 직접 참조 미확인. 별칭·구형 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/92030_2.png",
+      "reason": "skillSprites에 있으나 테이블에서 해당 이름의 직접 참조 미확인. 별칭·구형 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/skill_91001024_icon.png",
+      "reason": "skillSprites에 있으나 테이블에서 해당 이름의 직접 참조 미확인. 별칭·구형 리소스 가능."
+    },
+    {
+      "kind": "image",
+      "id": "skills/GUIKD_BREAKPOWER.png",
+      "reason": "skillSprites에 있으나 테이블에서 해당 이름의 직접 참조 미확인. 별칭·구형 리소스 가능."
+    },
+    {
+      "kind": "item",
+      "id": "PASS_SUMMON_CUBE_1",
+      "reason": "ItemTable에 정의. 별도 판매·보상 연결 미확인. 세 코드가 PASS_EVENT_2.png 공유."
+    },
+    {
+      "kind": "item",
+      "id": "PASS_SUMMON_CUBE_2",
+      "reason": "ItemTable에 정의. 별도 판매·보상 연결 미확인. 세 코드가 PASS_EVENT_2.png 공유."
+    },
+    {
+      "kind": "item",
+      "id": "PASS_SUMMON_CUBE_3",
+      "reason": "ItemTable에 정의. 별도 판매·보상 연결 미확인. 세 코드가 PASS_EVENT_2.png 공유."
+    },
+    {
+      "kind": "image",
+      "id": "items/PASS_EVENT_2.png",
+      "reason": "PASS_SUMMON_CUBE_1~3의 공용 이미지. 출시 이력 미확인."
+    },
+    {
+      "kind": "gearOption",
+      "id": 10107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 10207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 10307,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 10407,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20307,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20407,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 30107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 30207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 30407,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 40107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 40207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 60107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 60207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 60307,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 60407,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 61107,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 61207,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 61307,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 61407,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 101013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 101014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 102013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 102014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 103013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 103014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 104013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 104014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 201013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 201014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 202013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 202014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 203013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 203014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 204013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 204014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 301013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 301014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 302013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 302014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 303013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 303014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 304013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 304014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 401013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 401014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 402014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 403014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 404014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 501014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 502014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 503014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 7051304,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20513014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 20514014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 70513019,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990403014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990404014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990501014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990502014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990503014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990504014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990511014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990512014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990513014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514001,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514002,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514003,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514004,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514005,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514006,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514007,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514008,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514009,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514010,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514011,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514012,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514013,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    },
+    {
+      "kind": "gearOption",
+      "id": 990514014,
+      "reason": "장비 315행의 main·fixedSub·randomSub에 직접 연결되지 않음. 예비·구형·다른 용도 구분 불가."
+    }
+  ],
+  "evidence": {
+    "603001": "GEAR_60_3_CAP → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603002": "GEAR_60_3_CLOTHES → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603003": "GEAR_60_3_PANTS → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603004": "GEAR_60_3_GLOVE → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603005": "GEAR_60_3_CAPE → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603006": "GEAR_60_3_SHOULDER → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603007": "GEAR_60_3_BELT → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "603008": "GEAR_60_3_SHOES → GEAR_MYSTIC_TIER3. 첫 소환 등급 41, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604001": "GEAR_60_4_CAP → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604002": "GEAR_60_4_CLOTHES → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604003": "GEAR_60_4_PANTS → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604004": "GEAR_60_4_GLOVE → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604005": "GEAR_60_4_CAPE → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604006": "GEAR_60_4_SHOULDER → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604007": "GEAR_60_4_BELT → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "604008": "GEAR_60_4_SHOES → GEAR_MYSTIC_TIER4. 첫 소환 등급 43, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611001": "GEAR_61_1_CAP → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611002": "GEAR_61_1_CLOTHES → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611003": "GEAR_61_1_PANTS → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611004": "GEAR_61_1_GLOVE → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611005": "GEAR_61_1_CAPE → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611006": "GEAR_61_1_SHOULDER → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611007": "GEAR_61_1_BELT → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "611008": "GEAR_61_1_SHOES → GEAR_MYSTICPLUS_TIER1. 첫 소환 등급 45, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612001": "GEAR_61_2_CAP → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612002": "GEAR_61_2_CLOTHES → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612003": "GEAR_61_2_PANTS → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612004": "GEAR_61_2_GLOVE → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612005": "GEAR_61_2_CAPE → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612006": "GEAR_61_2_SHOULDER → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612007": "GEAR_61_2_BELT → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "612008": "GEAR_61_2_SHOES → GEAR_MYSTICPLUS_TIER2. 첫 소환 등급 47, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613001": "GEAR_61_3_CAP → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613002": "GEAR_61_3_CLOTHES → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613003": "GEAR_61_3_PANTS → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613004": "GEAR_61_3_GLOVE → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613005": "GEAR_61_3_CAPE → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613006": "GEAR_61_3_SHOULDER → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613007": "GEAR_61_3_BELT → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "613008": "GEAR_61_3_SHOES → GEAR_MYSTICPLUS_TIER3. 첫 소환 등급 49, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614001": "GEAR_61_4_CAP → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614002": "GEAR_61_4_CLOTHES → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614003": "GEAR_61_4_PANTS → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614004": "GEAR_61_4_GLOVE → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614005": "GEAR_61_4_CAPE → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614006": "GEAR_61_4_SHOULDER → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614007": "GEAR_61_4_BELT → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인.",
+    "614008": "GEAR_61_4_SHOES → GEAR_MYSTICPLUS_TIER4. 첫 소환 등급 50, 성장표와 넥슨 NOW 상한 40. 별도 지급 경로 미확인."
+  }
+}

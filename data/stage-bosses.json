@@ -1,0 +1,405 @@
+{
+ "note": "챕터 보스(스테이지 마지막 판). 사용자 제공 2026-12-13. bossHp는 bossHpText(게임 표기, 앞 두 단위만 표시라 근사)를 정수로 환산. 몬스터 수 전부 1.",
+ "bosses": [
+  {
+   "stage": "1-4",
+   "bossHp": 3400,
+   "bossHpText": "3,400",
+   "defense": 1000,
+   "accuracy": 3,
+   "evasion": 3
+  },
+  {
+   "stage": "2-8",
+   "bossHp": 26350,
+   "bossHpText": "26,350",
+   "defense": 1000,
+   "accuracy": 11,
+   "evasion": 11
+  },
+  {
+   "stage": "3-10",
+   "bossHp": 419068,
+   "bossHpText": "419,068",
+   "defense": 1000,
+   "accuracy": 20,
+   "evasion": 20
+  },
+  {
+   "stage": "4-10",
+   "bossHp": 3333447,
+   "bossHpText": "3,333,447",
+   "defense": 2000,
+   "accuracy": 29,
+   "evasion": 29
+  },
+  {
+   "stage": "5-10",
+   "bossHp": 11554456,
+   "bossHpText": "11,554,456",
+   "defense": 2050,
+   "accuracy": 38,
+   "evasion": 38
+  },
+  {
+   "stage": "6-10",
+   "bossHp": 33276834,
+   "bossHpText": "33,276,834",
+   "defense": 2100,
+   "accuracy": 47,
+   "evasion": 47
+  },
+  {
+   "stage": "7-10",
+   "bossHp": 89514684,
+   "bossHpText": "89,514,684",
+   "defense": 2150,
+   "accuracy": 56,
+   "evasion": 56
+  },
+  {
+   "stage": "8-10",
+   "bossHp": 261800000,
+   "bossHpText": "2억 6,180만",
+   "defense": 2200,
+   "accuracy": 65,
+   "evasion": 65
+  },
+  {
+   "stage": "9-10",
+   "bossHp": 691150000,
+   "bossHpText": "6억 9,115만",
+   "defense": 2250,
+   "accuracy": 74,
+   "evasion": 74
+  },
+  {
+   "stage": "10-10",
+   "bossHp": 1693330000,
+   "bossHpText": "16억 9,333만",
+   "defense": 2300,
+   "accuracy": 83,
+   "evasion": 83
+  },
+  {
+   "stage": "11-10",
+   "bossHp": 4030140000,
+   "bossHpText": "40억 3,014만",
+   "defense": 2350,
+   "accuracy": 92,
+   "evasion": 92
+  },
+  {
+   "stage": "12-10",
+   "bossHp": 9591730000,
+   "bossHpText": "95억 9,173만",
+   "defense": 2400,
+   "accuracy": 101,
+   "evasion": 101
+  },
+  {
+   "stage": "13-10",
+   "bossHp": 22828320000,
+   "bossHpText": "228억 2,832만",
+   "defense": 2450,
+   "accuracy": 110,
+   "evasion": 110
+  },
+  {
+   "stage": "14-10",
+   "bossHp": 54582530000,
+   "bossHpText": "545억 8,253만",
+   "defense": 2500,
+   "accuracy": 119,
+   "evasion": 119
+  },
+  {
+   "stage": "15-10",
+   "bossHp": 117858020000,
+   "bossHpText": "1178억 5,802만",
+   "defense": 2550,
+   "accuracy": 128,
+   "evasion": 128
+  },
+  {
+   "stage": "16-10",
+   "bossHp": 242787530000,
+   "bossHpText": "2427억 8,753만",
+   "defense": 2600,
+   "accuracy": 137,
+   "evasion": 137
+  },
+  {
+   "stage": "17-10",
+   "bossHp": 468579940000,
+   "bossHpText": "4685억 7,994만",
+   "defense": 2650,
+   "accuracy": 146,
+   "evasion": 146
+  },
+  {
+   "stage": "18-10",
+   "bossHp": 904359280000,
+   "bossHpText": "9043억 5,928만",
+   "defense": 2700,
+   "accuracy": 155,
+   "evasion": 155
+  },
+  {
+   "stage": "19-10",
+   "bossHp": 1745400000000,
+   "bossHpText": "1조 7,454억",
+   "defense": 2750,
+   "accuracy": 164,
+   "evasion": 164
+  },
+  {
+   "stage": "20-10",
+   "bossHp": 3368600000000,
+   "bossHpText": "3조 3,686억",
+   "defense": 2800,
+   "accuracy": 173,
+   "evasion": 173
+  },
+  {
+   "stage": "21-10",
+   "bossHp": 6501400000000,
+   "bossHpText": "6조 5,014억",
+   "defense": 2850,
+   "accuracy": 182,
+   "evasion": 182
+  },
+  {
+   "stage": "22-10",
+   "bossHp": 17319900000000,
+   "bossHpText": "17조 3,199억",
+   "defense": 2900,
+   "accuracy": 191,
+   "evasion": 191
+  },
+  {
+   "stage": "23-10",
+   "bossHp": 42295300000000,
+   "bossHpText": "42조 2,953억",
+   "defense": 2950,
+   "accuracy": 200,
+   "evasion": 200
+  },
+  {
+   "stage": "24-10",
+   "bossHp": 93895700000000,
+   "bossHpText": "93조 8,957억",
+   "defense": 3000,
+   "accuracy": 209,
+   "evasion": 209
+  },
+  {
+   "stage": "25-10",
+   "bossHp": 208448400000000,
+   "bossHpText": "208조 4,484억",
+   "defense": 3050,
+   "accuracy": 218,
+   "evasion": 218
+  },
+  {
+   "stage": "26-10",
+   "bossHp": 462755600000000,
+   "bossHpText": "462조 7,556억",
+   "defense": 3100,
+   "accuracy": 227,
+   "evasion": 227
+  },
+  {
+   "stage": "27-10",
+   "bossHp": 1027317500000000,
+   "bossHpText": "1027조 3,175억",
+   "defense": 3150,
+   "accuracy": 236,
+   "evasion": 236
+  },
+  {
+   "stage": "28-10",
+   "bossHp": 2280644900000000,
+   "bossHpText": "2280조 6,449억",
+   "defense": 3200,
+   "accuracy": 245,
+   "evasion": 245
+  },
+  {
+   "stage": "29-15",
+   "bossHp": 5199870500000000,
+   "bossHpText": "5199조 8,705억",
+   "defense": 3250,
+   "accuracy": 254,
+   "evasion": 254
+  },
+  {
+   "stage": "30-15",
+   "bossHp": 11855000000000000,
+   "bossHpText": "1경 1,855조",
+   "defense": 3300,
+   "accuracy": 263,
+   "evasion": 263
+  },
+  {
+   "stage": "31-15",
+   "bossHp": 27031000000000000,
+   "bossHpText": "2경 7,031조",
+   "defense": 3350,
+   "accuracy": 272,
+   "evasion": 272
+  },
+  {
+   "stage": "32-15",
+   "bossHp": 61630000000000000,
+   "bossHpText": "6경 1,630조",
+   "defense": 3400,
+   "accuracy": 283,
+   "evasion": 283
+  },
+  {
+   "stage": "33-15",
+   "bossHp": 140517000000000000,
+   "bossHpText": "14경 517조",
+   "defense": 3450,
+   "accuracy": 294,
+   "evasion": 294
+  },
+  {
+   "stage": "34-15",
+   "bossHp": 320381000000000000,
+   "bossHpText": "32경 381조",
+   "defense": 3500,
+   "accuracy": 305,
+   "evasion": 305
+  },
+  {
+   "stage": "35-15",
+   "bossHp": 730468000000000000,
+   "bossHpText": "73경 468조",
+   "defense": 3550,
+   "accuracy": 340,
+   "evasion": 320
+  },
+  {
+   "stage": "36-15",
+   "bossHp": 1665468000000000000,
+   "bossHpText": "166경 5,468조",
+   "defense": 3600,
+   "accuracy": 375,
+   "evasion": 335
+  },
+  {
+   "stage": "37-15",
+   "bossHp": 3797268000000000000,
+   "bossHpText": "379경 7,268조",
+   "defense": 3650,
+   "accuracy": 410,
+   "evasion": 350
+  },
+  {
+   "stage": "38-15",
+   "bossHp": 8657772000000000000,
+   "bossHpText": "865경 7,772조",
+   "defense": 3700,
+   "accuracy": 445,
+   "evasion": 365
+  },
+  {
+   "stage": "39-20",
+   "bossHp": 22077318000000000000,
+   "bossHpText": "2207경 7,318조",
+   "defense": 3750,
+   "accuracy": 480,
+   "evasion": 384
+  },
+  {
+   "stage": "40-20",
+   "bossHp": 56297163000000000000,
+   "bossHpText": "5629경 7,163조",
+   "defense": 3800,
+   "accuracy": 515,
+   "evasion": 403
+  },
+  {
+   "stage": "41-20",
+   "bossHp": 143550000000000000000,
+   "bossHpText": "1해 4,355경",
+   "defense": 3850,
+   "accuracy": 550,
+   "evasion": 422
+  },
+  {
+   "stage": "42-20",
+   "bossHp": 366070000000000000000,
+   "bossHpText": "3해 6,607경",
+   "defense": 3900,
+   "accuracy": 585,
+   "evasion": 441
+  },
+  {
+   "stage": "43-20",
+   "bossHp": 933480000000000000000,
+   "bossHpText": "9해 3,348경",
+   "defense": 3950,
+   "accuracy": 620,
+   "evasion": 460
+  },
+  {
+   "stage": "44-20",
+   "bossHp": 2380380000000000000000,
+   "bossHpText": "23해 8,038경",
+   "defense": 4000,
+   "accuracy": 655,
+   "evasion": 479
+  },
+  {
+   "stage": "45-20",
+   "bossHp": 6069980000000000000000,
+   "bossHpText": "60해 6,998경",
+   "defense": 4050,
+   "accuracy": 690,
+   "evasion": 498
+  },
+  {
+   "stage": "46-20",
+   "bossHp": 15478450000000000000000,
+   "bossHpText": "154해 7,845경",
+   "defense": 4100,
+   "accuracy": 725,
+   "evasion": 517
+  },
+  {
+   "stage": "47-20",
+   "bossHp": 39470050000000000000000,
+   "bossHpText": "394해 7,005경",
+   "defense": 4150,
+   "accuracy": 760,
+   "evasion": 536
+  },
+  {
+   "stage": "48-20",
+   "bossHp": 100648650000000000000000,
+   "bossHpText": "1006해 4,865경",
+   "defense": 4200,
+   "accuracy": 795,
+   "evasion": 555
+  },
+  {
+   "stage": "49-20",
+   "bossHp": 256654050000000000000000,
+   "bossHpText": "2566해 5,405경",
+   "defense": 4250,
+   "accuracy": 830,
+   "evasion": 574
+  },
+  {
+   "stage": "50-20",
+   "bossHp": 654467840000000000000000,
+   "bossHpText": "6544해 6,784경",
+   "defense": 4300,
+   "accuracy": 865,
+   "evasion": 593
+  }
+ ]
+}

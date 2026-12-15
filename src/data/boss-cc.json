@@ -1,0 +1,770 @@
+{
+ "version": {
+  "client": "1.19.0",
+  "table": 133,
+  "source": "src/data/chapter-bosses.json",
+  "stageCount": 50,
+  "skillCount": 233,
+  "units": {
+   "time": "ms",
+   "distance": "mm",
+   "ratioScale": 1000
+  }
+ },
+ "source": "Codex B05 감사 (scratch codex-b05.md) 중 계산기에 쓰는 부분: 플레이어 기절·빙결 패턴과 AI·CC 규칙",
+ "ai": {
+  "selection": "Shuffle non-player active skill candidates, check usability and target range, reserve a valid skill, consider base attack when no active skill is selected",
+  "selectionConfidence": "strongInference",
+  "fixedSkillIdPriorityConfirmed": false,
+  "updateOrder": [
+   "UpdateCoolTime",
+   "TryRestartPassivesAfterPosture",
+   "UpdateTimerSkill",
+   "UpdateManualSkill",
+   "UpdateBaseAttack",
+   "UpdateReservedSkill",
+   "UpdateUsingSkill"
+  ],
+  "initialCooldown": "min + RNG(max - min) when max > min, otherwise min",
+  "missingInitialMax": "useInitialMin",
+  "missingBothInitialValues": null,
+  "initialMaxExclusive": true,
+  "distribution": "bounded battle RNG, approximate with seeded discrete uniform",
+  "exactIndependentUniformConfirmed": false,
+  "deterministicPresets": {
+   "min": "min",
+   "middle": "floor((min + max) / 2)",
+   "max": "max > min ? max - 1 : min",
+   "tieBreak": "seededShuffle"
+  },
+  "castBlocksMs": "effective DurationTimeMs adjusted by applicable skill speed",
+  "zeroDurationUsesAnimationLength": false,
+  "animationFps": 30,
+  "addAnimationLengthToDuration": false,
+  "cooldownStartsAt": "castStartApproximation",
+  "cooldownStartExactConfirmed": false,
+  "queueMs": "raw.Operations[].QueueDelayMs",
+  "syncQueueDelayFlag": "SyncQueueDelayBySkillSpeed",
+  "applyTickOperationSelectors": true,
+  "independentActiveSkillTimersAllowed": false,
+  "range": {
+   "source": "raw.MaxRangeMm",
+   "checkTargetAndDirection": true,
+   "considerCreatureSizeFlag": "ConsiderMySize",
+   "engageMs": null,
+   "movementSpeedMms": null,
+   "exactCollisionSizeMm": null
+  },
+  "baseAttack": {
+   "defaultCoefficientRaw": 300,
+   "defaultHits": 1,
+   "defaultCoolMs": 1500,
+   "defaultDurationMs": 0,
+   "overrides": {
+    "1-4": {
+     "coolMs": 2000
+    },
+    "2-8": {
+     "coolMs": 1500,
+     "durationMs": 1000
+    },
+    "14-10": {
+     "coolMs": 1000
+    },
+    "26-10": {
+     "coolMs": 500
+    },
+    "31-15": {
+     "enabled": false
+    }
+   }
+  },
+  "bossCc": {
+   "commonSkillId": 3,
+   "immuneState": "ImmuneCcBossNoIcon",
+   "ordinaryCcImmune": true,
+   "bossDownBypassesImmunity": true,
+   "bossDownBlocksAttack": true,
+   "bossDownBlocksCast": true,
+   "bossDownDoesNotStopRamp": true
+  },
+  "rva": {
+   "UpdateTick": "0x72FF6C0",
+   "UpdateManualSkill": "0x72FF910",
+   "UpdateBaseAttack": "0x7300CE0",
+   "UpdateReservedSkill": "0x7301790",
+   "UpdateUsingSkill": "0x7302120",
+   "CanUseSkill": "0x7306130",
+   "CanUseSkillToTarget": "0x7307200",
+   "GetSkillRangeResult": "0x7306F80",
+   "UseSkillImmediately": "0x7307300",
+   "UsingSkillInfo.UpdateTick": "0x746F3E0",
+   "initialCooldownSetup": "0x72F46B0",
+   "NextIntExt": "0x7F59370",
+   "candidateShuffleInternal": "0x15A65F0"
+  }
+ },
+ "playerCc": {
+  "stageCountWithStunOrFrozen": 22,
+  "skillCountWithStunOrFrozen": 28,
+  "operationCountWithStunOrFrozen": 33,
+  "hitCheck": "Parent GetDamageR success followed by state immunity and separate debuff avoidance checks",
+  "parentDamageSuccessRequiredConfidence": "strongInference",
+  "allStunAndFrozenOperationsUseParent": true,
+  "generalAccuracyStats": [
+   "HitChance",
+   "AvoidChance"
+  ],
+  "debuffAccuracyStats": [
+   "DebuffHitChance",
+   "DebuffAvoidChance"
+  ],
+  "debuffResist": {
+   "affects": "duration",
+   "gapFormula": "max(0, target.DebuffResist - source.DebuffResistIgnore)",
+   "table": "StatGapValueTable.DebuffResist",
+   "durationFormula": "baseDurationMs * (1000 - reductionRaw) / 1000",
+   "capGap": 100,
+   "maxReductionRaw": 850,
+   "minDurationRatio": 0.15,
+   "reductionRawByGap": null,
+   "reductionRawAtGap12": null,
+   "reuseGeneralAvoidTable": false,
+   "ignoreResistFlag": "IgnoreResist"
+  },
+  "effects": {
+   "canAct": false,
+   "canStartBaseAttack": false,
+   "canStartCast": false,
+   "canMove": false,
+   "interruptCurrentAction": "conditional",
+   "cancelQueuedOperations": "conditional",
+   "cooldownsContinue": true,
+   "buffTimersContinue": true,
+   "existingProjectilesContinue": "defaultUnlessFlagOrCondition",
+   "existingDotsContinue": "defaultUnlessFlagOrCondition",
+   "ignoreCcPassivesContinue": true,
+   "canSummonCompanion": null,
+   "existingCompanionsContinue": true,
+   "existingCompanionsContinueConfidence": "strongInference",
+   "canAutoUsePotion": null
+  },
+  "immunity": {
+   "immuneDebuffBlocksCc": true,
+   "ignoreDamageDirectlyBlocksCc": false,
+   "damageImmunityMayBlockParentDamage": true,
+   "jobSkills": [
+    {
+     "skillId": 43041,
+     "state": "ImmuneDebuff",
+     "firstMs": 20000,
+     "periodMs": 20000,
+     "durationMs": 2000,
+     "ignoreCc": true
+    },
+    {
+     "skillId": 53041,
+     "state": "ImmuneDebuff",
+     "firstMs": 20000,
+     "periodMs": 20000,
+     "durationMs": 2000,
+     "ignoreCc": true
+    },
+    {
+     "skillId": 63041,
+     "state": "ImmuneDebuff",
+     "firstMs": 20000,
+     "periodMs": 20000,
+     "durationMs": 2000,
+     "ignoreCc": true
+    }
+   ],
+   "companionSkills": [
+    {
+     "skillId": 808100,
+     "state": "ImmuneDebuff",
+     "durationMs": 3000,
+     "cleanseDelayMs": 100
+    },
+    {
+     "skillId": 808200,
+     "state": "ImmuneDebuff",
+     "durationMs": 4000
+    },
+    {
+     "skillId": 808300,
+     "state": "ImmuneDebuff",
+     "durationMs": 4000
+    },
+    {
+     "skillId": 808400,
+     "state": "ImmuneDebuff",
+     "durationMs": 4000
+    }
+   ],
+   "relicIgnoreDamageSkillIds": [
+    9050600,
+    9050610,
+    9050620,
+    9050630,
+    9050640,
+    9050650,
+    9050660,
+    9050670
+   ],
+   "relicIgnoreDamageDurationMs": [
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400
+   ]
+  },
+  "patternDefaults": {
+   "firstMsMeaning": "initial cooldown bounds of independently scheduled source skill",
+   "queueMsMeaning": "parent damage or source linked operation queue",
+   "tickMs": [
+    0
+   ],
+   "parentOperationNo": 1,
+   "durationBeforeResistance": true,
+   "overlapApproximation": "unionOfIntervals",
+   "useRawOperationConditions": true
+  },
+  "rva": {
+   "Stun.GetStateName": "0x72EA320",
+   "Frozen.GetStateName": "0x71A8D20",
+   "OperationInfo.Begin": "0x704DC70",
+   "OperationInfo.CalculateFinalDurationMs": "0x705A300",
+   "IStateModifier.CalcDurationWithStat": "0x7604470",
+   "StateController.OnStateChanged": "0x76053C0",
+   "StateController.AddModifier": "0x7608250",
+   "StateController.CheckDebuffAvoid": "0x7609B40"
+  }
+ },
+ "stages": {
+  "1-4": {
+   "ccPatterns": [
+    {
+     "skillId": 9101010,
+     "kind": "Stun",
+     "durationMs": 3000,
+     "firstMs": [
+      3000,
+      10000
+     ],
+     "coolMs": 13000,
+     "queueMs": 1500,
+     "requiresGround": true
+    }
+   ]
+  },
+  "2-8": {
+   "ccPatterns": [
+    {
+     "skillId": 9100010,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      4000,
+      7000
+     ],
+     "coolMs": 9000,
+     "queueMs": 1400,
+     "requiresGround": true
+    }
+   ]
+  },
+  "3-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9101511,
+     "sourceSkillId": 9101510,
+     "linkedOnly": true,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 6000,
+     "queueMs": 1600,
+     "projectileId": 9101510,
+     "projectileSpeedMms": 5000,
+     "projectileDurationMs": 1000,
+     "projectileMaxApplyCount": 1
+    }
+   ]
+  },
+  "5-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9103110,
+     "kind": "Stun",
+     "durationMs": 5000,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 8000,
+     "queueMs": 2200,
+     "tickMs": [
+      700
+     ]
+    }
+   ]
+  },
+  "7-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9101710,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 8000,
+     "queueMs": 1200,
+     "tickMs": [
+      200
+     ]
+    }
+   ]
+  },
+  "13-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9104510,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      7000,
+      7000
+     ],
+     "coolMs": 13000,
+     "queueMs": 1000,
+     "tickMs": [
+      300,
+      800
+     ]
+    }
+   ]
+  },
+  "16-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9102810,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 8000,
+     "queueMs": 2000
+    }
+   ]
+  },
+  "17-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9106820,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 20000,
+     "queueMs": 1000,
+     "tickMs": [
+      300,
+      1000,
+      2000
+     ],
+     "delayMs": 300
+    }
+   ]
+  },
+  "19-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9104811,
+     "sourceSkillId": 9104810,
+     "linkedOnly": true,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      2000,
+      2000
+     ],
+     "coolMs": 3000,
+     "queueMs": 1500
+    }
+   ]
+  },
+  "22-10": {
+   "ccPatterns": [
+    {
+     "skillId": 9102410,
+     "kind": "Stun",
+     "durationMs": 3000,
+     "firstMs": [
+      5000,
+      5000
+     ],
+     "coolMs": 6000,
+     "queueMs": 1300
+    }
+   ]
+  },
+  "30-15": {
+   "ccPatterns": [
+    {
+     "skillId": 9107020,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      7000,
+      9000
+     ],
+     "coolMs": 11000,
+     "queueMs": 800
+    }
+   ]
+  },
+  "31-15": {
+   "ccPatterns": [
+    {
+     "skillId": 9107121,
+     "sourceSkillId": 9107120,
+     "linkedOnly": true,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      6000,
+      6000
+     ],
+     "coolMs": 9000,
+     "queueMs": 1400,
+     "areaOperationCount": 5,
+     "checkDamagedGuardMs": 300
+    }
+   ]
+  },
+  "32-15": {
+   "ccPatterns": [
+    {
+     "skillId": 9107210,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      3000,
+      7000
+     ],
+     "coolMs": 8000,
+     "queueMs": 1200
+    }
+   ]
+  },
+  "33-15": {
+   "ccPatterns": [
+    {
+     "skillId": 9107310,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      4000,
+      8000
+     ],
+     "coolMs": 11000,
+     "queueMs": 1500,
+     "tickMs": [
+      500,
+      800,
+      1100,
+      1400
+     ]
+    },
+    {
+     "skillId": 9107320,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      5000,
+      9000
+     ],
+     "coolMs": 16000,
+     "queueMs": 1600,
+     "tickMs": [
+      0
+     ],
+     "parentOperationNo": 1
+    }
+   ]
+  },
+  "34-15": {
+   "ccPatterns": [
+    {
+     "skillId": 9107410,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      4000,
+      8000
+     ],
+     "coolMs": 14000,
+     "queueMs": 1300,
+     "delayMs": 100,
+     "tickMs": [
+      300,
+      700,
+      1100,
+      1500
+     ],
+     "parentOperationNos": [
+      1,
+      3,
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  "39-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9108210,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      3000,
+      5000
+     ],
+     "coolMs": 6000,
+     "queueMs": 1200
+    },
+    {
+     "skillId": 9108230,
+     "kind": "Stun",
+     "durationMs": 3000,
+     "firstMs": [
+      12000,
+      14000
+     ],
+     "coolMs": 19000,
+     "queueMs": 1100,
+     "tickMs": [
+      1000
+     ],
+     "parentOperationNo": 2
+    }
+   ]
+  },
+  "40-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9108310,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      3000,
+      5000
+     ],
+     "coolMs": 6000,
+     "queueMs": 1000
+    },
+    {
+     "skillId": 9108330,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      11000,
+      13000
+     ],
+     "coolMs": 16000,
+     "queueMs": 1000,
+     "tickMs": [
+      900
+     ],
+     "parentOperationNo": 4,
+     "nextSkillId": 9108331
+    },
+    {
+     "skillId": 9108331,
+     "sourceSkillId": 9108330,
+     "linkedOnly": true,
+     "linkType": "NextSkill",
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      11000,
+      13000
+     ],
+     "coolMs": 16000,
+     "queueMs": 1000,
+     "tickMs": [
+      900
+     ],
+     "parentOperationNo": 4
+    }
+   ]
+  },
+  "41-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9108410,
+     "kind": "Stun",
+     "durationMs": 2000,
+     "firstMs": [
+      3000,
+      5000
+     ],
+     "coolMs": 10000,
+     "queueMs": 1500,
+     "tickMs": [
+      900
+     ]
+    },
+    {
+     "skillId": 9108421,
+     "sourceSkillId": 9108420,
+     "linkedOnly": true,
+     "kind": "Stun",
+     "durationMs": 1500,
+     "firstMs": [
+      5000,
+      7000
+     ],
+     "coolMs": 22000,
+     "queueMs": 1600,
+     "tickMs": [
+      1000,
+      2000,
+      3000
+     ]
+    }
+   ]
+  },
+  "45-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9109020,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      5000,
+      7000
+     ],
+     "coolMs": 14000,
+     "queueMs": 1000
+    },
+    {
+     "skillId": 9109040,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      12000,
+      15000
+     ],
+     "coolMs": 18000,
+     "queueMs": 700,
+     "tickMs": [
+      0,
+      1300
+     ]
+    }
+   ]
+  },
+  "47-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9109210,
+     "kind": "Stun",
+     "durationMs": 3000,
+     "firstMs": [
+      5000,
+      7000
+     ],
+     "coolMs": 15000,
+     "queueMs": 1100,
+     "parentOperationNos": [
+      1,
+      2,
+      3
+     ],
+     "tickMs": [
+      0
+     ],
+     "checkDamagedGuard": true,
+     "respectPerOperationArea": true
+    }
+   ]
+  },
+  "49-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9109730,
+     "kind": "Stun",
+     "durationMs": 1000,
+     "firstMs": [
+      6000,
+      8000
+     ],
+     "coolMs": 14000,
+     "queueMs": 1067,
+     "requiresGround": true
+    }
+   ]
+  },
+  "50-20": {
+   "ccPatterns": [
+    {
+     "skillId": 9109820,
+     "kind": "Frozen",
+     "durationMs": 2000,
+     "firstMs": [
+      2000,
+      3500
+     ],
+     "coolMs": 13000,
+     "queueMs": 867,
+     "castDurationMs": 2400,
+     "syncQueueDelayBySkillSpeed": true,
+     "coefficientRaw": 500,
+     "hits": 1,
+     "maxRangeMm": [
+      2750,
+      800,
+      500,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "unconfirmed": [
+  "DungeonBattleDefineTable.EnemyDamageInfo actual chapter values including Sqrt, LogBase, LevelFactor and damage ratios",
+  "Actual final boss-to-player damage for the reference player including undocumented enemy-side modifiers",
+  "StatGapValueTable.DebuffResist values for gaps 1 through 99, especially gap 12",
+  "StatGapValueTable.DebuffAvoidChance complete array and chapter boss debuff hit or resist-ignore runtime stats",
+  "Exact HP-zero to failure tick and survival of already summoned allies in team elimination checks",
+  "Same-tick ordering of lethal damage, survival triggers, healing, death and boss defeat",
+  "Natural HP regeneration, chapter HP potion recovery amount, cooldown, initial cooldown and automatic threshold",
+  "Exact enemy AI branch conditions, random generator selection and deterministic battle seed",
+  "Exact cooldown start tick and action overlap or cancellation exceptions",
+  "Movement speed, creature collision dimensions, range geometry and first engagement time",
+  "Exact parent-child CC propagation when damage is fully absorbed by shield or ignored",
+  "CC refresh and stacking rules for repeated Stun and Frozen applications",
+  "Queued skill cancellation, projectile exceptions and companion summoning during player CC",
+  "Exact enemy attack reduction values for AttackDown states",
+  "CreatureStatTable and MonsterTierTable rows for summoned creatures 420010 through 420050 at tier 10420001",
+  "Exact add targeting preference and boss target retention by job",
+  "Whether individual DoT ticks snapshot or dynamically recalculate the boss attack power ramp",
+  "Exact client damage rounding and battle result UI remaining-time presentation"
+ ]
+}

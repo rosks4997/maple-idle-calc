@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>메이플키우기 계산기 (주소 이전)</title></head>
+<body>
+<p>새 주소로 이동하는 중… (이 기기에 저장된 데이터도 같이 옮겨요)</p>
+<p><a id="go" href="https://maple-idle-calc.pages.dev/">안 넘어가면 여기를 누르세요</a></p>
+<script>
+  // 이 주소(예전 Netlify)에 저장된 계산기 데이터를 새 주소로: # 뒤에 담음 (서버로 안 감). 새 주소 src/main.tsx가 읽음
+  var url = 'https://maple-idle-calc.pages.dev/'
+  try {
+    var raw = localStorage.getItem('maple-idle-calc')
+    if (raw) {
+      var bytes = new TextEncoder().encode(raw), bin = ''
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i])
+      url += '#import=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    }
+  } catch (e) { /* 저장소 막힘: 데이터 없이 이동 */ }
+  document.getElementById('go').href = url
+  location.replace(url)
+</script>
+</body></html>

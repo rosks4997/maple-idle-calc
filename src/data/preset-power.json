@@ -1,0 +1,696 @@
+{
+  "version": {
+    "client": "1.19.0",
+    "table": 133,
+    "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f"
+  },
+  "gameAssemblySha256": "6a99bfc390b29af2f6b2425a25fa9022e6a1d5e39393356aeb2d16acd840a083",
+  "scope": "CampaignBoss",
+  "observed": {
+    "lobby": 1151281000000000,
+    "preview": 1035155200000000,
+    "difference": 116125800000000,
+    "ratio": 1.112182018696327,
+    "cause": "미확인"
+  },
+  "lobby": {
+    "presetType": "Campaign",
+    "buffDungeonType": "None",
+    "buffIsTrial": false,
+    "scoreDungeonType": "Campaign",
+    "path": [
+      {
+        "method": "TrySetCreatureBattleCacheAsyncExt.MoveNext",
+        "rva": "0x7315190"
+      },
+      {
+        "method": "GetHeroBattlePowerAsyncExt.MoveNext",
+        "rva": "0x7953ce0"
+      },
+      {
+        "method": "GetHeroBattlePowerAsync.MoveNext",
+        "rva": "0x85867e0"
+      },
+      {
+        "method": "GetBattlePowerInternalAsync.MoveNext",
+        "rva": "0x85861d0"
+      },
+      {
+        "method": "CalculateBattlePowerAsync.MoveNext",
+        "rva": "0x8585e40"
+      },
+      {
+        "method": "UserModelExtension.GetMainCreatureStatCalculateInputAsyncExt.MoveNext",
+        "rva": "0x7962620"
+      },
+      {
+        "method": "IPlayerExtension.GetMainCreatureStatCalculateInputAsyncExt.MoveNext",
+        "rva": "0x7e4fe20"
+      },
+      {
+        "method": "CreateStatCalculationInputExt.MoveNext",
+        "rva": "0x7e401a0"
+      },
+      {
+        "method": "CalculateBattlePower(presetType)",
+        "rva": "0x748b6e0"
+      }
+    ]
+  },
+  "preview": {
+    "presetType": "CampaignBoss",
+    "buffDungeonType": "Campaign",
+    "buffIsTrial": true,
+    "scoreDungeonType": "Campaign",
+    "path": [
+      {
+        "method": "PresetStatInfoContent.OnOpenAsync",
+        "rva": "0x7580680"
+      },
+      {
+        "method": "OnOpenAsync.MoveNext",
+        "rva": "0x7580900"
+      },
+      {
+        "method": "GetPresetAsyncExt.MoveNext",
+        "rva": "0x7e8a840"
+      },
+      {
+        "method": "CreatePartyUserInfoAsync.MoveNext",
+        "rva": "0x78ecf70"
+      },
+      {
+        "method": "InitHeroStatPanelByPartyUserInfoDTOAsyncExt.MoveNext",
+        "rva": "0x7312c50"
+      },
+      {
+        "method": "PartyHeroInfoDTO.CalculateBattlePower",
+        "rva": "0x78ea2e0"
+      },
+      {
+        "method": "PartyHeroInfoDTO.CreateStatCalculationInput",
+        "rva": "0x78ea1c0"
+      },
+      {
+        "method": "CalculateBattlePower(dungeonType)",
+        "rva": "0x748b6b0"
+      }
+    ]
+  },
+  "sharedFunctions": [
+    {
+      "method": "CreatePlayerBuffInputAsyncExt.MoveNext",
+      "rva": "0x7e76210"
+    },
+    {
+      "method": "CreateHeroBuffInputAsyncExt.MoveNext",
+      "rva": "0x7e729d0"
+    },
+    {
+      "method": "CalculateBattlePower body",
+      "rva": "0x7475450"
+    },
+    {
+      "method": "CalculateCreatureBaseStat",
+      "rva": "0x748b490"
+    },
+    {
+      "method": "IPartyHeroBuffInput.GetStatCalculateResults",
+      "rva": "0x78e6d70"
+    },
+    {
+      "method": "SetCreatureBattlePowerAsync",
+      "rva": "0x72e6ad0"
+    }
+  ],
+  "excluded": [
+    {
+      "Index": 1,
+      "ExceptBuffTypes": [
+        "Booster",
+        "GameEventStat"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "key": "booster",
+      "label": "버프 아이템 Booster",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "양쪽에서 수집해도 전투력 제외표가 제거한다. 다른 분류의 아이템은 해당 분류로 판정한다.",
+      "rva": [
+        "0x7e7841e",
+        "0x78e7177"
+      ]
+    },
+    {
+      "key": "gameEventStat",
+      "label": "이벤트 GameEventStat",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "활성 이벤트 능력치를 수집한 뒤 제외한다. 이벤트로 얻은 영구 장비나 보상 전체를 지우는 규칙은 없다.",
+      "rva": [
+        "0x7e7a8d5",
+        "0x78e7177"
+      ]
+    },
+    {
+      "key": "guild",
+      "label": "길드원·마스터리·노블레스",
+      "lobby": "조건부",
+      "preview": "조건부",
+      "reason": "길드 정보와 해금 상태에 따라 직접 스탯을 넣는다. 던전·시련 조건 차이는 아래 표에 정리했다.",
+      "rva": [
+        "0x7e7a3cf",
+        "0x7e7a42e",
+        "0x7e7a48c"
+      ]
+    },
+    {
+      "key": "groupChallenge",
+      "label": "그룹 챌린지 등급",
+      "lobby": "조건부",
+      "preview": "조건부",
+      "reason": "활성 등급 버프를 별도 수집한다. 모든 기간제 효과에 동일한 제외 규칙을 적용할 수 없다.",
+      "rva": [
+        "0x7e7abbf"
+      ]
+    },
+    {
+      "key": "liveSkill",
+      "label": "현재 켜진 액티브 버프",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "현재 전투의 실행 상태나 남은 시간을 전투력 입력으로 복사하지 않는다.",
+      "rva": [
+        "0x78ea277",
+        "0x78ea27b"
+      ]
+    },
+    {
+      "key": "artifactStats",
+      "label": "유물 보유·옵션 직접 스탯",
+      "lobby": "일반 프리셋",
+      "preview": "보스 프리셋",
+      "reason": "보유 목록과 선택한 장착 정보, 활성 옵션을 사용한다.",
+      "rva": [
+        "0x7e79e60",
+        "0x6c46c41",
+        "0x7e7a251",
+        "0x6c4715f"
+      ]
+    },
+    {
+      "key": "artifactStart",
+      "label": "유물 OnStart 표시 효과",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "고대의 책·장갑 등에서 패시브 스킬 실행으로 생긴 증가분은 전투력에 직접 더하지 않는다. 별도 고정 옵션은 위 행에 해당한다.",
+      "rva": [
+        "0x6c46b74",
+        "0x7313284"
+      ]
+    },
+    {
+      "key": "artifactCombat",
+      "label": "전투 중 유물 발동·중첩",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "OnTimer·OnAttack 등으로 생성된 현재 중첩이나 발동 상태는 가져오지 않는다.",
+      "rva": [
+        "0x78ea1c0"
+      ]
+    },
+    {
+      "key": "mainSupporter",
+      "label": "메인 동료 장착 옵션",
+      "lobby": "일반 프리셋",
+      "preview": "보스 프리셋",
+      "reason": "보유 옵션에 더해 메인 또는 서브로 등록한 동료의 EquipOptionIndices를 처리한다.",
+      "rva": [
+        "0x6c4c55d",
+        "0x6c4c5c1",
+        "0x6c4c89a"
+      ]
+    },
+    {
+      "key": "subSupporter",
+      "label": "서브 동료 장착 옵션",
+      "lobby": "일반 프리셋",
+      "preview": "보스 프리셋",
+      "reason": "보유 옵션에 더해 메인 또는 서브로 등록한 동료의 EquipOptionIndices를 처리한다.",
+      "rva": [
+        "0x6c4c55d",
+        "0x6c4c5c1",
+        "0x6c4c89a"
+      ]
+    },
+    {
+      "key": "summon",
+      "label": "동료 소환 버프·발동 패시브",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "소환 상태나 스킬 실행 효과는 플레이어 직접 스탯과 분리된다.",
+      "rva": [
+        "0x6c4c602",
+        "0x78ea1c0"
+      ]
+    },
+    {
+      "key": "gear",
+      "label": "장비",
+      "lobby": "일반 프리셋",
+      "preview": "보스 프리셋",
+      "reason": "장비 프리셋 인덱스로 부위별 장착 모델을 다시 읽는다.",
+      "rva": [
+        "0x758110d",
+        "0x7e74211",
+        "0x78e6fc2"
+      ]
+    },
+    {
+      "key": "ability",
+      "label": "어빌리티",
+      "lobby": "일반 프리셋",
+      "preview": "보스 프리셋",
+      "reason": "선택된 능력치 프리셋을 직접 스탯으로 변환한다.",
+      "rva": [
+        "0x75810b8",
+        "0x7e77c56"
+      ]
+    },
+    {
+      "key": "skillSlots",
+      "label": "스킬 슬롯 교체 자체",
+      "lobby": "제외",
+      "preview": "제외",
+      "reason": "예상 화면은 선택 슬롯을 읽는다. 슬롯 목록 자체는 전투력 생성자에 전달되지 않는다.",
+      "rva": [
+        "0x75810f6",
+        "0x78ee2c3",
+        "0x78ea1c0"
+      ]
+    },
+    {
+      "key": "heroPower",
+      "label": "용사의 힘",
+      "lobby": "포함",
+      "preview": "포함",
+      "reason": "단계와 슬롯 레벨을 적용한다.",
+      "rva": [
+        "0x7e778d5"
+      ]
+    },
+    {
+      "key": "journey",
+      "label": "여정",
+      "lobby": "포함",
+      "preview": "포함",
+      "reason": "단계 옵션과 추가 옵션을 합친다.",
+      "rva": [
+        "0x7e7af9e",
+        "0x7e7b1fc",
+        "0x7e7b23d"
+      ]
+    },
+    {
+      "key": "artifactPower",
+      "label": "유물 공명 증폭",
+      "lobby": "포함",
+      "preview": "포함",
+      "reason": "ArtifactPowerLevel을 이용하는 직접 스탯이다.",
+      "rva": [
+        "0x6c46810",
+        "0x6c46dfc"
+      ]
+    },
+    {
+      "key": "mastery",
+      "label": "스킬 마스터리",
+      "lobby": "포함",
+      "preview": "포함",
+      "reason": "습득 링크별 전투력 행과 직접 스탯을 구분한다.",
+      "rva": [
+        "0x78ee59b",
+        "0x7e75aa4",
+        "0x78ea277"
+      ]
+    },
+    {
+      "key": "enhance",
+      "label": "스킬 강화",
+      "lobby": "포함",
+      "preview": "포함",
+      "reason": "적용 차수·강화 레벨에 따른 직접 스탯만 반영한다.",
+      "rva": [
+        "0x7e75d10",
+        "0x7e75d3e"
+      ]
+    }
+  ],
+  "guildConditionalRows": [
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 31,
+      "level": 1,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "GrowthDungeon"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 31,
+      "level": 2,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "GrowthDungeon"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 31,
+      "level": 3,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "GrowthDungeon"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 51,
+      "level": 1,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "DisableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 51,
+      "level": 2,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "DisableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 51,
+      "level": 3,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "DisableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 71,
+      "level": 1,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "EnableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": true
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 71,
+      "level": 2,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "EnableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": true
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 71,
+      "level": 3,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "Campaign"
+        ],
+        "EnableInTrial": true
+      },
+      "lobbyEligible": true,
+      "previewEligible": true
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 101,
+      "level": 1,
+      "statData": {
+        "Type": "FinalDamage",
+        "Value": 10,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 101,
+      "level": 2,
+      "statData": {
+        "Type": "FinalDamage",
+        "Value": 20,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMemberSkillTable",
+      "id": 101,
+      "level": 3,
+      "statData": {
+        "Type": "FinalDamage",
+        "Value": 30,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 41,
+      "level": 1,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 41,
+      "level": 2,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 41,
+      "level": 3,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "WorldBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 61,
+      "level": 1,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 61,
+      "level": 2,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 61,
+      "level": 3,
+      "statData": {
+        "Type": "AttackPower",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 81,
+      "level": 1,
+      "statData": {
+        "Type": "CoolTimeReduceRatio",
+        "Value": 30,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 81,
+      "level": 2,
+      "statData": {
+        "Type": "CoolTimeReduceRatio",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 81,
+      "level": 3,
+      "statData": {
+        "Type": "CoolTimeReduceRatio",
+        "Value": 100,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 82,
+      "level": 1,
+      "statData": {
+        "Type": "BuffDurationRatio",
+        "Value": 60,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 82,
+      "level": 2,
+      "statData": {
+        "Type": "BuffDurationRatio",
+        "Value": 120,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    },
+    {
+      "table": "GuildMasterySkillTable",
+      "id": 82,
+      "level": 3,
+      "statData": {
+        "Type": "BuffDurationRatio",
+        "Value": 200,
+        "EnableDungeonTypes": [
+          "GuildBoss"
+        ]
+      },
+      "lobbyEligible": true,
+      "previewEligible": false
+    }
+  ]
+}

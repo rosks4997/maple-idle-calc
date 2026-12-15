@@ -1,0 +1,11688 @@
+{
+ "source": "https://mapleidleindex.com/skills/ (client 1.19.0)",
+ "scale": {
+  "ratioM": 1000,
+  "displayedPercentDivisor": 10,
+  "levelFactorDivisor": 1000,
+  "levelFactorRounding": "truncate"
+ },
+ "enhance": {
+  "defaultSkillLevel": 1,
+  "startLevel": 11,
+  "pointsPerLevel": 3,
+  "caps": {
+   "1": 60,
+   "2": 90,
+   "3": 120,
+   "4": 120
+  },
+  "assumedFullySpentFormula": {
+   "1": {
+    "levelOffset": 10,
+    "multiplier": 3,
+    "cap": 60
+   },
+   "2": {
+    "levelOffset": 30,
+    "multiplier": 3,
+    "cap": 90
+   },
+   "3": {
+    "levelOffset": 60,
+    "multiplier": 3,
+    "cap": 120
+   },
+   "4": {
+    "levelOffset": 100,
+    "multiplier": 3,
+    "cap": 120
+   }
+  }
+ },
+ "job": {
+  "creatureIndex": 11,
+  "key": "viper",
+  "codeName": "Hero.Viper",
+  "nameKey": "CREATURE_NAME_11",
+  "attackType": "Physical",
+  "initialBaseAttackSkillIndex": 10000,
+  "skills": [
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 111010,
+    "JobStep": 1,
+    "LinkIndexByHeroJobChange": 1,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 9000,
+    "LinkIndexByHeroJobChange": 2,
+    "DisableSkillLevel": true,
+    "HeroSkillType": "ActiveSkill",
+    "JobStep": 0
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 111040,
+    "JobStep": 1,
+    "LinkIndexByHeroJobChange": 3,
+    "RequireMissionIndex": 518,
+    "DisableSkillLevel": true,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 111020,
+    "JobStep": 1,
+    "LinkIndexByHeroJobChange": 10,
+    "RequireLevel": 10,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 111030,
+    "JobStep": 1,
+    "LinkIndexByHeroJobChange": 20,
+    "RequireLevel": 15,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112010,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 30,
+    "RequireLevel": 30,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112040,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 40,
+    "RequireLevel": 33,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112030,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 50,
+    "RequireLevel": 35,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112070,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 60,
+    "RequireLevel": 38,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112050,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 70,
+    "RequireLevel": 40,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112060,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 80,
+    "RequireLevel": 43,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112080,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 90,
+    "RequireLevel": 45,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 112020,
+    "JobStep": 2,
+    "LinkIndexByHeroJobChange": 100,
+    "RequireLevel": 50,
+    "DisableSkillLevel": true,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113010,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 110,
+    "RequireLevel": 60,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113070,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 110,
+    "RequireLevel": 60,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113020,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 130,
+    "RequireLevel": 63,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113030,
+    "ExtraSkillIndex": [
+     113031
+    ],
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 140,
+    "RequireLevel": 66,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113050,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 150,
+    "RequireLevel": 69,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113040,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 160,
+    "RequireLevel": 72,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113060,
+    "ExtraSkillIndex": [
+     113061
+    ],
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 170,
+    "RequireLevel": 74,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 113080,
+    "JobStep": 3,
+    "LinkIndexByHeroJobChange": 180,
+    "RequireLevel": 75,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114010,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 190,
+    "RequireLevel": 100,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114100,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 200,
+    "RequireLevel": 100,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114020,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 210,
+    "RequireLevel": 103,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114030,
+    "ExtraSkillIndex": [
+     114031
+    ],
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 220,
+    "RequireLevel": 105,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114050,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 230,
+    "RequireLevel": 107,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114070,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 240,
+    "RequireLevel": 110,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114040,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 250,
+    "RequireLevel": 115,
+    "HeroSkillType": "ActiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114080,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 260,
+    "RequireLevel": 117,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114090,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 270,
+    "RequireLevel": 120,
+    "HeroSkillType": "PassiveSkill"
+   },
+   {
+    "CreatureIndex": 11,
+    "SkillIndex": 114060,
+    "JobStep": 4,
+    "LinkIndexByHeroJobChange": 280,
+    "RequireLevel": 125,
+    "HeroSkillType": "ActiveSkill"
+   }
+  ],
+  "masteries": [
+   {
+    "MasteryIndex": 110010,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111010,
+    "SkillIndex": 110010,
+    "LinkIndexByHeroJobChange": 10,
+    "TierIndex": 1,
+    "RequireCreatureLevel": 12,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 200
+     }
+    ],
+    "IconPath": "SkillIcon:111010",
+    "NameLocal": "SKILL_NAME_110010",
+    "LearnedDelaySeconds": 5
+   },
+   {
+    "MasteryIndex": 110020,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111010,
+    "SkillIndex": 110020,
+    "LinkIndexByHeroJobChange": 20,
+    "TierIndex": 2,
+    "RequireMasteryIndex": 110010,
+    "RequireCreatureLevel": 15,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 400
+     }
+    ],
+    "IconPath": "SkillIcon:111010",
+    "NameLocal": "SKILL_NAME_110020",
+    "LearnedDelaySeconds": 60
+   },
+   {
+    "MasteryIndex": 110030,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111010,
+    "SkillIndex": 110030,
+    "LinkIndexByHeroJobChange": 30,
+    "TierIndex": 3,
+    "RequireMasteryIndex": 110020,
+    "RequireCreatureLevel": 19,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 600
+     }
+    ],
+    "IconPath": "SkillIcon:111010",
+    "NameLocal": "SKILL_NAME_110030",
+    "LearnedDelaySeconds": 120
+   },
+   {
+    "MasteryIndex": 110040,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111010,
+    "SkillIndex": 110040,
+    "LinkIndexByHeroJobChange": 40,
+    "TierIndex": 4,
+    "RequireMasteryIndex": 110030,
+    "RequireCreatureLevel": 22,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 800
+     }
+    ],
+    "IconPath": "SkillIcon:111010",
+    "NameLocal": "SKILL_NAME_110040",
+    "LearnedDelaySeconds": 600
+   },
+   {
+    "MasteryIndex": 110050,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111010,
+    "SkillIndex": 110050,
+    "LinkIndexByHeroJobChange": 50,
+    "TierIndex": 5,
+    "RequireMasteryIndex": 110040,
+    "RequireCreatureLevel": 26,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1000
+     }
+    ],
+    "IconPath": "SkillIcon:111010",
+    "NameLocal": "SKILL_NAME_110050",
+    "LearnedDelaySeconds": 1200
+   },
+   {
+    "MasteryIndex": 110060,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110060,
+    "LinkIndexByHeroJobChange": 60,
+    "TierIndex": 6,
+    "RequireMasteryIndex": 110050,
+    "RequireCreatureLevel": 32,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1100
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110060",
+    "LearnedDelaySeconds": 2400
+   },
+   {
+    "MasteryIndex": 110070,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110070,
+    "LinkIndexByHeroJobChange": 70,
+    "TierIndex": 7,
+    "RequireMasteryIndex": 110060,
+    "RequireCreatureLevel": 37,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1200
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110070",
+    "LearnedDelaySeconds": 4800
+   },
+   {
+    "MasteryIndex": 110080,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110080,
+    "LinkIndexByHeroJobChange": 80,
+    "TierIndex": 8,
+    "RequireMasteryIndex": 110070,
+    "RequireCreatureLevel": 42,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1400
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110080",
+    "LearnedDelaySeconds": 9600
+   },
+   {
+    "MasteryIndex": 110090,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110090,
+    "LinkIndexByHeroJobChange": 90,
+    "TierIndex": 9,
+    "RequireMasteryIndex": 110080,
+    "RequireCreatureLevel": 47,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1600
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110090",
+    "LearnedDelaySeconds": 19200
+   },
+   {
+    "MasteryIndex": 110100,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110100,
+    "LinkIndexByHeroJobChange": 100,
+    "TierIndex": 10,
+    "RequireMasteryIndex": 110090,
+    "RequireCreatureLevel": 52,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1800
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110100",
+    "LearnedDelaySeconds": 28800
+   },
+   {
+    "MasteryIndex": 110110,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112010,
+    "SkillIndex": 110110,
+    "LinkIndexByHeroJobChange": 110,
+    "TierIndex": 11,
+    "RequireMasteryIndex": 110100,
+    "RequireCreatureLevel": 56,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 2000
+     }
+    ],
+    "IconPath": "SkillIcon:112010",
+    "NameLocal": "SKILL_NAME_110110",
+    "LearnedDelaySeconds": 43200
+   },
+   {
+    "MasteryIndex": 110120,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110120,
+    "LinkIndexByHeroJobChange": 120,
+    "TierIndex": 12,
+    "RequireMasteryIndex": 110110,
+    "RequireCreatureLevel": 62,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 2500
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110120",
+    "LearnedDelaySeconds": 58400
+   },
+   {
+    "MasteryIndex": 110130,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110130,
+    "LinkIndexByHeroJobChange": 130,
+    "TierIndex": 13,
+    "RequireMasteryIndex": 110120,
+    "RequireCreatureLevel": 66,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 3000
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110130",
+    "LearnedDelaySeconds": 64300
+   },
+   {
+    "MasteryIndex": 110140,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110140,
+    "LinkIndexByHeroJobChange": 140,
+    "TierIndex": 14,
+    "RequireMasteryIndex": 110130,
+    "RequireCreatureLevel": 71,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 3500
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110140",
+    "LearnedDelaySeconds": 70800
+   },
+   {
+    "MasteryIndex": 110150,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110150,
+    "LinkIndexByHeroJobChange": 150,
+    "TierIndex": 15,
+    "RequireMasteryIndex": 110140,
+    "RequireCreatureLevel": 76,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 4000
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110150",
+    "LearnedDelaySeconds": 77900
+   },
+   {
+    "MasteryIndex": 110160,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110160,
+    "LinkIndexByHeroJobChange": 160,
+    "TierIndex": 16,
+    "RequireMasteryIndex": 110150,
+    "RequireCreatureLevel": 80,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 4500
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110160",
+    "LearnedDelaySeconds": 85700
+   },
+   {
+    "MasteryIndex": 110170,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110170,
+    "LinkIndexByHeroJobChange": 170,
+    "TierIndex": 17,
+    "RequireMasteryIndex": 110160,
+    "RequireCreatureLevel": 84,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 5000
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110170",
+    "LearnedDelaySeconds": 94300
+   },
+   {
+    "MasteryIndex": 110180,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110180,
+    "LinkIndexByHeroJobChange": 180,
+    "TierIndex": 18,
+    "RequireMasteryIndex": 110170,
+    "RequireCreatureLevel": 88,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 5500
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110180",
+    "LearnedDelaySeconds": 103800
+   },
+   {
+    "MasteryIndex": 110190,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110190,
+    "LinkIndexByHeroJobChange": 190,
+    "TierIndex": 19,
+    "RequireMasteryIndex": 110180,
+    "RequireCreatureLevel": 92,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 6000
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110190",
+    "LearnedDelaySeconds": 114200
+   },
+   {
+    "MasteryIndex": 110200,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113010,
+    "SkillIndex": 110200,
+    "LinkIndexByHeroJobChange": 200,
+    "TierIndex": 20,
+    "RequireMasteryIndex": 110190,
+    "RequireCreatureLevel": 96,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 6500
+     }
+    ],
+    "IconPath": "SkillIcon:113010",
+    "NameLocal": "SKILL_NAME_110200",
+    "LearnedDelaySeconds": 125700
+   },
+   {
+    "MasteryIndex": 110210,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110210,
+    "LinkIndexByHeroJobChange": 210,
+    "TierIndex": 21,
+    "RequireMasteryIndex": 110200,
+    "RequireCreatureLevel": 102,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 7000
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110210",
+    "LearnedDelaySeconds": 169700
+   },
+   {
+    "MasteryIndex": 110220,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110220,
+    "LinkIndexByHeroJobChange": 220,
+    "TierIndex": 22,
+    "RequireMasteryIndex": 110210,
+    "RequireCreatureLevel": 106,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 7500
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110220",
+    "LearnedDelaySeconds": 178200
+   },
+   {
+    "MasteryIndex": 110230,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110230,
+    "LinkIndexByHeroJobChange": 230,
+    "TierIndex": 23,
+    "RequireMasteryIndex": 110220,
+    "RequireCreatureLevel": 111,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 8000
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110230",
+    "LearnedDelaySeconds": 187200
+   },
+   {
+    "MasteryIndex": 110240,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110240,
+    "LinkIndexByHeroJobChange": 240,
+    "TierIndex": 24,
+    "RequireMasteryIndex": 110230,
+    "RequireCreatureLevel": 116,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 8500
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110240",
+    "LearnedDelaySeconds": 196600
+   },
+   {
+    "MasteryIndex": 110250,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110250,
+    "LinkIndexByHeroJobChange": 250,
+    "TierIndex": 25,
+    "RequireMasteryIndex": 110240,
+    "RequireCreatureLevel": 120,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 9000
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110250",
+    "LearnedDelaySeconds": 206500
+   },
+   {
+    "MasteryIndex": 110260,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110260,
+    "LinkIndexByHeroJobChange": 260,
+    "TierIndex": 26,
+    "RequireMasteryIndex": 110250,
+    "RequireCreatureLevel": 124,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 9500
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110260",
+    "LearnedDelaySeconds": 216900
+   },
+   {
+    "MasteryIndex": 110270,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110270,
+    "LinkIndexByHeroJobChange": 270,
+    "TierIndex": 27,
+    "RequireMasteryIndex": 110260,
+    "RequireCreatureLevel": 128,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 10000
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110270",
+    "LearnedDelaySeconds": 227800
+   },
+   {
+    "MasteryIndex": 110280,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110280,
+    "LinkIndexByHeroJobChange": 280,
+    "TierIndex": 28,
+    "RequireMasteryIndex": 110270,
+    "RequireCreatureLevel": 132,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 10500
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110280",
+    "LearnedDelaySeconds": 239200
+   },
+   {
+    "MasteryIndex": 110290,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114010,
+    "SkillIndex": 110290,
+    "LinkIndexByHeroJobChange": 290,
+    "TierIndex": 29,
+    "RequireMasteryIndex": 110280,
+    "RequireCreatureLevel": 136,
+    "IsMainNode": true,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 11000
+     }
+    ],
+    "IconPath": "SkillIcon:114010",
+    "NameLocal": "SKILL_NAME_110290",
+    "LearnedDelaySeconds": 251200
+   },
+   {
+    "MasteryIndex": 110015,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10010,
+    "TierIndex": 1001,
+    "StatData": {
+     "Type": "MainStat",
+     "Value": 30
+    },
+    "RequireMasteryIndex": 110010,
+    "RequireCreatureLevel": 14,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 300
+     }
+    ],
+    "IconPath": "SkillIcon:MainStat",
+    "NameLocal": "SKILLMASTERY_STAT_MAINSTAT",
+    "LearnedDelaySeconds": 10
+   },
+   {
+    "MasteryIndex": 110025,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10020,
+    "TierIndex": 1002,
+    "StatData": {
+     "Type": "CriticalChance",
+     "Value": 50
+    },
+    "RequireMasteryIndex": 110020,
+    "RequireCreatureLevel": 17,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 600
+     }
+    ],
+    "IconPath": "SkillIcon:CriticalChance",
+    "NameLocal": "SKILLMASTERY_STAT_CRITICALCHANCE",
+    "LearnedDelaySeconds": 120
+   },
+   {
+    "MasteryIndex": 110035,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111020,
+    "SkillIndex": 110035,
+    "LinkIndexByHeroJobChange": 10030,
+    "TierIndex": 1003,
+    "RequireMasteryIndex": 110030,
+    "RequireCreatureLevel": 21,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 900
+     }
+    ],
+    "IconPath": "SkillIcon:111020",
+    "NameLocal": "SKILL_NAME_110035",
+    "LearnedDelaySeconds": 360
+   },
+   {
+    "MasteryIndex": 110045,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 111030,
+    "SkillIndex": 110045,
+    "LinkIndexByHeroJobChange": 10040,
+    "TierIndex": 1004,
+    "RequireMasteryIndex": 110040,
+    "RequireCreatureLevel": 24,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1200
+     }
+    ],
+    "IconPath": "SkillIcon:111030",
+    "NameLocal": "SKILL_NAME_110045",
+    "LearnedDelaySeconds": 1200
+   },
+   {
+    "MasteryIndex": 110055,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10050,
+    "TierIndex": 1005,
+    "StatData": {
+     "Type": "BaseAttackPower",
+     "Value": 150
+    },
+    "RequireMasteryIndex": 110050,
+    "RequireCreatureLevel": 28,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1500
+     }
+    ],
+    "IconPath": "SkillIcon:BaseAttackPower",
+    "NameLocal": "SKILLMASTERY_STAT_BASEATTACKPOWER",
+    "LearnedDelaySeconds": 2400
+   },
+   {
+    "MasteryIndex": 110065,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10060,
+    "TierIndex": 1006,
+    "StatData": {
+     "Type": "HitChance",
+     "Value": 5
+    },
+    "RequireMasteryIndex": 110060,
+    "RequireCreatureLevel": 34,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1650
+     }
+    ],
+    "IconPath": "SkillIcon:HitChance",
+    "NameLocal": "SKILLMASTERY_STAT_HITCHANCE",
+    "LearnedDelaySeconds": 4800
+   },
+   {
+    "MasteryIndex": 110075,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112030,
+    "SkillIndex": 110075,
+    "LinkIndexByHeroJobChange": 10070,
+    "TierIndex": 1007,
+    "RequireMasteryIndex": 110070,
+    "RequireCreatureLevel": 39,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 1800
+     }
+    ],
+    "IconPath": "SkillIcon:112030",
+    "NameLocal": "SKILL_NAME_110075",
+    "LearnedDelaySeconds": 9600
+   },
+   {
+    "MasteryIndex": 110085,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112040,
+    "SkillIndex": 110085,
+    "LinkIndexByHeroJobChange": 10080,
+    "TierIndex": 1008,
+    "RequireMasteryIndex": 110080,
+    "RequireCreatureLevel": 44,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 2100
+     }
+    ],
+    "IconPath": "SkillIcon:112040",
+    "NameLocal": "SKILL_NAME_110085",
+    "LearnedDelaySeconds": 19200
+   },
+   {
+    "MasteryIndex": 110095,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112080,
+    "SkillIndex": 110095,
+    "LinkIndexByHeroJobChange": 10090,
+    "TierIndex": 1009,
+    "RequireMasteryIndex": 110090,
+    "RequireCreatureLevel": 49,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 2400
+     }
+    ],
+    "IconPath": "SkillIcon:112080",
+    "NameLocal": "SKILL_NAME_110095",
+    "LearnedDelaySeconds": 23000
+   },
+   {
+    "MasteryIndex": 110105,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 112020,
+    "SkillIndex": 110105,
+    "LinkIndexByHeroJobChange": 10100,
+    "TierIndex": 1010,
+    "RequireMasteryIndex": 110100,
+    "RequireCreatureLevel": 54,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 2700
+     }
+    ],
+    "IconPath": "SkillIcon:112020",
+    "NameLocal": "SKILL_NAME_110105",
+    "LearnedDelaySeconds": 34600
+   },
+   {
+    "MasteryIndex": 110115,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10110,
+    "TierIndex": 1011,
+    "StatData": {
+     "Type": "MaxDamageRatio",
+     "Value": 100
+    },
+    "RequireMasteryIndex": 110110,
+    "RequireCreatureLevel": 58,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 3000
+     }
+    ],
+    "IconPath": "SkillIcon:Attack",
+    "NameLocal": "SKILLMASTERY_STAT_MAXDAMAGERATIO",
+    "LearnedDelaySeconds": 51800
+   },
+   {
+    "MasteryIndex": 110125,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10120,
+    "TierIndex": 1012,
+    "StatData": {
+     "Type": "BaseAttackMaxHitCount",
+     "Value": 1
+    },
+    "RequireMasteryIndex": 110120,
+    "RequireCreatureLevel": 64,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 3750
+     }
+    ],
+    "IconPath": "SkillIcon:Attack",
+    "NameLocal": "SKILLMASTERY_STAT_BASEATTACKMAXHITCOUNT",
+    "LearnedDelaySeconds": 70100
+   },
+   {
+    "MasteryIndex": 110135,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113030,
+    "SkillIndex": 110135,
+    "LinkIndexByHeroJobChange": 10130,
+    "TierIndex": 1013,
+    "RequireMasteryIndex": 110130,
+    "RequireCreatureLevel": 68,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 4500
+     }
+    ],
+    "IconPath": "SkillIcon:113030",
+    "NameLocal": "SKILL_NAME_110135",
+    "LearnedDelaySeconds": 77200
+   },
+   {
+    "MasteryIndex": 110145,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113020,
+    "SkillIndex": 110145,
+    "LinkIndexByHeroJobChange": 10140,
+    "TierIndex": 1014,
+    "RequireMasteryIndex": 110140,
+    "RequireCreatureLevel": 73,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 5250
+     }
+    ],
+    "IconPath": "SkillIcon:113020",
+    "NameLocal": "SKILL_NAME_110145",
+    "LearnedDelaySeconds": 85000
+   },
+   {
+    "MasteryIndex": 110155,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113040,
+    "SkillIndex": 110155,
+    "LinkIndexByHeroJobChange": 10150,
+    "TierIndex": 1015,
+    "RequireMasteryIndex": 110150,
+    "RequireCreatureLevel": 78,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 6000
+     }
+    ],
+    "IconPath": "SkillIcon:113040",
+    "NameLocal": "SKILL_NAME_110155",
+    "LearnedDelaySeconds": 93500
+   },
+   {
+    "MasteryIndex": 110165,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113050,
+    "SkillIndex": 110165,
+    "LinkIndexByHeroJobChange": 10160,
+    "TierIndex": 1016,
+    "RequireMasteryIndex": 110160,
+    "RequireCreatureLevel": 82,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 6750
+     }
+    ],
+    "IconPath": "SkillIcon:113050",
+    "NameLocal": "SKILL_NAME_110165",
+    "LearnedDelaySeconds": 102800
+   },
+   {
+    "MasteryIndex": 110175,
+    "CreatureIndex": 11,
+    "LinkIndexByHeroJobChange": 10170,
+    "TierIndex": 1017,
+    "StatData": {
+     "Type": "SkillPower",
+     "Value": 150
+    },
+    "RequireMasteryIndex": 110170,
+    "RequireCreatureLevel": 86,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 7500
+     }
+    ],
+    "IconPath": "SkillIcon:Attack",
+    "NameLocal": "SKILLMASTERY_STAT_SKILLPOWER",
+    "LearnedDelaySeconds": 113200
+   },
+   {
+    "MasteryIndex": 110185,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113060,
+    "SkillIndex": 110185,
+    "LinkIndexByHeroJobChange": 10180,
+    "TierIndex": 1018,
+    "RequireMasteryIndex": 110180,
+    "RequireCreatureLevel": 90,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 8250
+     }
+    ],
+    "IconPath": "SkillIcon:113060",
+    "NameLocal": "SKILL_NAME_110185",
+    "LearnedDelaySeconds": 124600
+   },
+   {
+    "MasteryIndex": 110195,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113030,
+    "SkillIndex": 110195,
+    "LinkIndexByHeroJobChange": 10190,
+    "TierIndex": 1019,
+    "RequireMasteryIndex": 110190,
+    "RequireCreatureLevel": 94,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 9000
+     }
+    ],
+    "IconPath": "SkillIcon:113030",
+    "NameLocal": "SKILL_NAME_110195",
+    "LearnedDelaySeconds": 137000
+   },
+   {
+    "MasteryIndex": 110205,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113080,
+    "SkillIndex": 110205,
+    "LinkIndexByHeroJobChange": 10200,
+    "TierIndex": 1020,
+    "RequireMasteryIndex": 110200,
+    "RequireCreatureLevel": 98,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 9750
+     }
+    ],
+    "IconPath": "SkillIcon:113080",
+    "NameLocal": "SKILL_NAME_110205",
+    "LearnedDelaySeconds": 150800
+   },
+   {
+    "MasteryIndex": 110215,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 113030,
+    "SkillIndex": 110215,
+    "LinkIndexByHeroJobChange": 10210,
+    "TierIndex": 1021,
+    "RequireMasteryIndex": 110210,
+    "RequireCreatureLevel": 104,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 10500
+     }
+    ],
+    "IconPath": "SkillIcon:113030",
+    "NameLocal": "SKILL_NAME_110215",
+    "LearnedDelaySeconds": 195200
+   },
+   {
+    "MasteryIndex": 110225,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114020,
+    "SkillIndex": 110225,
+    "LinkIndexByHeroJobChange": 10220,
+    "TierIndex": 1022,
+    "RequireMasteryIndex": 110220,
+    "RequireCreatureLevel": 108,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 11250
+     }
+    ],
+    "IconPath": "SkillIcon:114020",
+    "NameLocal": "SKILL_NAME_110225",
+    "LearnedDelaySeconds": 204900
+   },
+   {
+    "MasteryIndex": 110235,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114030,
+    "SkillIndex": 110235,
+    "LinkIndexByHeroJobChange": 10230,
+    "TierIndex": 1023,
+    "RequireMasteryIndex": 110230,
+    "RequireCreatureLevel": 113,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 12000
+     }
+    ],
+    "IconPath": "SkillIcon:114030",
+    "NameLocal": "SKILL_NAME_110235",
+    "LearnedDelaySeconds": 215300
+   },
+   {
+    "MasteryIndex": 110245,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114070,
+    "SkillIndex": 110245,
+    "LinkIndexByHeroJobChange": 10240,
+    "TierIndex": 1024,
+    "RequireMasteryIndex": 110240,
+    "RequireCreatureLevel": 118,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 12750
+     }
+    ],
+    "IconPath": "SkillIcon:114070",
+    "NameLocal": "SKILL_NAME_110245",
+    "LearnedDelaySeconds": 226100
+   },
+   {
+    "MasteryIndex": 110255,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114080,
+    "SkillIndex": 110255,
+    "LinkIndexByHeroJobChange": 10250,
+    "TierIndex": 1025,
+    "RequireMasteryIndex": 110250,
+    "RequireCreatureLevel": 122,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 13500
+     }
+    ],
+    "IconPath": "SkillIcon:114080",
+    "NameLocal": "SKILL_NAME_110255",
+    "LearnedDelaySeconds": 237500
+   },
+   {
+    "MasteryIndex": 110265,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114030,
+    "SkillIndex": 110265,
+    "LinkIndexByHeroJobChange": 10260,
+    "TierIndex": 1026,
+    "RequireMasteryIndex": 110260,
+    "RequireCreatureLevel": 126,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 14250
+     }
+    ],
+    "IconPath": "SkillIcon:114030",
+    "NameLocal": "SKILL_NAME_110265",
+    "LearnedDelaySeconds": 249400
+   },
+   {
+    "MasteryIndex": 110275,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114090,
+    "SkillIndex": 110275,
+    "LinkIndexByHeroJobChange": 10270,
+    "TierIndex": 1027,
+    "RequireMasteryIndex": 110270,
+    "RequireCreatureLevel": 130,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 15000
+     }
+    ],
+    "IconPath": "SkillIcon:114090",
+    "NameLocal": "SKILL_NAME_110275",
+    "LearnedDelaySeconds": 262000
+   },
+   {
+    "MasteryIndex": 110285,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114020,
+    "SkillIndex": 110285,
+    "LinkIndexByHeroJobChange": 10280,
+    "TierIndex": 1028,
+    "RequireMasteryIndex": 110280,
+    "RequireCreatureLevel": 134,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 15750
+     }
+    ],
+    "IconPath": "SkillIcon:114020",
+    "NameLocal": "SKILL_NAME_110285",
+    "LearnedDelaySeconds": 275100
+   },
+   {
+    "MasteryIndex": 110295,
+    "CreatureIndex": 11,
+    "ParentSkillIndex": 114060,
+    "SkillIndex": 110295,
+    "LinkIndexByHeroJobChange": 10290,
+    "TierIndex": 1029,
+    "RequireMasteryIndex": 110290,
+    "RequireCreatureLevel": 138,
+    "CostData": [
+     {
+      "Type": "Currency",
+      "Value": "FreeDia",
+      "Count": 16500
+     }
+    ],
+    "IconPath": "SkillIcon:114060",
+    "NameLocal": "SKILL_NAME_110295",
+    "LearnedDelaySeconds": 288900
+   }
+  ],
+  "baseAttackSkillIndices": {
+   "1": 111010,
+   "2": 112010,
+   "3": 113010,
+   "4": 114010
+  }
+ },
+ "skills": {
+  "9000": {
+   "SkillIndex": 9000,
+   "SkillIconPath": "SkillIcon:ICON_QUICKNESS",
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse",
+   "Mp": 80,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    0
+   ],
+   "DurationTimeMs": 1,
+   "CoolTimeMs": 60000,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "AttackSpeed",
+      150
+     ],
+     "DurationMs": 15000,
+     "State": 10070
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "RunSpeedMms",
+      100
+     ],
+     "State": "10070_2",
+     "WatchOperationNo": 1
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStatR",
+     "watchOperationNo": 1
+    }
+   ]
+  },
+  "110010": {
+   "SkillIndex": 110010,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      111010,
+      1,
+      "GiveDamagePower1",
+      150
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110020": {
+   "SkillIndex": 110020,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      111010,
+      1,
+      "MaxHitCount",
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110030": {
+   "SkillIndex": 110030,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      111010,
+      1,
+      "GiveDamagePower1",
+      200
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110035": {
+   "SkillIndex": 110035,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "CriticalPower",
+      50
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat"
+    }
+   ]
+  },
+  "110040": {
+   "SkillIndex": 110040,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      111010,
+      1,
+      "MaxHitCount",
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110045": {
+   "SkillIndex": 110045,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      111030,
+      1,
+      "Value",
+      50,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110050": {
+   "SkillIndex": 110050,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      111010,
+      1,
+      "GiveDamagePower1",
+      200
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     111010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110060": {
+   "SkillIndex": 110060,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "GiveDamagePower1",
+      150
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110070": {
+   "SkillIndex": 110070,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "MaxHitCount",
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110075": {
+   "SkillIndex": 110075,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112032,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112033,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112034,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112032,
+     112033,
+     112034
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkillStat"
+    },
+    {
+     "operationNo": 3,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110080": {
+   "SkillIndex": 110080,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "GiveDamagePower1",
+      200
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110085": {
+   "SkillIndex": 110085,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112040,
+      1,
+      "Value",
+      70,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112040
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110090": {
+   "SkillIndex": 110090,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "ModStatAddValue",
+      150
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110095": {
+   "SkillIndex": 110095,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      50
+     ],
+     "DurationMs": 99999999,
+     "WatchDeltaMs": 200,
+     "Flag": "IsSticky, WatchCondition",
+     "EnableCondition": "$CreatureFinalStat(UsedCreature;HpRatio) >= 500"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStatR",
+     "condition": "$CreatureFinalStat(UsedCreature;HpRatio) >= 500"
+    }
+   ]
+  },
+  "110100": {
+   "SkillIndex": 110100,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "GiveDamagePower1",
+      200
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110105": {
+   "SkillIndex": 110105,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      112020,
+      3
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112020
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    }
+   ]
+  },
+  "110110": {
+   "SkillIndex": 110110,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112010,
+      1,
+      "Value",
+      1,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110120": {
+   "SkillIndex": 110120,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110130": {
+   "SkillIndex": 110130,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      110
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110135": {
+   "SkillIndex": 110135,
+   "TriggerType": "OnWaveStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ]
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ]
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ]
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ]
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ]
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [],
+   "refs": {
+    "skillIndices": [
+     113032
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "UseSkill"
+    },
+    {
+     "operationNo": 2,
+     "type": "UseSkill"
+    },
+    {
+     "operationNo": 3,
+     "type": "UseSkill"
+    },
+    {
+     "operationNo": 4,
+     "type": "UseSkill"
+    },
+    {
+     "operationNo": 5,
+     "type": "UseSkill"
+    }
+   ]
+  },
+  "110140": {
+   "SkillIndex": 110140,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "ModStatAddValue",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110145": {
+   "SkillIndex": 110145,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113020,
+      1,
+      "GiveDamagePower1",
+      800
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113020
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110150": {
+   "SkillIndex": 110150,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      120
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110155": {
+   "SkillIndex": 110155,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112030,
+      0,
+      "SkillCoolTimeMs",
+      -2000
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110160": {
+   "SkillIndex": 110160,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      130
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110165": {
+   "SkillIndex": 110165,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113051,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113051
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110170": {
+   "SkillIndex": 110170,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "ModStatAddValue",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110180": {
+   "SkillIndex": 110180,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      140
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110185": {
+   "SkillIndex": 110185,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113061,
+      1,
+      "Value",
+      50,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113061
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110190": {
+   "SkillIndex": 110190,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "GiveDamagePower1",
+      150
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110195": {
+   "SkillIndex": 110195,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113030,
+      1,
+      "DurationMs",
+      5000
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110200": {
+   "SkillIndex": 110200,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113010,
+      1,
+      "Value",
+      1,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110205": {
+   "SkillIndex": 110205,
+   "TriggerType": "OnAttack",
+   "TriggerCondition": "$CreatureAttrStateCount(TargetCreature;CC) > 0",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      50
+     ],
+     "DurationMs": 5000,
+     "State": "GroggyMastery"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat"
+    }
+   ]
+  },
+  "110210": {
+   "SkillIndex": 110210,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110215": {
+   "SkillIndex": 110215,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      5
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112031
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    }
+   ]
+  },
+  "110220": {
+   "SkillIndex": 110220,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      110
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110225": {
+   "SkillIndex": 110225,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114020,
+      0,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114020
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110230": {
+   "SkillIndex": 110230,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "ModStatAddValue",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110235": {
+   "SkillIndex": 110235,
+   "FollowLevelIndex": 114030,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      114031,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "followLevelIndex": 114030,
+    "skillIndices": [
+     114030,
+     114031
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    }
+   ]
+  },
+  "110240": {
+   "SkillIndex": 110240,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      120
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110245": {
+   "SkillIndex": 110245,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112034,
+      1,
+      "Value",
+      1,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112030,
+      0,
+      "SkillCoolTimeMs",
+      -2000
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112034,
+     112030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110250": {
+   "SkillIndex": 110250,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      130
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110255": {
+   "SkillIndex": 110255,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114080,
+      1,
+      "GiveDamagePower1",
+      1000
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114080
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110260": {
+   "SkillIndex": 110260,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "ModStatAddValue",
+      100
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110265": {
+   "SkillIndex": 110265,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114030,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114031,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114030,
+     114031
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110270": {
+   "SkillIndex": 110270,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      140
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110275": {
+   "SkillIndex": 110275,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114091,
+      1,
+      "GiveDamagePower1",
+      500
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114091
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110280": {
+   "SkillIndex": 110280,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "GiveDamagePower1",
+      150
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat"
+    }
+   ]
+  },
+  "110285": {
+   "SkillIndex": 110285,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillR",
+     "TargetType": "Myself",
+     "Values": [
+      114020,
+      0,
+      "SkillCoolTimeMs",
+      -300
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillR"
+    }
+   ]
+  },
+  "110290": {
+   "SkillIndex": 110290,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      114010,
+      1,
+      "Value",
+      1,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114010
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "110295": {
+   "SkillIndex": 110295,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      114060,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkill",
+     "TargetType": "Myself",
+     "Values": [
+      114060,
+      4,
+      "Value",
+      100,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [
+    11
+   ],
+   "tags": [
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     114060
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkill"
+    }
+   ]
+  },
+  "111010": {
+   "SkillIndex": 111010,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse, ReplaceBaseAttack",
+   "Mp": 15,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    1500,
+    1500,
+    1800,
+    100
+   ],
+   "TickTimeMs": [
+    400
+   ],
+   "DurationTimeMs": 1000,
+   "ActionName": "SomerSaultKick",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      1900,
+      1200,
+      1900,
+      200
+     ],
+     "MaxHitCount": 3,
+     "Values": [
+      260,
+      "None",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ]
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "baseAttack",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "111020": {
+   "SkillIndex": 111020,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "CriticalChance",
+      50
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "111030": {
+   "SkillIndex": 111030,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "AttackSpeed",
+      60
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "RunSpeedMms",
+      80
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "111040": {
+   "SkillIndex": 111040,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "EnableDoubleJump",
+     "TargetType": "Myself",
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "EnableDoubleJump"
+    }
+   ]
+  },
+  "112010": {
+   "SkillIndex": 112010,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse, ReplaceBaseAttack",
+   "Mp": 25,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    3100,
+    3100,
+    1900,
+    100
+   ],
+   "TickTimeMs": [
+    600
+   ],
+   "DurationTimeMs": 1000,
+   "ActionName": "ShockWave",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      3500,
+      0,
+      2000,
+      200
+     ],
+     "MaxHitCount": 5,
+     "Values": [
+      400,
+      "None",
+      3
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "ModStats": [
+      {
+       "StatType": "AttackPowerToBoss",
+       "StatValue": 0
+      }
+     ]
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "baseAttack",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "112020": {
+   "SkillIndex": 112020,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "NoAutoUse, CancelUsingSkill, FastMoveSkill",
+   "Mp": 10,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    0
+   ],
+   "DurationTimeMs": 300,
+   "CoolTimeMs": 6000,
+   "ActionName": "AdvancedDash",
+   "Operations": [
+    null,
+    {
+     "Type": "DashFromMyself",
+     "TargetType": "Myself",
+     "Values": [
+      2500,
+      0,
+      300,
+      "ManualDirectionX|SamePlatform"
+     ],
+     "EnableCondition": "$CreatureIsGround(FiredCreature) == 1"
+    },
+    {
+     "Type": "DashFromMyself",
+     "TargetType": "Myself",
+     "Values": [
+      2500,
+      0,
+      300,
+      "ManualDirectionX"
+     ],
+     "EnableCondition": "$CreatureIsAir(FiredCreature) == 1"
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "Toughness",
+      50
+     ],
+     "DurationMs": 5000,
+     "State": "AdvancedDash_Toughness",
+     "Flag": "Disabled"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "DashFromMyself",
+     "condition": "$CreatureIsGround(FiredCreature) == 1"
+    },
+    {
+     "operationNo": 2,
+     "type": "DashFromMyself",
+     "condition": "$CreatureIsAir(FiredCreature) == 1"
+    },
+    {
+     "operationNo": 3,
+     "type": "ModStat",
+     "disabled": true
+    }
+   ]
+  },
+  "112030": {
+   "SkillIndex": 112030,
+   "TriggerType": "OnAttack",
+   "TriggerCondition": "$Trigger.DamageFlag & DamageFlag.BaseAttack",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "CoolTimeMs": 7000,
+   "Operations": [
+    null,
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112031
+     ],
+     "EnableCondition": "$CreatureStateCount(UsedCreature;AssaultMode) == 0 || $CreatureHasPassiveSkill(UsedCreature;113050) == 0"
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113051
+     ],
+     "Flag": "Disabled",
+     "EnableCondition": "$CreatureStateCount(UsedCreature;AssaultMode) == 1"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "conditionalPassive",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [
+     112031,
+     113051
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "UseSkill",
+     "condition": "$CreatureStateCount(UsedCreature;AssaultMode) == 0 || $CreatureHasPassiveSkill(UsedCreature;113050) == 0"
+    },
+    {
+     "operationNo": 2,
+     "type": "UseSkill",
+     "disabled": true,
+     "condition": "$CreatureStateCount(UsedCreature;AssaultMode) == 1"
+    }
+   ]
+  },
+  "112031": {
+   "SkillIndex": 112031,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112032
+     ]
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112033
+     ],
+     "Flag": "Disabled"
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      112034
+     ],
+     "Flag": "Disabled"
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Myself",
+     "Values": [
+      113032
+     ],
+     "Flag": "Disabled"
+    },
+    {
+     "Type": "UseSkill",
+     "TargetType": "Parent",
+     "Values": [
+      113032
+     ],
+     "Flag": "Disabled",
+     "EnableCondition": "$CreatureHasPassiveSkill(UsedCreature;113031) == 1",
+     "ParentOperationNo": 4
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [
+     112032,
+     112033,
+     112034,
+     113032
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "UseSkill"
+    },
+    {
+     "operationNo": 2,
+     "type": "UseSkill",
+     "disabled": true
+    },
+    {
+     "operationNo": 3,
+     "type": "UseSkill",
+     "disabled": true
+    },
+    {
+     "operationNo": 4,
+     "type": "UseSkill",
+     "disabled": true
+    },
+    {
+     "operationNo": 5,
+     "type": "UseSkill",
+     "disabled": true,
+     "condition": "$CreatureHasPassiveSkill(UsedCreature;113031) == 1",
+     "parentOperationNo": 4
+    }
+   ]
+  },
+  "112032": {
+   "SkillIndex": 112032,
+   "FollowLevelIndex": 112030,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "IgnoreCc": true,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      4400,
+      300,
+      1400,
+      200
+     ],
+     "MaxHitCount": 5,
+     "Values": [
+      1300,
+      "Dot",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "DelayMs": 400
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 112030,
+    "skillIndices": [
+     112030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "112033": {
+   "SkillIndex": 112033,
+   "FollowLevelIndex": 113040,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "IgnoreCc": true,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      4400,
+      300,
+      1400,
+      200
+     ],
+     "MaxHitCount": 7,
+     "Values": [
+      4300,
+      "Dot",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "DelayMs": 400
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 113040,
+    "skillIndices": [
+     113040
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "112034": {
+   "SkillIndex": 112034,
+   "FollowLevelIndex": 113040,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "IgnoreCc": true,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      6400,
+      300,
+      1400,
+      200
+     ],
+     "MaxHitCount": 9,
+     "Values": [
+      4300,
+      "Dot",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "DelayMs": 400
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 113040,
+    "skillIndices": [
+     113040
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "112040": {
+   "SkillIndex": 112040,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "AttackSpeed",
+      50
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "112050": {
+   "SkillIndex": 112050,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      120
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "112060": {
+   "SkillIndex": 112060,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "MinDamageRatio",
+      150
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "112070": {
+   "SkillIndex": 112070,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "BaseAttackPower",
+      100
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "112080": {
+   "SkillIndex": 112080,
+   "TriggerType": "OnTimer",
+   "TriggerRatio": 1000,
+   "TriggerTimeMs": [
+    5000,
+    5000
+   ],
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "IgnoreCc": true,
+   "Operations": [
+    null,
+    {
+     "Type": "GetHealByMaxHpR",
+     "TargetType": "Myself",
+     "Values": [
+      20
+     ],
+     "ValueLevelFactors": [
+      0,
+      22
+     ]
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "conditionalPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetHealByMaxHpR",
+     "levelFactorPairs": [
+      [
+       0,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "113010": {
+   "SkillIndex": 113010,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse, ReplaceBaseAttack",
+   "Mp": 50,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    2400,
+    2400,
+    1700,
+    500
+   ],
+   "TickTimeMs": [
+    500
+   ],
+   "DurationTimeMs": 1000,
+   "ActionName": "TurningKick",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      2800,
+      2800,
+      1800,
+      600
+     ],
+     "MaxHitCount": 6,
+     "Values": [
+      800,
+      "None",
+      5
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "ModStats": [
+      {
+       "StatType": "AttackPowerToBoss",
+       "StatValue": 0
+      }
+     ]
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "baseAttack",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "113020": {
+   "SkillIndex": 113020,
+   "TriggerRatio": 1000,
+   "Mp": 60,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    3500,
+    3500,
+    800,
+    100
+   ],
+   "TickTimeMs": [
+    200
+   ],
+   "DurationTimeMs": 1000,
+   "CoolTimeMs": 21000,
+   "ActionName": "ScrewPunch",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      4000,
+      100,
+      1000,
+      200
+     ],
+     "MaxHitCount": 7,
+     "Values": [
+      3400,
+      "None",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      12
+     ]
+    },
+    {
+     "Type": "Stun",
+     "TargetType": "Parent",
+     "DurationMs": 1800,
+     "ParentOperationNo": 1
+    },
+    {
+     "Type": "DashFromMyself",
+     "TargetType": "Myself",
+     "Values": [
+      2500,
+      0,
+      200,
+      "SamePlatform"
+     ],
+     "EnableCondition": "$CreatureIsGround(FiredCreature) == 1"
+    },
+    {
+     "Type": "DashFromMyself",
+     "TargetType": "Myself",
+     "Values": [
+      2500,
+      0,
+      200
+     ],
+     "EnableCondition": "$CreatureIsAir(FiredCreature) == 1"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       12
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    },
+    {
+     "operationNo": 2,
+     "type": "Stun",
+     "parentOperationNo": 1
+    },
+    {
+     "operationNo": 3,
+     "type": "DashFromMyself",
+     "condition": "$CreatureIsGround(FiredCreature) == 1"
+    },
+    {
+     "operationNo": 4,
+     "type": "DashFromMyself",
+     "condition": "$CreatureIsAir(FiredCreature) == 1"
+    }
+   ]
+  },
+  "113030": {
+   "SkillIndex": 113030,
+   "TriggerCondition": "$CreatureStateCount(UsedCreature;SerpentStone) >= 5",
+   "TriggerRatio": 1000,
+   "Mp": 75,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    400
+   ],
+   "DurationTimeMs": 500,
+   "ActionName": "SerpentStone",
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      250
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 10000,
+     "State": "AssaultMode"
+    },
+    {
+     "Type": "ClearState",
+     "TargetType": "Myself",
+     "Values": [
+      "SerpentStone"
+     ]
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ClearState"
+    }
+   ]
+  },
+  "113032": {
+   "SkillIndex": 113032,
+   "FollowLevelIndex": 113030,
+   "TriggerCondition": "$CreatureStateCount(UsedCreature;AssaultMode) == 0 && $CreatureStateCount(UsedCreature;SerpentStone) < $CreatureStateMaxCount(UsedCreature;SerpentStone)",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      20
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 99999999,
+     "WatchDeltaMs": 200,
+     "State": "SerpentStone",
+     "Flag": "WatchCondition, ExpireOnConditionFail",
+     "EnableCondition": "$CreatureHasPassiveSkill(UsedCreature;113031) == 1"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [],
+   "refs": {
+    "followLevelIndex": 113030,
+    "skillIndices": [
+     113030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ],
+     "condition": "$CreatureHasPassiveSkill(UsedCreature;113031) == 1"
+    }
+   ]
+  },
+  "113040": {
+   "SkillIndex": 113040,
+   "TriggerType": "OnStart",
+   "TriggerCondition": "$CreatureHasPassiveSkill(UsedCreature;114070) == 0",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      2
+     ],
+     "DurationMs": 99999999,
+     "State": "SerpentEnhancement_1",
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "conditionalPassive",
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112031
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkillDisabled"
+    }
+   ]
+  },
+  "113050": {
+   "SkillIndex": 113050,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      112030,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive",
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    }
+   ]
+  },
+  "113051": {
+   "SkillIndex": 113051,
+   "FollowLevelIndex": 113050,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      3400,
+      2800,
+      3200,
+      1000
+     ],
+     "MaxHitCount": 12,
+     "Values": [
+      4800,
+      "Dot",
+      3
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "QueueDelayMs": [
+      500
+     ]
+    },
+    {
+     "Type": "EffectOnly",
+     "TargetType": "Myself"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 113050,
+    "skillIndices": [
+     113050
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    },
+    {
+     "operationNo": 2,
+     "type": "EffectOnly"
+    }
+   ]
+  },
+  "113060": {
+   "SkillIndex": 113060,
+   "TriggerType": "OnTimer",
+   "TriggerRatio": 1000,
+   "TriggerTimeMs": [
+    7000,
+    7000
+   ],
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "IgnoreCc": true,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      0
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_1"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      10
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_2"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      20
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_3"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      30
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_4"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      40
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_5"
+    },
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      50
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DelayMs": 1000,
+     "DurationMs": 5000,
+     "FireRatio": 1,
+     "State": "LuckyDice_6"
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      1
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 1
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      2
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 2
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      3
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 3
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      4
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 4
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      5
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 5
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Parent",
+     "Values": [
+      113060,
+      6
+     ],
+     "DurationMs": 30000,
+     "ParentOperationNo": 6
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "conditionalPassive",
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113060
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStatR"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 3,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 4,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 5,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 6,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 7,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 1
+    },
+    {
+     "operationNo": 8,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 2
+    },
+    {
+     "operationNo": 9,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 3
+    },
+    {
+     "operationNo": 10,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 4
+    },
+    {
+     "operationNo": 11,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 5
+    },
+    {
+     "operationNo": 12,
+     "type": "ModSkillDisabled",
+     "parentOperationNo": 6
+    }
+   ]
+  },
+  "113061": {
+   "SkillIndex": 113061,
+   "FollowLevelIndex": 113060,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStatR",
+     "TargetType": "Myself",
+     "Values": [
+      "Attack",
+      200
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [],
+   "refs": {
+    "followLevelIndex": 113060,
+    "skillIndices": [
+     113060
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStatR",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "113070": {
+   "SkillIndex": 113070,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "Toughness",
+      100
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "113080": {
+   "SkillIndex": 113080,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "AttackPowerInCc",
+      150
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      80
+     ],
+     "ValueLevelFactors": [
+      1,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  "114010": {
+   "SkillIndex": 114010,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse, ReplaceBaseAttack",
+   "Mp": 130,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    4400,
+    4400,
+    2100,
+    800
+   ],
+   "TickTimeMs": [
+    500
+   ],
+   "DurationTimeMs": 1000,
+   "ActionName": "HookBomber",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      4800,
+      500,
+      2200,
+      900
+     ],
+     "MaxHitCount": 6,
+     "Values": [
+      2900,
+      "None",
+      5
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "ModStats": [
+      {
+       "StatType": "AttackPowerToBoss",
+       "StatValue": 0
+      }
+     ]
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "baseAttack",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "114020": {
+   "SkillIndex": 114020,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse",
+   "Mp": 150,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    3400,
+    3400,
+    1700,
+    500
+   ],
+   "TickTimeMs": [
+    400
+   ],
+   "DurationTimeMs": 1000,
+   "CoolTimeMs": 16000,
+   "ActionName": "FistEnrage",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      3800,
+      500,
+      1800,
+      600
+     ],
+     "MaxHitCount": 4,
+     "Values": [
+      9000,
+      "None",
+      3
+     ],
+     "ValueLevelFactors": [
+      0,
+      12
+     ]
+    },
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Parent",
+     "Values": [
+      9000,
+      "None",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      12
+     ],
+     "DelayMs": 200,
+     "EnableCondition": "$CreatureIsBoss(TargetCreature) == 1",
+     "ParentOperationNo": 1
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       12
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    },
+    {
+     "operationNo": 2,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       12
+      ]
+     ],
+     "condition": "$CreatureIsBoss(TargetCreature) == 1",
+     "parentOperationNo": 1,
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "114030": {
+   "SkillIndex": 114030,
+   "TriggerRatio": 1000,
+   "Mp": 160,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "SkillRangeType": "Rect",
+   "MaxRangeMm": [
+    4100,
+    4100,
+    3200,
+    1800
+   ],
+   "TickTimeMs": [
+    700
+   ],
+   "DurationTimeMs": 900,
+   "CoolTimeMs": 33000,
+   "ActionName": "NautilusStrike",
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      4500,
+      4500,
+      3600,
+      2200
+     ],
+     "MaxHitCount": 15,
+     "Values": [
+      19500,
+      "None",
+      5
+     ],
+     "ValueLevelFactors": [
+      0,
+      12
+     ],
+     "QueueDelayMs": [
+      2000
+     ],
+     "Flag": "ClampAreaIntoBoundary"
+    },
+    {
+     "Type": "EffectOnly",
+     "TargetType": "Myself"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       12
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    },
+    {
+     "operationNo": 2,
+     "type": "EffectOnly"
+    }
+   ]
+  },
+  "114031": {
+   "SkillIndex": 114031,
+   "FollowLevelIndex": 114030,
+   "TriggerType": "OnAttack",
+   "TriggerCondition": "$Trigger.SkillIndex != 114031",
+   "TriggerRatio": 300,
+   "SkillTargetType": "TriggerTarget",
+   "TargetCount": 1,
+   "CoolTimeMs": 1000,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "Values": [
+      8500,
+      "Dot",
+      1
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "QueueDelayMs": [
+      500
+     ],
+     "Flag": "Disabled",
+     "TargetType": "Target"
+    }
+   ],
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 114030,
+    "skillIndices": [
+     114030
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "disabled": true,
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "114040": {
+   "SkillIndex": 114040,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse",
+   "Mp": 90,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    900
+   ],
+   "DurationTimeMs": 1000,
+   "CoolTimeMs": 28000,
+   "ActionName": "Vipersition",
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      100
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 12000,
+     "State": "Vipersition"
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Parent",
+     "Values": [
+      "PiercePower",
+      50
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "ParentOperationNo": 1,
+     "WatchOperationNo": 1
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ],
+     "parentOperationNo": 1,
+     "watchOperationNo": 1
+    }
+   ]
+  },
+  "114050": {
+   "SkillIndex": 114050,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse",
+   "Mp": 110,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    500
+   ],
+   "DurationTimeMs": 900,
+   "CoolTimeMs": 35000,
+   "ActionName": "WindBooster",
+   "Operations": [
+    null,
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "AttackSpeed",
+      200
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 15000,
+     "State": "WindBooster"
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Parent",
+     "Values": [
+      "FinalDamage",
+      "$CreatureFinalStat(UsedCreature;AttackSpeed) * 200 / 1000"
+     ],
+     "ParentOperationNo": 1,
+     "WatchOperationNo": 1
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStat",
+     "parentOperationNo": 1,
+     "watchOperationNo": 1
+    }
+   ]
+  },
+  "114060": {
+   "SkillIndex": 114060,
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanMoveWhileUse",
+   "Mp": 40,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "TickTimeMs": [
+    0
+   ],
+   "DurationTimeMs": 1100,
+   "CoolTimeMs": 65000,
+   "InitialMinCoolTimeMs": 12000,
+   "InitialMaxCoolTimeMs": 12000,
+   "ActionName": "TimeLeap",
+   "Operations": [
+    null,
+    {
+     "Type": "ModCoolTimeR",
+     "TargetType": "Myself",
+     "Values": [
+      0,
+      -500,
+      true
+     ],
+     "QueueDelayMs": [
+      500
+     ]
+    },
+    {
+     "Type": "ModCoolTime",
+     "TargetType": "Myself",
+     "RadiusMm": 50000,
+     "Values": [
+      0,
+      -3000
+     ],
+     "DelayMs": 500,
+     "Flag": "ExcludeTarget, Disabled",
+     "EnableCondition": "$CreatureStateCount(TargetCreature;Block_TimeLeap) == 0"
+    },
+    {
+     "Type": "State",
+     "TargetType": "Parent",
+     "DurationMs": 30000,
+     "State": "Block_TimeLeap",
+     "ParentOperationNo": 2
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Myself",
+     "Values": [
+      "FinalDamage",
+      150
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 40000,
+     "State": "TimeLeap"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "activeBuff"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModCoolTimeR"
+    },
+    {
+     "operationNo": 2,
+     "type": "ModCoolTime",
+     "disabled": true,
+     "condition": "$CreatureStateCount(TargetCreature;Block_TimeLeap) == 0"
+    },
+    {
+     "operationNo": 3,
+     "type": "State",
+     "parentOperationNo": 2
+    },
+    {
+     "operationNo": 4,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ]
+    }
+   ]
+  },
+  "114070": {
+   "SkillIndex": 114070,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillEnabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      3
+     ],
+     "DurationMs": 99999999,
+     "State": "SerpentEnhancement_2",
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ClearState",
+     "TargetType": "Myself",
+     "Values": [
+      "SerpentEnhancement_1"
+     ]
+    },
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      112034,
+      1,
+      "FinalDamage",
+      1000
+     ],
+     "ValueLevelFactors": [
+      3,
+      22
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      1
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillDisabled",
+     "TargetType": "Myself",
+     "Values": [
+      112031,
+      2
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive",
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     112031,
+     112034
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillEnabled"
+    },
+    {
+     "operationNo": 2,
+     "type": "ClearState"
+    },
+    {
+     "operationNo": 3,
+     "type": "ModSkillStat",
+     "levelFactorPairs": [
+      [
+       3,
+       22
+      ]
+     ]
+    },
+    {
+     "operationNo": 4,
+     "type": "ModSkillDisabled"
+    },
+    {
+     "operationNo": 5,
+     "type": "ModSkillDisabled"
+    }
+   ]
+  },
+  "114080": {
+   "SkillIndex": 114080,
+   "TriggerType": "OnActiveSkill",
+   "TriggerCondition": "$Trigger.SkillIndex == 114020",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "TargetType": "Myself",
+     "RectAreaMm": [
+      3800,
+      500,
+      1800,
+      600
+     ],
+     "MaxHitCount": 8,
+     "Values": [
+      17000,
+      "Dot",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "QueueDelayMs": [
+      400
+     ],
+     "DelayMs": 500
+    },
+    {
+     "Type": "ModStat",
+     "TargetType": "Parent",
+     "Values": [
+      "Weakness",
+      150
+     ],
+     "ValueLevelFactors": [
+      1,
+      21
+     ],
+     "DurationMs": 5000,
+     "State": "SerpentMark",
+     "ParentOperationNo": 1
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "attack",
+    "conditionalPassive"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    },
+    {
+     "operationNo": 2,
+     "type": "ModStat",
+     "levelFactorPairs": [
+      [
+       1,
+       21
+      ]
+     ],
+     "parentOperationNo": 1
+    }
+   ]
+  },
+  "114090": {
+   "SkillIndex": 114090,
+   "TriggerType": "OnAttack",
+   "TriggerCondition": "$Trigger.SkillIndex == 114080 && $CreatureStateCount(UsedCreature;AssaultMode) > 0",
+   "TriggerRatio": 1000,
+   "TriggerFlag": "CanTriggerOnDot",
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "CreateProjectile",
+     "TargetType": "Myself",
+     "AreaOffsetMm": [
+      0,
+      0,
+      2800
+     ],
+     "Values": [
+      114090
+     ],
+     "DelayMs": 500
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "conditionalPassive",
+    "attack"
+   ],
+   "refs": {
+    "skillIndices": [],
+    "projectileIndices": [
+     114090
+    ]
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "CreateProjectile"
+    }
+   ]
+  },
+  "114091": {
+   "SkillIndex": 114091,
+   "FollowLevelIndex": 114090,
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Enemy",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "GetDamageR",
+     "Values": [
+      13000,
+      "Dot",
+      2
+     ],
+     "ValueLevelFactors": [
+      0,
+      21
+     ],
+     "TargetType": "Target"
+    }
+   ],
+   "TriggerType": "None",
+   "heroOwners": [],
+   "masteryOwners": [],
+   "tags": [
+    "attack"
+   ],
+   "refs": {
+    "followLevelIndex": 114090,
+    "skillIndices": [
+     114090
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "GetDamageR",
+     "levelFactorPairs": [
+      [
+       0,
+       21
+      ]
+     ],
+     "damage": {
+      "kind": "direct",
+      "ratioValueIndex": 0,
+      "damageFlagValueIndex": 1,
+      "hitCountValueIndex": 2,
+      "maxTargetsField": "MaxHitCount",
+      "ratioMDivisor": 1000,
+      "displayPercentDivisor": 10
+     }
+    }
+   ]
+  },
+  "114100": {
+   "SkillIndex": 114100,
+   "TriggerType": "OnStart",
+   "TriggerRatio": 1000,
+   "SkillTargetType": "Myself",
+   "TargetCount": 1,
+   "Operations": [
+    null,
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113051,
+      1,
+      "FinalDamage",
+      600
+     ],
+     "ValueLevelFactors": [
+      3,
+      23
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    },
+    {
+     "Type": "ModSkillStat",
+     "TargetType": "Myself",
+     "Values": [
+      113020,
+      1,
+      "FinalDamage",
+      400
+     ],
+     "ValueLevelFactors": [
+      3,
+      23
+     ],
+     "DurationMs": 99999999,
+     "Flag": "IsSticky"
+    }
+   ],
+   "heroOwners": [
+    11
+   ],
+   "masteryOwners": [],
+   "tags": [
+    "staticPassive",
+    "skillModifier"
+   ],
+   "refs": {
+    "skillIndices": [
+     113051,
+     113020
+    ],
+    "projectileIndices": []
+   },
+   "effects": [
+    {
+     "operationNo": 1,
+     "type": "ModSkillStat",
+     "levelFactorPairs": [
+      [
+       3,
+       23
+      ]
+     ]
+    },
+    {
+     "operationNo": 2,
+     "type": "ModSkillStat",
+     "levelFactorPairs": [
+      [
+       3,
+       23
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "factorCurves": {
+  "12": [
+   null,
+   1000,
+   1010,
+   1015,
+   1020,
+   1025,
+   1030,
+   1035,
+   1040,
+   1045,
+   1050,
+   1055,
+   1060,
+   1065,
+   1070,
+   1075,
+   1080,
+   1085,
+   1090,
+   1095,
+   1100,
+   1105,
+   1110,
+   1115,
+   1120,
+   1125,
+   1130,
+   1135,
+   1140,
+   1145,
+   1150,
+   1155,
+   1160,
+   1165,
+   1170,
+   1175,
+   1180,
+   1185,
+   1190,
+   1195,
+   1200,
+   1205,
+   1210,
+   1215,
+   1220,
+   1225,
+   1230,
+   1235,
+   1240,
+   1245,
+   1250,
+   1255,
+   1260,
+   1265,
+   1270,
+   1275,
+   1280,
+   1285,
+   1290,
+   1295,
+   1300,
+   1305,
+   1310,
+   1315,
+   1320,
+   1325,
+   1330,
+   1335,
+   1340,
+   1345,
+   1350,
+   1355,
+   1360,
+   1365,
+   1370,
+   1375,
+   1380,
+   1385,
+   1390,
+   1395,
+   1400,
+   1405,
+   1410,
+   1415,
+   1420,
+   1425,
+   1430,
+   1435,
+   1440,
+   1445,
+   1450,
+   1455,
+   1460,
+   1465,
+   1470,
+   1475,
+   1480,
+   1485,
+   1490,
+   1495,
+   1500,
+   1505,
+   1510,
+   1515,
+   1520,
+   1525,
+   1530,
+   1535,
+   1540,
+   1545,
+   1550,
+   1555,
+   1560,
+   1565,
+   1570,
+   1575,
+   1580,
+   1585,
+   1590,
+   1595,
+   1600,
+   1605,
+   1610,
+   1615,
+   1620,
+   1625,
+   1630,
+   1635,
+   1640,
+   1645,
+   1650,
+   1655,
+   1660,
+   1665,
+   1670,
+   1675,
+   1680,
+   1685,
+   1690,
+   1695,
+   1700,
+   1705,
+   1710,
+   1715,
+   1720,
+   1725,
+   1730,
+   1735,
+   1740,
+   1745,
+   1750,
+   1755,
+   1760,
+   1765,
+   1770,
+   1775,
+   1780,
+   1785,
+   1790,
+   1795,
+   1800,
+   1805,
+   1810,
+   1815,
+   1820,
+   1825,
+   1830,
+   1835,
+   1840,
+   1845,
+   1850,
+   1855,
+   1860,
+   1865,
+   1870,
+   1875,
+   1880,
+   1885,
+   1890,
+   1895,
+   1900,
+   1905,
+   1910,
+   1915,
+   1920,
+   1925,
+   1930,
+   1935,
+   1940,
+   1945,
+   1950,
+   1955,
+   1960,
+   1965,
+   1970,
+   1975,
+   1980,
+   1985,
+   1990,
+   1995,
+   2000,
+   2005,
+   2010,
+   2015,
+   2020,
+   2025,
+   2030,
+   2035,
+   2040,
+   2045,
+   2050,
+   2055,
+   2060,
+   2065,
+   2070,
+   2075,
+   2080,
+   2085,
+   2090,
+   2095,
+   2100,
+   2105,
+   2110,
+   2115,
+   2120,
+   2125,
+   2130,
+   2135,
+   2140,
+   2145,
+   2150,
+   2155,
+   2160,
+   2165,
+   2170,
+   2175,
+   2180,
+   2185,
+   2190,
+   2195,
+   2200,
+   2205,
+   2210,
+   2215,
+   2220,
+   2225,
+   2230,
+   2235,
+   2240,
+   2245,
+   2250,
+   2255,
+   2260,
+   2265,
+   2270,
+   2275,
+   2280,
+   2285,
+   2290,
+   2295,
+   2300,
+   2305,
+   2310,
+   2315,
+   2320,
+   2325,
+   2330,
+   2335,
+   2340,
+   2345,
+   2350,
+   2355,
+   2360,
+   2365,
+   2370,
+   2375,
+   2380,
+   2385,
+   2390,
+   2395,
+   2400,
+   2405,
+   2410,
+   2415,
+   2420,
+   2425,
+   2430,
+   2435,
+   2440,
+   2445,
+   2450,
+   2455,
+   2460,
+   2465,
+   2470,
+   2475,
+   2480,
+   2485,
+   2490,
+   2495,
+   2500,
+   2505,
+   2510,
+   2515,
+   2520,
+   2525,
+   2530,
+   2535,
+   2540,
+   2545,
+   2550,
+   2555,
+   2560,
+   2565,
+   2570,
+   2575,
+   2580,
+   2585,
+   2590,
+   2595,
+   2600,
+   2605,
+   2610,
+   2615,
+   2620,
+   2625,
+   2630,
+   2635,
+   2640,
+   2645,
+   2650,
+   2655,
+   2660,
+   2665,
+   2670,
+   2675,
+   2680,
+   2685,
+   2690,
+   2695,
+   2700,
+   2705,
+   2710,
+   2715,
+   2720,
+   2725,
+   2730,
+   2735,
+   2740,
+   2745,
+   2750,
+   2755,
+   2760,
+   2765,
+   2770,
+   2775,
+   2780,
+   2785,
+   2790,
+   2795,
+   2800,
+   2805,
+   2810,
+   2815,
+   2820,
+   2825,
+   2830,
+   2835,
+   2840,
+   2845,
+   2850,
+   2855,
+   2860,
+   2865,
+   2870,
+   2875,
+   2880,
+   2885,
+   2890,
+   2895,
+   2900,
+   2905,
+   2910,
+   2915,
+   2920,
+   2925,
+   2930,
+   2935,
+   2940,
+   2945,
+   2950,
+   2955,
+   2960,
+   2965,
+   2970,
+   2975,
+   2980,
+   2985,
+   2990,
+   2995,
+   3000,
+   3005,
+   3010,
+   3015,
+   3020,
+   3025,
+   3030,
+   3035,
+   3040,
+   3045,
+   3050,
+   3055,
+   3060,
+   3065,
+   3070,
+   3075,
+   3080,
+   3085,
+   3090,
+   3095,
+   3100,
+   3105,
+   3110,
+   3115,
+   3120,
+   3125,
+   3130,
+   3135,
+   3140,
+   3145,
+   3150,
+   3155,
+   3160,
+   3165,
+   3170,
+   3175,
+   3180,
+   3185,
+   3190,
+   3195,
+   3200,
+   3205,
+   3210,
+   3215,
+   3220,
+   3225,
+   3230,
+   3235,
+   3240,
+   3245,
+   3250,
+   3255,
+   3260,
+   3265,
+   3270,
+   3275,
+   3280,
+   3285,
+   3290,
+   3295,
+   3300,
+   3305,
+   3310,
+   3315,
+   3320,
+   3325,
+   3330,
+   3335,
+   3340,
+   3345,
+   3350,
+   3355,
+   3360,
+   3365,
+   3370,
+   3375,
+   3380,
+   3385,
+   3390,
+   3395,
+   3400,
+   3405,
+   3410,
+   3415,
+   3420,
+   3425,
+   3430,
+   3435,
+   3440,
+   3445,
+   3450,
+   3455,
+   3460,
+   3465,
+   3470,
+   3475,
+   3480,
+   3485,
+   3490,
+   3495,
+   3500,
+   3505,
+   3510,
+   3515,
+   3520,
+   3525,
+   3530,
+   3535,
+   3540,
+   3545,
+   3550,
+   3555,
+   3560,
+   3565,
+   3570,
+   3575,
+   3580,
+   3585,
+   3590,
+   3595,
+   3600,
+   3605,
+   3610,
+   3615,
+   3620,
+   3625,
+   3630,
+   3635,
+   3640,
+   3645,
+   3650,
+   3655,
+   3660,
+   3665,
+   3670,
+   3675,
+   3680,
+   3685,
+   3690,
+   3695,
+   3700,
+   3705,
+   3710,
+   3715,
+   3720,
+   3725,
+   3730,
+   3735,
+   3740,
+   3745,
+   3750,
+   3755,
+   3760,
+   3765,
+   3770,
+   3775,
+   3780,
+   3785,
+   3790,
+   3795,
+   3800,
+   3805,
+   3810,
+   3815,
+   3820,
+   3825,
+   3830,
+   3835,
+   3840,
+   3845,
+   3850,
+   3855,
+   3860,
+   3865,
+   3870,
+   3875,
+   3880,
+   3885,
+   3890,
+   3895,
+   3900,
+   3905,
+   3910,
+   3915,
+   3920,
+   3925,
+   3930,
+   3935,
+   3940,
+   3945,
+   3950,
+   3955,
+   3960,
+   3965,
+   3970,
+   3975,
+   3980,
+   3985,
+   3990,
+   3995,
+   4000,
+   4005,
+   4010,
+   4015,
+   4020,
+   4025,
+   4030,
+   4035,
+   4040,
+   4045,
+   4050,
+   4055,
+   4060,
+   4065,
+   4070,
+   4075,
+   4080,
+   4085,
+   4090,
+   4095,
+   4100,
+   4105,
+   4110,
+   4115,
+   4120,
+   4125,
+   4130,
+   4135,
+   4140,
+   4145,
+   4150,
+   4155,
+   4160,
+   4165,
+   4170,
+   4175,
+   4180,
+   4185,
+   4190,
+   4195,
+   4200,
+   4205,
+   4210,
+   4215,
+   4220,
+   4225,
+   4230,
+   4235,
+   4240,
+   4245,
+   4250,
+   4255,
+   4260,
+   4265,
+   4270,
+   4275,
+   4280,
+   4285,
+   4290,
+   4295,
+   4300,
+   4305,
+   4310,
+   4315,
+   4320,
+   4325,
+   4330,
+   4335,
+   4340,
+   4345,
+   4350,
+   4355,
+   4360,
+   4365,
+   4370,
+   4375,
+   4380,
+   4385,
+   4390,
+   4395,
+   4400,
+   4405,
+   4410,
+   4415,
+   4420,
+   4425,
+   4430,
+   4435,
+   4440,
+   4445,
+   4450,
+   4455,
+   4460,
+   4465,
+   4470,
+   4475,
+   4480,
+   4485,
+   4490,
+   4495,
+   4500,
+   4505,
+   4510,
+   4515,
+   4520,
+   4525,
+   4530,
+   4535,
+   4540,
+   4545,
+   4550,
+   4555,
+   4560,
+   4565,
+   4570,
+   4575,
+   4580,
+   4585,
+   4590,
+   4595,
+   4600,
+   4605,
+   4610,
+   4615,
+   4620,
+   4625,
+   4630,
+   4635,
+   4640,
+   4645,
+   4650,
+   4655,
+   4660,
+   4665,
+   4670,
+   4675,
+   4680,
+   4685,
+   4690,
+   4695,
+   4700,
+   4705,
+   4710,
+   4715,
+   4720,
+   4725,
+   4730,
+   4735,
+   4740,
+   4745,
+   4750,
+   4755,
+   4760,
+   4765,
+   4770,
+   4775,
+   4780,
+   4785,
+   4790,
+   4795,
+   4800,
+   4805,
+   4810,
+   4815,
+   4820,
+   4825,
+   4830,
+   4835,
+   4840,
+   4845,
+   4850,
+   4855,
+   4860,
+   4865,
+   4870,
+   4875,
+   4880,
+   4885,
+   4890,
+   4895,
+   4900,
+   4905,
+   4910,
+   4915,
+   4920,
+   4925,
+   4930,
+   4935,
+   4940,
+   4945,
+   4950,
+   4955,
+   4960,
+   4965,
+   4970,
+   4975,
+   4980,
+   4985,
+   4990,
+   4995,
+   5000,
+   5005,
+   5010,
+   5015,
+   5020,
+   5025,
+   5030,
+   5035,
+   5040,
+   5045,
+   5050,
+   5055,
+   5060,
+   5065,
+   5070,
+   5075,
+   5080,
+   5085,
+   5090,
+   5095,
+   5100,
+   5105,
+   5110,
+   5115,
+   5120,
+   5125,
+   5130,
+   5135,
+   5140,
+   5145,
+   5150,
+   5155,
+   5160,
+   5165,
+   5170,
+   5175,
+   5180,
+   5185,
+   5190,
+   5195,
+   5200,
+   5205,
+   5210,
+   5215,
+   5220,
+   5225,
+   5230,
+   5235,
+   5240,
+   5245,
+   5250,
+   5255,
+   5260,
+   5265,
+   5270,
+   5275,
+   5280,
+   5285,
+   5290,
+   5295,
+   5300,
+   5305,
+   5310,
+   5315,
+   5320,
+   5325,
+   5330,
+   5335,
+   5340,
+   5345,
+   5350,
+   5355,
+   5360,
+   5365,
+   5370,
+   5375,
+   5380,
+   5385,
+   5390,
+   5395,
+   5400,
+   5405,
+   5410,
+   5415,
+   5420,
+   5425,
+   5430,
+   5435,
+   5440,
+   5445,
+   5450,
+   5455,
+   5460,
+   5465,
+   5470,
+   5475,
+   5480,
+   5485,
+   5490,
+   5495,
+   5500,
+   5505,
+   5510,
+   5515,
+   5520,
+   5525,
+   5530,
+   5535,
+   5540,
+   5545,
+   5550,
+   5555,
+   5560,
+   5565,
+   5570,
+   5575,
+   5580,
+   5585,
+   5590,
+   5595,
+   5600,
+   5605,
+   5610,
+   5615,
+   5620,
+   5625,
+   5630,
+   5635,
+   5640,
+   5645,
+   5650,
+   5655,
+   5660,
+   5665,
+   5670,
+   5675,
+   5680,
+   5685,
+   5690,
+   5695,
+   5700,
+   5705,
+   5710,
+   5715,
+   5720,
+   5725,
+   5730,
+   5735,
+   5740,
+   5745,
+   5750,
+   5755,
+   5760,
+   5765,
+   5770,
+   5775,
+   5780,
+   5785,
+   5790,
+   5795,
+   5800,
+   5805,
+   5810,
+   5815,
+   5820,
+   5825,
+   5830,
+   5835,
+   5840,
+   5845,
+   5850,
+   5855,
+   5860,
+   5865,
+   5870,
+   5875,
+   5880,
+   5885,
+   5890,
+   5895,
+   5900,
+   5905,
+   5910,
+   5915,
+   5920,
+   5925,
+   5930,
+   5935,
+   5940,
+   5945,
+   5950,
+   5955,
+   5960,
+   5965,
+   5970,
+   5975,
+   5980,
+   5985,
+   5990,
+   5995,
+   6000
+  ],
+  "20": [
+   null,
+   1000,
+   1010,
+   1020,
+   1030,
+   1040,
+   1050,
+   1060,
+   1070,
+   1080,
+   1090,
+   1100,
+   1110,
+   1120,
+   1130,
+   1140,
+   1150,
+   1160,
+   1170,
+   1180,
+   1190,
+   1200,
+   1211,
+   1222,
+   1233,
+   1244,
+   1255,
+   1266,
+   1277,
+   1288,
+   1299,
+   1310,
+   1321,
+   1332,
+   1343,
+   1354,
+   1365,
+   1376,
+   1387,
+   1398,
+   1410,
+   1422,
+   1434,
+   1446,
+   1458,
+   1470,
+   1482,
+   1494,
+   1506,
+   1518,
+   1530,
+   1542,
+   1554,
+   1566,
+   1578,
+   1590,
+   1602,
+   1615,
+   1628,
+   1641,
+   1654,
+   1667,
+   1680,
+   1693,
+   1706,
+   1719,
+   1732,
+   1745,
+   1758,
+   1771,
+   1784,
+   1797,
+   1811,
+   1825,
+   1839,
+   1853,
+   1867,
+   1881,
+   1895,
+   1909,
+   1923,
+   1937,
+   1951,
+   1965,
+   1979,
+   1993,
+   2007,
+   2022,
+   2037,
+   2052,
+   2067,
+   2082,
+   2097,
+   2112,
+   2127,
+   2142,
+   2157,
+   2172,
+   2187,
+   2202,
+   2218,
+   2234,
+   2250,
+   2266,
+   2282,
+   2298,
+   2314,
+   2330,
+   2346,
+   2362,
+   2378,
+   2394,
+   2410,
+   2427,
+   2444,
+   2461,
+   2478,
+   2495,
+   2512,
+   2529,
+   2546,
+   2563,
+   2580,
+   2597,
+   2615,
+   2633,
+   2651,
+   2669,
+   2687,
+   2705,
+   2723,
+   2741,
+   2759,
+   2777,
+   2795,
+   2813,
+   2832,
+   2851,
+   2870,
+   2889,
+   2908,
+   2927,
+   2946,
+   2965,
+   2984,
+   3003,
+   3023,
+   3043,
+   3063,
+   3083,
+   3103,
+   3123,
+   3143,
+   3163,
+   3183,
+   3203,
+   3224,
+   3245,
+   3266,
+   3287,
+   3308,
+   3329,
+   3350,
+   3371,
+   3392,
+   3413,
+   3435,
+   3457,
+   3479,
+   3501,
+   3523,
+   3545,
+   3567,
+   3589,
+   3611,
+   3634,
+   3657,
+   3680,
+   3703,
+   3726,
+   3749,
+   3772,
+   3795,
+   3818,
+   3842,
+   3866,
+   3890,
+   3914,
+   3938,
+   3962,
+   3986,
+   4010,
+   4035,
+   4060,
+   4085,
+   4110,
+   4135,
+   4160,
+   4185,
+   4210,
+   4236,
+   4262,
+   4288,
+   4314,
+   4340,
+   4366,
+   4392,
+   4418,
+   4445,
+   4472,
+   4499,
+   4526,
+   4553,
+   4580,
+   4607,
+   4635,
+   4663,
+   4691,
+   4719,
+   4747,
+   4775,
+   4803,
+   4832,
+   4861,
+   4890,
+   4919,
+   4948,
+   4977,
+   5006,
+   5036,
+   5066,
+   5096,
+   5126,
+   5156,
+   5186,
+   5216,
+   5247,
+   5278,
+   5309,
+   5340,
+   5371,
+   5402,
+   5434,
+   5466,
+   5498,
+   5530,
+   5562,
+   5594,
+   5626,
+   5659,
+   5692,
+   5725,
+   5758,
+   5791,
+   5824,
+   5858,
+   5892,
+   5926,
+   5960,
+   5994,
+   6028,
+   6063,
+   6098,
+   6133,
+   6168,
+   6203,
+   6239,
+   6275,
+   6311,
+   6347,
+   6383,
+   6419,
+   6456,
+   6493,
+   6530,
+   6567,
+   6604,
+   6642,
+   6680,
+   6718,
+   6756,
+   6794,
+   6832,
+   6871,
+   6910,
+   6949,
+   6988,
+   7027,
+   7067,
+   7107,
+   7147,
+   7187,
+   7227,
+   7268,
+   7309,
+   7350,
+   7391,
+   7432,
+   7474,
+   7516,
+   7558,
+   7600,
+   7643,
+   7686,
+   7729,
+   7772,
+   7815,
+   7859,
+   7903,
+   7947,
+   7991,
+   8035,
+   8080,
+   8125,
+   8170,
+   8215,
+   8261,
+   8307,
+   8353,
+   8399,
+   8446,
+   8493,
+   8540,
+   8587,
+   8634,
+   8682,
+   8730,
+   8778,
+   8826,
+   8875,
+   8924,
+   8973,
+   9022,
+   9072,
+   9122,
+   9172,
+   9222,
+   9273,
+   9324,
+   9375,
+   9426,
+   9478,
+   9530,
+   9582,
+   9634,
+   9687,
+   9740,
+   9793,
+   9846,
+   9900,
+   9954,
+   10008,
+   10063,
+   10118,
+   10173,
+   10228,
+   10284,
+   10340,
+   10396,
+   10452,
+   10509,
+   10566,
+   10623,
+   10681,
+   10739,
+   10797,
+   10856,
+   10915,
+   10974,
+   11033,
+   11093,
+   11153,
+   11213,
+   11274,
+   11335,
+   11396,
+   11457,
+   11519,
+   11581,
+   11643,
+   11706,
+   11769,
+   11832,
+   11896,
+   11960,
+   12024,
+   12089,
+   12154,
+   12219,
+   12285,
+   12351,
+   12417,
+   12484,
+   12551,
+   12618,
+   12686,
+   12754,
+   12822,
+   12891,
+   12960,
+   13029,
+   13099,
+   13169,
+   13239,
+   13310,
+   13381,
+   13452,
+   13524,
+   13596,
+   13668,
+   13741,
+   13814,
+   13888,
+   13962,
+   14036,
+   14111,
+   14186,
+   14261,
+   14337,
+   14413,
+   14490,
+   14567,
+   14644,
+   14722,
+   14800,
+   14879,
+   14958,
+   15037,
+   15117,
+   15197,
+   15278,
+   15359,
+   15440,
+   15522,
+   15604,
+   15687,
+   15770,
+   15853,
+   15937,
+   16021,
+   16106,
+   16191,
+   16276,
+   16362,
+   16448,
+   16535,
+   16622,
+   16710,
+   16798,
+   16887,
+   16976,
+   17065,
+   17155,
+   17245,
+   17336,
+   17427,
+   17519,
+   17611,
+   17704,
+   17797,
+   17891,
+   17985,
+   18079,
+   18174,
+   18269,
+   18365,
+   18461,
+   18558,
+   18655,
+   18753,
+   18851,
+   18950,
+   19049,
+   19149,
+   19249,
+   19350,
+   19451,
+   19553,
+   19655,
+   19758,
+   19861,
+   19965,
+   20069,
+   20174,
+   20279,
+   20385,
+   20491,
+   20598,
+   20706,
+   20814,
+   20923,
+   21032,
+   21142,
+   21252,
+   21363,
+   21474,
+   21586,
+   21698,
+   21811,
+   21925,
+   22039,
+   22154,
+   22269,
+   22385,
+   22501,
+   22618,
+   22736,
+   22854,
+   22973,
+   23092,
+   23212,
+   23333,
+   23454,
+   23576,
+   23698,
+   23821,
+   23945,
+   24069,
+   24194,
+   24319,
+   24445,
+   24572,
+   24699,
+   24827,
+   24956,
+   25085,
+   25215,
+   25346,
+   25477,
+   25609,
+   25742,
+   25875,
+   26009,
+   26144,
+   26279,
+   26415,
+   26552,
+   26689,
+   26827,
+   26966,
+   27105,
+   27245,
+   27386,
+   27527,
+   27669,
+   27812,
+   27956,
+   28100,
+   28245,
+   28391,
+   28537,
+   28684,
+   28832,
+   28981,
+   29130,
+   29280,
+   29431,
+   29583,
+   29735,
+   29888,
+   30042,
+   30197,
+   30353,
+   30509,
+   30666,
+   30824,
+   30983,
+   31142,
+   31302,
+   31463,
+   31625,
+   31788,
+   31951,
+   32115,
+   32280,
+   32446,
+   32613,
+   32781,
+   32949,
+   33118,
+   33288,
+   33459,
+   33631,
+   33804,
+   33978,
+   34152,
+   34327,
+   34503,
+   34680,
+   34858,
+   35037,
+   35217,
+   35398,
+   35580,
+   35762,
+   35945,
+   36129,
+   36314,
+   36500,
+   36687,
+   36875,
+   37064,
+   37254,
+   37445,
+   37637,
+   37830,
+   38024,
+   38219,
+   38415,
+   38612,
+   38810,
+   39009,
+   39209,
+   39410,
+   39612,
+   39815,
+   40019,
+   40224,
+   40430,
+   40637,
+   40845,
+   41054,
+   41264,
+   41475,
+   41687,
+   41900,
+   42114,
+   42329,
+   42545,
+   42762,
+   42980,
+   43199,
+   43420,
+   43642,
+   43865,
+   44089,
+   44314,
+   44540,
+   44767,
+   44995,
+   45224,
+   45455,
+   45687,
+   45920,
+   46154,
+   46389,
+   46625,
+   46863,
+   47102,
+   47342,
+   47583,
+   47825,
+   48069,
+   48314,
+   48560,
+   48807,
+   49056,
+   49306,
+   49557,
+   49809,
+   50063,
+   50318,
+   50574,
+   50831,
+   51090,
+   51350,
+   51611,
+   51874,
+   52138,
+   52403,
+   52670,
+   52938,
+   53207,
+   53478,
+   53750,
+   54023,
+   54298,
+   54574,
+   54851,
+   55130,
+   55410,
+   55692,
+   55975,
+   56259,
+   56545,
+   56832,
+   57121,
+   57411,
+   57703,
+   57996,
+   58290,
+   58586,
+   58883,
+   59182,
+   59482,
+   59784,
+   60087,
+   60392,
+   60698,
+   61006,
+   61316,
+   61627,
+   61940,
+   62254,
+   62570,
+   62887,
+   63206,
+   63527,
+   63849,
+   64173,
+   64498,
+   64825,
+   65154,
+   65484,
+   65816,
+   66150,
+   66485,
+   66822,
+   67161,
+   67501,
+   67843,
+   68187,
+   68532,
+   68879,
+   69228,
+   69579,
+   69931,
+   70285,
+   70641,
+   70999,
+   71359,
+   71720,
+   72083,
+   72448,
+   72815,
+   73184,
+   73554,
+   73926,
+   74300,
+   74676,
+   75054,
+   75434,
+   75816,
+   76200,
+   76586,
+   76973,
+   77362,
+   77753,
+   78146,
+   78541,
+   78938,
+   79337,
+   79738,
+   80141,
+   80546,
+   80953,
+   81362,
+   81773,
+   82186,
+   82601,
+   83019,
+   83439,
+   83861,
+   84285,
+   84711,
+   85139,
+   85569,
+   86001,
+   86436,
+   86873,
+   87312,
+   87753,
+   88196,
+   88641,
+   89089,
+   89539,
+   89991,
+   90445,
+   90902,
+   91361,
+   91822,
+   92286,
+   92752,
+   93220,
+   93691,
+   94164,
+   94639,
+   95117,
+   95597,
+   96080,
+   96565,
+   97052,
+   97542,
+   98034,
+   98529,
+   99026,
+   99526,
+   100028,
+   100533,
+   101040,
+   101550,
+   102062,
+   102577,
+   103094,
+   103614,
+   104137,
+   104662,
+   105190,
+   105720,
+   106253,
+   106789,
+   107327,
+   107868,
+   108412,
+   108959,
+   109508,
+   110060,
+   110615,
+   111173,
+   111733,
+   112296,
+   112862,
+   113431,
+   114003,
+   114578,
+   115155,
+   115735,
+   116318,
+   116904,
+   117493,
+   118085,
+   118680,
+   119278,
+   119879,
+   120483,
+   121090,
+   121700,
+   122313,
+   122929,
+   123548,
+   124170,
+   124795,
+   125423,
+   126055,
+   126690,
+   127328,
+   127969,
+   128613,
+   129261,
+   129912,
+   130566,
+   131223,
+   131884,
+   132548,
+   133215,
+   133886,
+   134560,
+   135237,
+   135918,
+   136602,
+   137290,
+   137981,
+   138675,
+   139373,
+   140074,
+   140779,
+   141487,
+   142199,
+   142915,
+   143634,
+   144357,
+   145083,
+   145813,
+   146547,
+   147284,
+   148025,
+   148770,
+   149518,
+   150270,
+   151026,
+   151786,
+   152549,
+   153316,
+   154087,
+   154862,
+   155641,
+   156424,
+   157211,
+   158002,
+   158797,
+   159596,
+   160398,
+   161205,
+   162016,
+   162831,
+   163650,
+   164473,
+   165300,
+   166131,
+   166966,
+   167805,
+   168649,
+   169497,
+   170349,
+   171205,
+   172066,
+   172931,
+   173800,
+   174674,
+   175552,
+   176434,
+   177321,
+   178212,
+   179108,
+   180008,
+   180913,
+   181822,
+   182736,
+   183654,
+   184577,
+   185504,
+   186436,
+   187373,
+   188314,
+   189260,
+   190211,
+   191167,
+   192127,
+   193092,
+   194062,
+   195037,
+   196017,
+   197002,
+   197992,
+   198986,
+   199985,
+   200989,
+   201998,
+   203013,
+   204033,
+   205058,
+   206088,
+   207123,
+   208163,
+   209208,
+   210259,
+   211315,
+   212376,
+   213442,
+   214514,
+   215591,
+   216673,
+   217761,
+   218854,
+   219953,
+   221057,
+   222167,
+   223282,
+   224403,
+   225530,
+   226662,
+   227800,
+   228944,
+   230093,
+   231248,
+   232409,
+   233576,
+   234748,
+   235926,
+   237110,
+   238300,
+   239496,
+   240698,
+   241906,
+   243120,
+   244340,
+   245566,
+   246798,
+   248037,
+   249282,
+   250533,
+   251790,
+   253053,
+   254323,
+   255599,
+   256882,
+   258171,
+   259466,
+   260768,
+   262076,
+   263391,
+   264712,
+   266040,
+   267375,
+   268716,
+   270064,
+   271419,
+   272781,
+   274149,
+   275524,
+   276906
+  ],
+  "21": [
+   null,
+   1000,
+   1008,
+   1012,
+   1016,
+   1020,
+   1024,
+   1028,
+   1032,
+   1036,
+   1040,
+   1044,
+   1048,
+   1052,
+   1056,
+   1060,
+   1064,
+   1068,
+   1072,
+   1076,
+   1080,
+   1084,
+   1088,
+   1092,
+   1096,
+   1100,
+   1104,
+   1108,
+   1112,
+   1116,
+   1120,
+   1124,
+   1128,
+   1132,
+   1136,
+   1140,
+   1144,
+   1148,
+   1152,
+   1156,
+   1160,
+   1164,
+   1168,
+   1172,
+   1176,
+   1180,
+   1184,
+   1188,
+   1192,
+   1196,
+   1200,
+   1204,
+   1208,
+   1212,
+   1216,
+   1220,
+   1224,
+   1228,
+   1232,
+   1236,
+   1240,
+   1244,
+   1248,
+   1252,
+   1256,
+   1260,
+   1264,
+   1268,
+   1272,
+   1276,
+   1280,
+   1284,
+   1288,
+   1292,
+   1296,
+   1300,
+   1304,
+   1308,
+   1312,
+   1316,
+   1320,
+   1324,
+   1328,
+   1332,
+   1336,
+   1340,
+   1344,
+   1348,
+   1352,
+   1356,
+   1360,
+   1364,
+   1368,
+   1372,
+   1376,
+   1380,
+   1384,
+   1388,
+   1392,
+   1396,
+   1400,
+   1404,
+   1408,
+   1412,
+   1416,
+   1420,
+   1424,
+   1428,
+   1432,
+   1436,
+   1440,
+   1444,
+   1448,
+   1452,
+   1456,
+   1460,
+   1464,
+   1468,
+   1472,
+   1476,
+   1480,
+   1484,
+   1488,
+   1492,
+   1496,
+   1500,
+   1504,
+   1508,
+   1512,
+   1516,
+   1520,
+   1524,
+   1528,
+   1532,
+   1536,
+   1540,
+   1544,
+   1548,
+   1552,
+   1556,
+   1560,
+   1564,
+   1568,
+   1572,
+   1576,
+   1580,
+   1584,
+   1588,
+   1592,
+   1596,
+   1600,
+   1604,
+   1608,
+   1612,
+   1616,
+   1620,
+   1624,
+   1628,
+   1632,
+   1636,
+   1640,
+   1644,
+   1648,
+   1652,
+   1656,
+   1660,
+   1664,
+   1668,
+   1672,
+   1676,
+   1680,
+   1684,
+   1688,
+   1692,
+   1696,
+   1700,
+   1704,
+   1708,
+   1712,
+   1716,
+   1720,
+   1724,
+   1728,
+   1732,
+   1736,
+   1740,
+   1744,
+   1748,
+   1752,
+   1756,
+   1760,
+   1764,
+   1768,
+   1772,
+   1776,
+   1780,
+   1784,
+   1788,
+   1792,
+   1796,
+   1800,
+   1804,
+   1808,
+   1812,
+   1816,
+   1820,
+   1824,
+   1828,
+   1832,
+   1836,
+   1840,
+   1844,
+   1848,
+   1852,
+   1856,
+   1860,
+   1864,
+   1868,
+   1872,
+   1876,
+   1880,
+   1884,
+   1888,
+   1892,
+   1896,
+   1900,
+   1904,
+   1908,
+   1912,
+   1916,
+   1920,
+   1924,
+   1928,
+   1932,
+   1936,
+   1940,
+   1944,
+   1948,
+   1952,
+   1956,
+   1960,
+   1964,
+   1968,
+   1972,
+   1976,
+   1980,
+   1984,
+   1988,
+   1992,
+   1996,
+   2000,
+   2004,
+   2008,
+   2012,
+   2016,
+   2020,
+   2024,
+   2028,
+   2032,
+   2036,
+   2040,
+   2044,
+   2048,
+   2052,
+   2056,
+   2060,
+   2064,
+   2068,
+   2072,
+   2076,
+   2080,
+   2084,
+   2088,
+   2092,
+   2096,
+   2100,
+   2104,
+   2108,
+   2112,
+   2116,
+   2120,
+   2124,
+   2128,
+   2132,
+   2136,
+   2140,
+   2144,
+   2148,
+   2152,
+   2156,
+   2160,
+   2164,
+   2168,
+   2172,
+   2176,
+   2180,
+   2184,
+   2188,
+   2192,
+   2196,
+   2200,
+   2204,
+   2208,
+   2212,
+   2216,
+   2220,
+   2224,
+   2228,
+   2232,
+   2236,
+   2240,
+   2244,
+   2248,
+   2252,
+   2256,
+   2260,
+   2264,
+   2268,
+   2272,
+   2276,
+   2280,
+   2284,
+   2288,
+   2292,
+   2296,
+   2300,
+   2304,
+   2308,
+   2312,
+   2316,
+   2320,
+   2324,
+   2328,
+   2332,
+   2336,
+   2340,
+   2344,
+   2348,
+   2352,
+   2356,
+   2360,
+   2364,
+   2368,
+   2372,
+   2376,
+   2380,
+   2384,
+   2388,
+   2392,
+   2396,
+   2400,
+   2404,
+   2408,
+   2412,
+   2416,
+   2420,
+   2424,
+   2428,
+   2432,
+   2436,
+   2440,
+   2444,
+   2448,
+   2452,
+   2456,
+   2460,
+   2464,
+   2468,
+   2472,
+   2476,
+   2480,
+   2484,
+   2488,
+   2492,
+   2496,
+   2500,
+   2504,
+   2508,
+   2512,
+   2516,
+   2520,
+   2524,
+   2528,
+   2532,
+   2536,
+   2540,
+   2544,
+   2548,
+   2552,
+   2556,
+   2560,
+   2564,
+   2568,
+   2572,
+   2576,
+   2580,
+   2584,
+   2588,
+   2592,
+   2596,
+   2600,
+   2604,
+   2608,
+   2612,
+   2616,
+   2620,
+   2624,
+   2628,
+   2632,
+   2636,
+   2640,
+   2644,
+   2648,
+   2652,
+   2656,
+   2660,
+   2664,
+   2668,
+   2672,
+   2676,
+   2680,
+   2684,
+   2688,
+   2692,
+   2696,
+   2700,
+   2704,
+   2708,
+   2712,
+   2716,
+   2720,
+   2724,
+   2728,
+   2732,
+   2736,
+   2740,
+   2744,
+   2748,
+   2752,
+   2756,
+   2760,
+   2764,
+   2768,
+   2772,
+   2776,
+   2780,
+   2784,
+   2788,
+   2792,
+   2796,
+   2800,
+   2804,
+   2808,
+   2812,
+   2816,
+   2820,
+   2824,
+   2828,
+   2832,
+   2836,
+   2840,
+   2844,
+   2848,
+   2852,
+   2856,
+   2860,
+   2864,
+   2868,
+   2872,
+   2876,
+   2880,
+   2884,
+   2888,
+   2892,
+   2896,
+   2900,
+   2904,
+   2908,
+   2912,
+   2916,
+   2920,
+   2924,
+   2928,
+   2932,
+   2936,
+   2940,
+   2944,
+   2948,
+   2952,
+   2956,
+   2960,
+   2964,
+   2968,
+   2972,
+   2976,
+   2980,
+   2984,
+   2988,
+   2992,
+   2996,
+   3000,
+   3004,
+   3008,
+   3012,
+   3016,
+   3020,
+   3024,
+   3028,
+   3032,
+   3036,
+   3040,
+   3044,
+   3048,
+   3052,
+   3056,
+   3060,
+   3064,
+   3068,
+   3072,
+   3076,
+   3080,
+   3084,
+   3088,
+   3092,
+   3096,
+   3100,
+   3104,
+   3108,
+   3112,
+   3116,
+   3120,
+   3124,
+   3128,
+   3132,
+   3136,
+   3140,
+   3144,
+   3148,
+   3152,
+   3156,
+   3160,
+   3164,
+   3168,
+   3172,
+   3176,
+   3180,
+   3184,
+   3188,
+   3192,
+   3196,
+   3200,
+   3204,
+   3208,
+   3212,
+   3216,
+   3220,
+   3224,
+   3228,
+   3232,
+   3236,
+   3240,
+   3244,
+   3248,
+   3252,
+   3256,
+   3260,
+   3264,
+   3268,
+   3272,
+   3276,
+   3280,
+   3284,
+   3288,
+   3292,
+   3296,
+   3300,
+   3304,
+   3308,
+   3312,
+   3316,
+   3320,
+   3324,
+   3328,
+   3332,
+   3336,
+   3340,
+   3344,
+   3348,
+   3352,
+   3356,
+   3360,
+   3364,
+   3368,
+   3372,
+   3376,
+   3380,
+   3384,
+   3388,
+   3392,
+   3396,
+   3400,
+   3404,
+   3408,
+   3412,
+   3416,
+   3420,
+   3424,
+   3428,
+   3432,
+   3436,
+   3440,
+   3444,
+   3448,
+   3452,
+   3456,
+   3460,
+   3464,
+   3468,
+   3472,
+   3476,
+   3480,
+   3484,
+   3488,
+   3492,
+   3496,
+   3500,
+   3504,
+   3508,
+   3512,
+   3516,
+   3520,
+   3524,
+   3528,
+   3532,
+   3536,
+   3540,
+   3544,
+   3548,
+   3552,
+   3556,
+   3560,
+   3564,
+   3568,
+   3572,
+   3576,
+   3580,
+   3584,
+   3588,
+   3592,
+   3596,
+   3600,
+   3604,
+   3608,
+   3612,
+   3616,
+   3620,
+   3624,
+   3628,
+   3632,
+   3636,
+   3640,
+   3644,
+   3648,
+   3652,
+   3656,
+   3660,
+   3664,
+   3668,
+   3672,
+   3676,
+   3680,
+   3684,
+   3688,
+   3692,
+   3696,
+   3700,
+   3704,
+   3708,
+   3712,
+   3716,
+   3720,
+   3724,
+   3728,
+   3732,
+   3736,
+   3740,
+   3744,
+   3748,
+   3752,
+   3756,
+   3760,
+   3764,
+   3768,
+   3772,
+   3776,
+   3780,
+   3784,
+   3788,
+   3792,
+   3796,
+   3800,
+   3804,
+   3808,
+   3812,
+   3816,
+   3820,
+   3824,
+   3828,
+   3832,
+   3836,
+   3840,
+   3844,
+   3848,
+   3852,
+   3856,
+   3860,
+   3864,
+   3868,
+   3872,
+   3876,
+   3880,
+   3884,
+   3888,
+   3892,
+   3896,
+   3900,
+   3904,
+   3908,
+   3912,
+   3916,
+   3920,
+   3924,
+   3928,
+   3932,
+   3936,
+   3940,
+   3944,
+   3948,
+   3952,
+   3956,
+   3960,
+   3964,
+   3968,
+   3972,
+   3976,
+   3980,
+   3984,
+   3988,
+   3992,
+   3996,
+   4000,
+   4004,
+   4008,
+   4012,
+   4016,
+   4020,
+   4024,
+   4028,
+   4032,
+   4036,
+   4040,
+   4044,
+   4048,
+   4052,
+   4056,
+   4060,
+   4064,
+   4068,
+   4072,
+   4076,
+   4080,
+   4084,
+   4088,
+   4092,
+   4096,
+   4100,
+   4104,
+   4108,
+   4112,
+   4116,
+   4120,
+   4124,
+   4128,
+   4132,
+   4136,
+   4140,
+   4144,
+   4148,
+   4152,
+   4156,
+   4160,
+   4164,
+   4168,
+   4172,
+   4176,
+   4180,
+   4184,
+   4188,
+   4192,
+   4196,
+   4200,
+   4204,
+   4208,
+   4212,
+   4216,
+   4220,
+   4224,
+   4228,
+   4232,
+   4236,
+   4240,
+   4244,
+   4248,
+   4252,
+   4256,
+   4260,
+   4264,
+   4268,
+   4272,
+   4276,
+   4280,
+   4284,
+   4288,
+   4292,
+   4296,
+   4300,
+   4304,
+   4308,
+   4312,
+   4316,
+   4320,
+   4324,
+   4328,
+   4332,
+   4336,
+   4340,
+   4344,
+   4348,
+   4352,
+   4356,
+   4360,
+   4364,
+   4368,
+   4372,
+   4376,
+   4380,
+   4384,
+   4388,
+   4392,
+   4396,
+   4400,
+   4404,
+   4408,
+   4412,
+   4416,
+   4420,
+   4424,
+   4428,
+   4432,
+   4436,
+   4440,
+   4444,
+   4448,
+   4452,
+   4456,
+   4460,
+   4464,
+   4468,
+   4472,
+   4476,
+   4480,
+   4484,
+   4488,
+   4492,
+   4496,
+   4500,
+   4504,
+   4508,
+   4512,
+   4516,
+   4520,
+   4524,
+   4528,
+   4532,
+   4536,
+   4540,
+   4544,
+   4548,
+   4552,
+   4556,
+   4560,
+   4564,
+   4568,
+   4572,
+   4576,
+   4580,
+   4584,
+   4588,
+   4592,
+   4596,
+   4600,
+   4604,
+   4608,
+   4612,
+   4616,
+   4620,
+   4624,
+   4628,
+   4632,
+   4636,
+   4640,
+   4644,
+   4648,
+   4652,
+   4656,
+   4660,
+   4664,
+   4668,
+   4672,
+   4676,
+   4680,
+   4684,
+   4688,
+   4692,
+   4696,
+   4700,
+   4704,
+   4708,
+   4712,
+   4716,
+   4720,
+   4724,
+   4728,
+   4732,
+   4736,
+   4740,
+   4744,
+   4748,
+   4752,
+   4756,
+   4760,
+   4764,
+   4768,
+   4772,
+   4776,
+   4780,
+   4784,
+   4788,
+   4792,
+   4796,
+   4800,
+   4804,
+   4808,
+   4812,
+   4816,
+   4820,
+   4824,
+   4828,
+   4832,
+   4836,
+   4840,
+   4844,
+   4848,
+   4852,
+   4856,
+   4860,
+   4864,
+   4868,
+   4872,
+   4876,
+   4880,
+   4884,
+   4888,
+   4892,
+   4896,
+   4900,
+   4904,
+   4908,
+   4912,
+   4916,
+   4920,
+   4924,
+   4928,
+   4932,
+   4936,
+   4940,
+   4944,
+   4948,
+   4952,
+   4956,
+   4960,
+   4964,
+   4968,
+   4972,
+   4976,
+   4980,
+   4984,
+   4988,
+   4992,
+   4996,
+   5000
+  ],
+  "22": [
+   null,
+   1000,
+   1006,
+   1009,
+   1012,
+   1015,
+   1018,
+   1021,
+   1024,
+   1027,
+   1030,
+   1033,
+   1036,
+   1039,
+   1042,
+   1045,
+   1048,
+   1051,
+   1054,
+   1057,
+   1060,
+   1063,
+   1066,
+   1069,
+   1072,
+   1075,
+   1078,
+   1081,
+   1084,
+   1087,
+   1090,
+   1093,
+   1096,
+   1099,
+   1102,
+   1105,
+   1108,
+   1111,
+   1114,
+   1117,
+   1120,
+   1123,
+   1126,
+   1129,
+   1132,
+   1135,
+   1138,
+   1141,
+   1144,
+   1147,
+   1150,
+   1153,
+   1156,
+   1159,
+   1162,
+   1165,
+   1168,
+   1171,
+   1174,
+   1177,
+   1180,
+   1183,
+   1186,
+   1189,
+   1192,
+   1195,
+   1198,
+   1201,
+   1204,
+   1207,
+   1210,
+   1213,
+   1216,
+   1219,
+   1222,
+   1225,
+   1228,
+   1231,
+   1234,
+   1237,
+   1240,
+   1243,
+   1246,
+   1249,
+   1252,
+   1255,
+   1258,
+   1261,
+   1264,
+   1267,
+   1270,
+   1273,
+   1276,
+   1279,
+   1282,
+   1285,
+   1288,
+   1291,
+   1294,
+   1297,
+   1300,
+   1303,
+   1306,
+   1309,
+   1312,
+   1315,
+   1318,
+   1321,
+   1324,
+   1327,
+   1330,
+   1333,
+   1336,
+   1339,
+   1342,
+   1345,
+   1348,
+   1351,
+   1354,
+   1357,
+   1360,
+   1363,
+   1366,
+   1369,
+   1372,
+   1375,
+   1378,
+   1381,
+   1384,
+   1387,
+   1390,
+   1393,
+   1396,
+   1399,
+   1402,
+   1405,
+   1408,
+   1411,
+   1414,
+   1417,
+   1420,
+   1423,
+   1426,
+   1429,
+   1432,
+   1435,
+   1438,
+   1441,
+   1444,
+   1447,
+   1450,
+   1453,
+   1456,
+   1459,
+   1462,
+   1465,
+   1468,
+   1471,
+   1474,
+   1477,
+   1480,
+   1483,
+   1486,
+   1489,
+   1492,
+   1495,
+   1498,
+   1501,
+   1504,
+   1507,
+   1510,
+   1513,
+   1516,
+   1519,
+   1522,
+   1525,
+   1528,
+   1531,
+   1534,
+   1537,
+   1540,
+   1543,
+   1546,
+   1549,
+   1552,
+   1555,
+   1558,
+   1561,
+   1564,
+   1567,
+   1570,
+   1573,
+   1576,
+   1579,
+   1582,
+   1585,
+   1588,
+   1591,
+   1594,
+   1597,
+   1600,
+   1603,
+   1606,
+   1609,
+   1612,
+   1615,
+   1618,
+   1621,
+   1624,
+   1627,
+   1630,
+   1633,
+   1636,
+   1639,
+   1642,
+   1645,
+   1648,
+   1651,
+   1654,
+   1657,
+   1660,
+   1663,
+   1666,
+   1669,
+   1672,
+   1675,
+   1678,
+   1681,
+   1684,
+   1687,
+   1690,
+   1693,
+   1696,
+   1699,
+   1702,
+   1705,
+   1708,
+   1711,
+   1714,
+   1717,
+   1720,
+   1723,
+   1726,
+   1729,
+   1732,
+   1735,
+   1738,
+   1741,
+   1744,
+   1747,
+   1750,
+   1753,
+   1756,
+   1759,
+   1762,
+   1765,
+   1768,
+   1771,
+   1774,
+   1777,
+   1780,
+   1783,
+   1786,
+   1789,
+   1792,
+   1795,
+   1798,
+   1801,
+   1804,
+   1807,
+   1810,
+   1813,
+   1816,
+   1819,
+   1822,
+   1825,
+   1828,
+   1831,
+   1834,
+   1837,
+   1840,
+   1843,
+   1846,
+   1849,
+   1852,
+   1855,
+   1858,
+   1861,
+   1864,
+   1867,
+   1870,
+   1873,
+   1876,
+   1879,
+   1882,
+   1885,
+   1888,
+   1891,
+   1894,
+   1897,
+   1900,
+   1903,
+   1906,
+   1909,
+   1912,
+   1915,
+   1918,
+   1921,
+   1924,
+   1927,
+   1930,
+   1933,
+   1936,
+   1939,
+   1942,
+   1945,
+   1948,
+   1951,
+   1954,
+   1957,
+   1960,
+   1963,
+   1966,
+   1969,
+   1972,
+   1975,
+   1978,
+   1981,
+   1984,
+   1987,
+   1990,
+   1993,
+   1996,
+   1999,
+   2002,
+   2005,
+   2008,
+   2011,
+   2014,
+   2017,
+   2020,
+   2023,
+   2026,
+   2029,
+   2032,
+   2035,
+   2038,
+   2041,
+   2044,
+   2047,
+   2050,
+   2053,
+   2056,
+   2059,
+   2062,
+   2065,
+   2068,
+   2071,
+   2074,
+   2077,
+   2080,
+   2083,
+   2086,
+   2089,
+   2092,
+   2095,
+   2098,
+   2101,
+   2104,
+   2107,
+   2110,
+   2113,
+   2116,
+   2119,
+   2122,
+   2125,
+   2128,
+   2131,
+   2134,
+   2137,
+   2140,
+   2143,
+   2146,
+   2149,
+   2152,
+   2155,
+   2158,
+   2161,
+   2164,
+   2167,
+   2170,
+   2173,
+   2176,
+   2179,
+   2182,
+   2185,
+   2188,
+   2191,
+   2194,
+   2197,
+   2200,
+   2203,
+   2206,
+   2209,
+   2212,
+   2215,
+   2218,
+   2221,
+   2224,
+   2227,
+   2230,
+   2233,
+   2236,
+   2239,
+   2242,
+   2245,
+   2248,
+   2251,
+   2254,
+   2257,
+   2260,
+   2263,
+   2266,
+   2269,
+   2272,
+   2275,
+   2278,
+   2281,
+   2284,
+   2287,
+   2290,
+   2293,
+   2296,
+   2299,
+   2302,
+   2305,
+   2308,
+   2311,
+   2314,
+   2317,
+   2320,
+   2323,
+   2326,
+   2329,
+   2332,
+   2335,
+   2338,
+   2341,
+   2344,
+   2347,
+   2350,
+   2353,
+   2356,
+   2359,
+   2362,
+   2365,
+   2368,
+   2371,
+   2374,
+   2377,
+   2380,
+   2383,
+   2386,
+   2389,
+   2392,
+   2395,
+   2398,
+   2401,
+   2404,
+   2407,
+   2410,
+   2413,
+   2416,
+   2419,
+   2422,
+   2425,
+   2428,
+   2431,
+   2434,
+   2437,
+   2440,
+   2443,
+   2446,
+   2449,
+   2452,
+   2455,
+   2458,
+   2461,
+   2464,
+   2467,
+   2470,
+   2473,
+   2476,
+   2479,
+   2482,
+   2485,
+   2488,
+   2491,
+   2494,
+   2497,
+   2500,
+   2503,
+   2506,
+   2509,
+   2512,
+   2515,
+   2518,
+   2521,
+   2524,
+   2527,
+   2530,
+   2533,
+   2536,
+   2539,
+   2542,
+   2545,
+   2548,
+   2551,
+   2554,
+   2557,
+   2560,
+   2563,
+   2566,
+   2569,
+   2572,
+   2575,
+   2578,
+   2581,
+   2584,
+   2587,
+   2590,
+   2593,
+   2596,
+   2599,
+   2602,
+   2605,
+   2608,
+   2611,
+   2614,
+   2617,
+   2620,
+   2623,
+   2626,
+   2629,
+   2632,
+   2635,
+   2638,
+   2641,
+   2644,
+   2647,
+   2650,
+   2653,
+   2656,
+   2659,
+   2662,
+   2665,
+   2668,
+   2671,
+   2674,
+   2677,
+   2680,
+   2683,
+   2686,
+   2689,
+   2692,
+   2695,
+   2698,
+   2701,
+   2704,
+   2707,
+   2710,
+   2713,
+   2716,
+   2719,
+   2722,
+   2725,
+   2728,
+   2731,
+   2734,
+   2737,
+   2740,
+   2743,
+   2746,
+   2749,
+   2752,
+   2755,
+   2758,
+   2761,
+   2764,
+   2767,
+   2770,
+   2773,
+   2776,
+   2779,
+   2782,
+   2785,
+   2788,
+   2791,
+   2794,
+   2797,
+   2800,
+   2803,
+   2806,
+   2809,
+   2812,
+   2815,
+   2818,
+   2821,
+   2824,
+   2827,
+   2830,
+   2833,
+   2836,
+   2839,
+   2842,
+   2845,
+   2848,
+   2851,
+   2854,
+   2857,
+   2860,
+   2863,
+   2866,
+   2869,
+   2872,
+   2875,
+   2878,
+   2881,
+   2884,
+   2887,
+   2890,
+   2893,
+   2896,
+   2899,
+   2902,
+   2905,
+   2908,
+   2911,
+   2914,
+   2917,
+   2920,
+   2923,
+   2926,
+   2929,
+   2932,
+   2935,
+   2938,
+   2941,
+   2944,
+   2947,
+   2950,
+   2953,
+   2956,
+   2959,
+   2962,
+   2965,
+   2968,
+   2971,
+   2974,
+   2977,
+   2980,
+   2983,
+   2986,
+   2989,
+   2992,
+   2995,
+   2998,
+   3001,
+   3004,
+   3007,
+   3010,
+   3013,
+   3016,
+   3019,
+   3022,
+   3025,
+   3028,
+   3031,
+   3034,
+   3037,
+   3040,
+   3043,
+   3046,
+   3049,
+   3052,
+   3055,
+   3058,
+   3061,
+   3064,
+   3067,
+   3070,
+   3073,
+   3076,
+   3079,
+   3082,
+   3085,
+   3088,
+   3091,
+   3094,
+   3097,
+   3100,
+   3103,
+   3106,
+   3109,
+   3112,
+   3115,
+   3118,
+   3121,
+   3124,
+   3127,
+   3130,
+   3133,
+   3136,
+   3139,
+   3142,
+   3145,
+   3148,
+   3151,
+   3154,
+   3157,
+   3160,
+   3163,
+   3166,
+   3169,
+   3172,
+   3175,
+   3178,
+   3181,
+   3184,
+   3187,
+   3190,
+   3193,
+   3196,
+   3199,
+   3202,
+   3205,
+   3208,
+   3211,
+   3214,
+   3217,
+   3220,
+   3223,
+   3226,
+   3229,
+   3232,
+   3235,
+   3238,
+   3241,
+   3244,
+   3247,
+   3250,
+   3253,
+   3256,
+   3259,
+   3262,
+   3265,
+   3268,
+   3271,
+   3274,
+   3277,
+   3280,
+   3283,
+   3286,
+   3289,
+   3292,
+   3295,
+   3298,
+   3301,
+   3304,
+   3307,
+   3310,
+   3313,
+   3316,
+   3319,
+   3322,
+   3325,
+   3328,
+   3331,
+   3334,
+   3337,
+   3340,
+   3343,
+   3346,
+   3349,
+   3352,
+   3355,
+   3358,
+   3361,
+   3364,
+   3367,
+   3370,
+   3373,
+   3376,
+   3379,
+   3382,
+   3385,
+   3388,
+   3391,
+   3394,
+   3397,
+   3400,
+   3403,
+   3406,
+   3409,
+   3412,
+   3415,
+   3418,
+   3421,
+   3424,
+   3427,
+   3430,
+   3433,
+   3436,
+   3439,
+   3442,
+   3445,
+   3448,
+   3451,
+   3454,
+   3457,
+   3460,
+   3463,
+   3466,
+   3469,
+   3472,
+   3475,
+   3478,
+   3481,
+   3484,
+   3487,
+   3490,
+   3493,
+   3496,
+   3499,
+   3502,
+   3505,
+   3508,
+   3511,
+   3514,
+   3517,
+   3520,
+   3523,
+   3526,
+   3529,
+   3532,
+   3535,
+   3538,
+   3541,
+   3544,
+   3547,
+   3550,
+   3553,
+   3556,
+   3559,
+   3562,
+   3565,
+   3568,
+   3571,
+   3574,
+   3577,
+   3580,
+   3583,
+   3586,
+   3589,
+   3592,
+   3595,
+   3598,
+   3601,
+   3604,
+   3607,
+   3610,
+   3613,
+   3616,
+   3619,
+   3622,
+   3625,
+   3628,
+   3631,
+   3634,
+   3637,
+   3640,
+   3643,
+   3646,
+   3649,
+   3652,
+   3655,
+   3658,
+   3661,
+   3664,
+   3667,
+   3670,
+   3673,
+   3676,
+   3679,
+   3682,
+   3685,
+   3688,
+   3691,
+   3694,
+   3697,
+   3700,
+   3703,
+   3706,
+   3709,
+   3712,
+   3715,
+   3718,
+   3721,
+   3724,
+   3727,
+   3730,
+   3733,
+   3736,
+   3739,
+   3742,
+   3745,
+   3748,
+   3751,
+   3754,
+   3757,
+   3760,
+   3763,
+   3766,
+   3769,
+   3772,
+   3775,
+   3778,
+   3781,
+   3784,
+   3787,
+   3790,
+   3793,
+   3796,
+   3799,
+   3802,
+   3805,
+   3808,
+   3811,
+   3814,
+   3817,
+   3820,
+   3823,
+   3826,
+   3829,
+   3832,
+   3835,
+   3838,
+   3841,
+   3844,
+   3847,
+   3850,
+   3853,
+   3856,
+   3859,
+   3862,
+   3865,
+   3868,
+   3871,
+   3874,
+   3877,
+   3880,
+   3883,
+   3886,
+   3889,
+   3892,
+   3895,
+   3898,
+   3901,
+   3904,
+   3907,
+   3910,
+   3913,
+   3916,
+   3919,
+   3922,
+   3925,
+   3928,
+   3931,
+   3934,
+   3937,
+   3940,
+   3943,
+   3946,
+   3949,
+   3952,
+   3955,
+   3958,
+   3961,
+   3964,
+   3967,
+   3970,
+   3973,
+   3976,
+   3979,
+   3982,
+   3985,
+   3988,
+   3991,
+   3994,
+   3997,
+   4000
+  ],
+  "23": [
+   null,
+   1000,
+   1100,
+   1150,
+   1200,
+   1250,
+   1300,
+   1350,
+   1400,
+   1450,
+   1500,
+   1550,
+   1600,
+   1650,
+   1700,
+   1750,
+   1800,
+   1850,
+   1900,
+   1950,
+   2000,
+   2050,
+   2100,
+   2150,
+   2200,
+   2250,
+   2300,
+   2350,
+   2400,
+   2450,
+   2500,
+   2550,
+   2600,
+   2650,
+   2700,
+   2750,
+   2800,
+   2850,
+   2900,
+   2950,
+   3000,
+   3050,
+   3100,
+   3150,
+   3200,
+   3250,
+   3300,
+   3350,
+   3400,
+   3450,
+   3500,
+   3550,
+   3600,
+   3650,
+   3700,
+   3750,
+   3800,
+   3850,
+   3900,
+   3950,
+   4000,
+   4050,
+   4100,
+   4150,
+   4200,
+   4250,
+   4300,
+   4350,
+   4400,
+   4450,
+   4500,
+   4550,
+   4600,
+   4650,
+   4700,
+   4750,
+   4800,
+   4850,
+   4900,
+   4950,
+   5000,
+   5050,
+   5100,
+   5150,
+   5200,
+   5250,
+   5300,
+   5350,
+   5400,
+   5450,
+   5500,
+   5550,
+   5600,
+   5650,
+   5700,
+   5750,
+   5800,
+   5850,
+   5900,
+   5950,
+   6000,
+   6050,
+   6100,
+   6150,
+   6200,
+   6250,
+   6300,
+   6350,
+   6400,
+   6450,
+   6500,
+   6550,
+   6600,
+   6650,
+   6700,
+   6750,
+   6800,
+   6850,
+   6900,
+   6950,
+   7000,
+   7010,
+   7020,
+   7030,
+   7040,
+   7050,
+   7060,
+   7070,
+   7080,
+   7090,
+   7100,
+   7110,
+   7120,
+   7130,
+   7140,
+   7150,
+   7160,
+   7170,
+   7180,
+   7190,
+   7200,
+   7210,
+   7220,
+   7230,
+   7240,
+   7250,
+   7260,
+   7270,
+   7280,
+   7290,
+   7300,
+   7310,
+   7320,
+   7330,
+   7340,
+   7350,
+   7360,
+   7370,
+   7380,
+   7390,
+   7400,
+   7410,
+   7420,
+   7430,
+   7440,
+   7450,
+   7460,
+   7470,
+   7480,
+   7490,
+   7500,
+   7510,
+   7520,
+   7530,
+   7540,
+   7550,
+   7560,
+   7570,
+   7580,
+   7590,
+   7600,
+   7610,
+   7620,
+   7630,
+   7640,
+   7650,
+   7660,
+   7670,
+   7680,
+   7690,
+   7700,
+   7710,
+   7720,
+   7730,
+   7740,
+   7750,
+   7760,
+   7770,
+   7780,
+   7790,
+   7800,
+   7810,
+   7820,
+   7830,
+   7840,
+   7850,
+   7860,
+   7870,
+   7880,
+   7890,
+   7900,
+   7910,
+   7920,
+   7930,
+   7940,
+   7950,
+   7960,
+   7970,
+   7980,
+   7990,
+   8000,
+   8010,
+   8020,
+   8030,
+   8040,
+   8050,
+   8060,
+   8070,
+   8080,
+   8090,
+   8100,
+   8110,
+   8120,
+   8130,
+   8140,
+   8150,
+   8160,
+   8170,
+   8180,
+   8190,
+   8200,
+   8210,
+   8220,
+   8230,
+   8240,
+   8250,
+   8260,
+   8270,
+   8280,
+   8290,
+   8300,
+   8310,
+   8320,
+   8330,
+   8340,
+   8350,
+   8360,
+   8370,
+   8380,
+   8390,
+   8400,
+   8410,
+   8420,
+   8430,
+   8440,
+   8450,
+   8460,
+   8470,
+   8480,
+   8490,
+   8500,
+   8510,
+   8520,
+   8530,
+   8540,
+   8550,
+   8560,
+   8570,
+   8580,
+   8590,
+   8600,
+   8610,
+   8620,
+   8630,
+   8640,
+   8650,
+   8660,
+   8670,
+   8680,
+   8690,
+   8700,
+   8710,
+   8720,
+   8730,
+   8740,
+   8750,
+   8760,
+   8770,
+   8780,
+   8790,
+   8800,
+   8810,
+   8820,
+   8830,
+   8840,
+   8850,
+   8860,
+   8870,
+   8880,
+   8890,
+   8900,
+   8910,
+   8920,
+   8930,
+   8940,
+   8950,
+   8960,
+   8970,
+   8980,
+   8990,
+   9000,
+   9010,
+   9020,
+   9030,
+   9040,
+   9050,
+   9060,
+   9070,
+   9080,
+   9090,
+   9100,
+   9110,
+   9120,
+   9130,
+   9140,
+   9150,
+   9160,
+   9170,
+   9180,
+   9190,
+   9200,
+   9210,
+   9220,
+   9230,
+   9240,
+   9250,
+   9260,
+   9270,
+   9280,
+   9290,
+   9300,
+   9310,
+   9320,
+   9330,
+   9340,
+   9350,
+   9360,
+   9370,
+   9380,
+   9390,
+   9400,
+   9410,
+   9420,
+   9430,
+   9440,
+   9450,
+   9460,
+   9470,
+   9480,
+   9490,
+   9500,
+   9510,
+   9520,
+   9530,
+   9540,
+   9550,
+   9560,
+   9570,
+   9580,
+   9590,
+   9600,
+   9610,
+   9620,
+   9630,
+   9640,
+   9650,
+   9660,
+   9670,
+   9680,
+   9690,
+   9700,
+   9710,
+   9720,
+   9730,
+   9740,
+   9750,
+   9760,
+   9770,
+   9780,
+   9790,
+   9800,
+   9810,
+   9820,
+   9830,
+   9840,
+   9850,
+   9860,
+   9870,
+   9880,
+   9890,
+   9900,
+   9910,
+   9920,
+   9930,
+   9940,
+   9950,
+   9960,
+   9970,
+   9980,
+   9990,
+   10000,
+   10010,
+   10020,
+   10030,
+   10040,
+   10050,
+   10060,
+   10070,
+   10080,
+   10090,
+   10100,
+   10110,
+   10120,
+   10130,
+   10140,
+   10150,
+   10160,
+   10170,
+   10180,
+   10190,
+   10200,
+   10210,
+   10220,
+   10230,
+   10240,
+   10250,
+   10260,
+   10270,
+   10280,
+   10290,
+   10300,
+   10310,
+   10320,
+   10330,
+   10340,
+   10350,
+   10360,
+   10370,
+   10380,
+   10390,
+   10400,
+   10410,
+   10420,
+   10430,
+   10440,
+   10450,
+   10460,
+   10470,
+   10480,
+   10490,
+   10500,
+   10510,
+   10520,
+   10530,
+   10540,
+   10550,
+   10560,
+   10570,
+   10580,
+   10590,
+   10600,
+   10610,
+   10620,
+   10630,
+   10640,
+   10650,
+   10660,
+   10670,
+   10680,
+   10690,
+   10700,
+   10710,
+   10720,
+   10730,
+   10740,
+   10750,
+   10760,
+   10770,
+   10780,
+   10790,
+   10800,
+   10810,
+   10820,
+   10830,
+   10840,
+   10850,
+   10860,
+   10870,
+   10880,
+   10890,
+   10900,
+   10910,
+   10920,
+   10930,
+   10940,
+   10950,
+   10960,
+   10970,
+   10980,
+   10990,
+   11000,
+   11010,
+   11020,
+   11030,
+   11040,
+   11050,
+   11060,
+   11070,
+   11080,
+   11090,
+   11100,
+   11110,
+   11120,
+   11130,
+   11140,
+   11150,
+   11160,
+   11170,
+   11180,
+   11190,
+   11200,
+   11210,
+   11220,
+   11230,
+   11240,
+   11250,
+   11260,
+   11270,
+   11280,
+   11290,
+   11300,
+   11310,
+   11320,
+   11330,
+   11340,
+   11350,
+   11360,
+   11370,
+   11380,
+   11390,
+   11400,
+   11410,
+   11420,
+   11430,
+   11440,
+   11450,
+   11460,
+   11470,
+   11480,
+   11490,
+   11500,
+   11510,
+   11520,
+   11530,
+   11540,
+   11550,
+   11560,
+   11570,
+   11580,
+   11590,
+   11600,
+   11610,
+   11620,
+   11630,
+   11640,
+   11650,
+   11660,
+   11670,
+   11680,
+   11690,
+   11700,
+   11710,
+   11720,
+   11730,
+   11740,
+   11750,
+   11760,
+   11770,
+   11780,
+   11790,
+   11800,
+   11810,
+   11820,
+   11830,
+   11840,
+   11850,
+   11860,
+   11870,
+   11880,
+   11890,
+   11900,
+   11910,
+   11920,
+   11930,
+   11940,
+   11950,
+   11960,
+   11970,
+   11980,
+   11990,
+   12000,
+   12010,
+   12020,
+   12030,
+   12040,
+   12050,
+   12060,
+   12070,
+   12080,
+   12090,
+   12100,
+   12110,
+   12120,
+   12130,
+   12140,
+   12150,
+   12160,
+   12170,
+   12180,
+   12190,
+   12200,
+   12210,
+   12220,
+   12230,
+   12240,
+   12250,
+   12260,
+   12270,
+   12280,
+   12290,
+   12300,
+   12310,
+   12320,
+   12330,
+   12340,
+   12350,
+   12360,
+   12370,
+   12380,
+   12390,
+   12400,
+   12410,
+   12420,
+   12430,
+   12440,
+   12450,
+   12460,
+   12470,
+   12480,
+   12490,
+   12500,
+   12510,
+   12520,
+   12530,
+   12540,
+   12550,
+   12560,
+   12570,
+   12580,
+   12590,
+   12600,
+   12610,
+   12620,
+   12630,
+   12640,
+   12650,
+   12660,
+   12670,
+   12680,
+   12690,
+   12700,
+   12710,
+   12720,
+   12730,
+   12740,
+   12750,
+   12760,
+   12770,
+   12780,
+   12790,
+   12800,
+   12810,
+   12820,
+   12830,
+   12840,
+   12850,
+   12860,
+   12870,
+   12880,
+   12890,
+   12900,
+   12910,
+   12920,
+   12930,
+   12940,
+   12950,
+   12960,
+   12970,
+   12980,
+   12990,
+   13000,
+   13010,
+   13020,
+   13030,
+   13040,
+   13050,
+   13060,
+   13070,
+   13080,
+   13090,
+   13100,
+   13110,
+   13120,
+   13130,
+   13140,
+   13150,
+   13160,
+   13170,
+   13180,
+   13190,
+   13200,
+   13210,
+   13220,
+   13230,
+   13240,
+   13250,
+   13260,
+   13270,
+   13280,
+   13290,
+   13300,
+   13310,
+   13320,
+   13330,
+   13340,
+   13350,
+   13360,
+   13370,
+   13380,
+   13390,
+   13400,
+   13410,
+   13420,
+   13430,
+   13440,
+   13450,
+   13460,
+   13470,
+   13480,
+   13490,
+   13500,
+   13510,
+   13520,
+   13530,
+   13540,
+   13550,
+   13560,
+   13570,
+   13580,
+   13590,
+   13600,
+   13610,
+   13620,
+   13630,
+   13640,
+   13650,
+   13660,
+   13670,
+   13680,
+   13690,
+   13700,
+   13710,
+   13720,
+   13730,
+   13740,
+   13750,
+   13760,
+   13770,
+   13780,
+   13790,
+   13800,
+   13810,
+   13820,
+   13830,
+   13840,
+   13850,
+   13860,
+   13870,
+   13880,
+   13890,
+   13900,
+   13910,
+   13920,
+   13930,
+   13940,
+   13950,
+   13960,
+   13970,
+   13980,
+   13990,
+   14000,
+   14010,
+   14020,
+   14030,
+   14040,
+   14050,
+   14060,
+   14070,
+   14080,
+   14090,
+   14100,
+   14110,
+   14120,
+   14130,
+   14140,
+   14150,
+   14160,
+   14170,
+   14180,
+   14190,
+   14200,
+   14210,
+   14220,
+   14230,
+   14240,
+   14250,
+   14260,
+   14270,
+   14280,
+   14290,
+   14300,
+   14310,
+   14320,
+   14330,
+   14340,
+   14350,
+   14360,
+   14370,
+   14380,
+   14390,
+   14400,
+   14410,
+   14420,
+   14430,
+   14440,
+   14450,
+   14460,
+   14470,
+   14480,
+   14490,
+   14500,
+   14510,
+   14520,
+   14530,
+   14540,
+   14550,
+   14560,
+   14570,
+   14580,
+   14590,
+   14600,
+   14610,
+   14620,
+   14630,
+   14640,
+   14650,
+   14660,
+   14670,
+   14680,
+   14690,
+   14700,
+   14710,
+   14720,
+   14730,
+   14740,
+   14750,
+   14760,
+   14770,
+   14780,
+   14790,
+   14800,
+   14810,
+   14820,
+   14830,
+   14840,
+   14850,
+   14860,
+   14870,
+   14880,
+   14890,
+   14900,
+   14910,
+   14920,
+   14930,
+   14940,
+   14950,
+   14960,
+   14970,
+   14980,
+   14990,
+   15000,
+   15010,
+   15020,
+   15030,
+   15040,
+   15050,
+   15060,
+   15070,
+   15080,
+   15090,
+   15100,
+   15110,
+   15120,
+   15130,
+   15140,
+   15150,
+   15160,
+   15170,
+   15180,
+   15190,
+   15200,
+   15210,
+   15220,
+   15230,
+   15240,
+   15250,
+   15260,
+   15270,
+   15280,
+   15290,
+   15300,
+   15310,
+   15320,
+   15330,
+   15340,
+   15350,
+   15360,
+   15370,
+   15380,
+   15390,
+   15400,
+   15410,
+   15420,
+   15430,
+   15440,
+   15450,
+   15460,
+   15470,
+   15480,
+   15490,
+   15500,
+   15510,
+   15520,
+   15530,
+   15540,
+   15550,
+   15560,
+   15570,
+   15580,
+   15590,
+   15600,
+   15610,
+   15620,
+   15630,
+   15640,
+   15650,
+   15660,
+   15670,
+   15680,
+   15690,
+   15700,
+   15710,
+   15720,
+   15730,
+   15740,
+   15750,
+   15760,
+   15770,
+   15780,
+   15790,
+   15800
+  ]
+ }
+}

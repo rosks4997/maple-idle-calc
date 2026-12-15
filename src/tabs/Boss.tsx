@@ -1,0 +1,292 @@
+import { useMemo, useState } from 'react'
+import bosses from '../../data/stage-bosses.json'
+import type { Move } from '../engine/bossPlan'
+import type { Plan } from '../optimize'
+import { calc, useCalc } from '../useCalc'
+import { jobLevel } from '../engine/skillLevel'
+import { needMul, verdict } from '../combo'
+import { GUILD } from '../engine/guild'
+import GuildPanel from './GuildPanel'
+import { activeId, findPreset, relicsOffOf, SKILL_SLOTS, type SkillPreset, type StatsData, type StoreData } from '../store'
+import { Bars, Button, Card, Check, Field, Fold, NumberInput, Select, Stat, Thumb, ThumbRow, useIcons } from '../ui'
+import { powerText } from '../engine/combatPower'
+import { bossWorth, powerOf, targetStage, type CustomTarget } from '../worth'
+import BossPattern from './BossPattern'
+import ComboCard from './ComboCard'
+import { DpsChart, Sequence, big, pctOf } from './SimCharts'
+import { activesOf } from './Skills'
+import { DEFAULT_JOB, MOVE_ONLY, jobData } from '../engine/jobs'
+
+interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goStats?: () => void }
+
+// 콘텐츠별 시뮬. 지금은 챕터 보스만 (다른 콘텐츠는 제한시간·HP·대상만 바꿔 여기에 추가)
+// 길드 콘텐츠도 공유판에 (2026-12-15 사용자 결정: 바이퍼 외는 다른 화면처럼 '검증 전' 안내)
+const CONTENTS = [{ id: 'chapter', name: '챕터 보스' }, { id: 'guildBoss', name: '길드 토벌전' }, { id: 'wolf', name: '길드 현상수배' }, { id: 'dummy', name: '허수아비' }] as const
+const slot = (i: number) => `${Math.floor(i / 6) + 1}-${i % 6 + 1}번`
+const moveTextOf = (name: (id: number) => string) => (m: Move) => m.kind === 'remove' ? `${name(m.a)} 빼기` : m.kind === 'add' ? `${name(m.a)} ${slot(m.to!)}에 넣기`
+  : m.kind === 'replace' ? `${name(m.a)} → ${name(m.b!)}` : m.kind === 'swap' ? `${name(m.a)} ↔ ${name(m.b!)} 자리 바꾸기` : `${name(m.a)} ${slot(m.to!)}으로 옮기기`
+
+export default function Boss({ store, update, goStats }: Props) {
+  const [content, setContent] = useState<(typeof CONTENTS)[number]['id']>('chapter')
+  // 목표 보스는 앱 공통 (홈·성장 추천·효율 계산이 같은 보스를 봄)
+  const stage = targetStage(store)
+  const setStage = (v: string) => update(d => { d.settings.target = v })
+  // 하위 화면: 결과(판정·필요량) / 추천 세팅(스킬·동료·유물) / 상세 분석(스킬별·타임라인·패턴)
+  const [view, setView] = useState<'추천' | '분석'>('추천')
+  const [planRaw, setPlan] = useState<(Plan & { key: string }) | 'busy' | null>(null)
+  const icons = useIcons()
+  const [dummy, setDummy] = useState<CustomTarget>({ defense: 10000, timeMs: 60000, ccImmune: false, summonAt: 6000 })
+  const isDummy = content === 'dummy'
+  // 유물 프리셋: 기본은 스탯 프리셋에 연결된 것. 보스마다 다른 유물을 비교할 때 바꿈 (보호막 보스엔 불타는 용암 등)
+  const [relicId, setRelicId] = useState(() => activeId(store, 'relic'))
+  // 동료 소환 시점: 기본은 추천(6초부터 2초 간격으로 다 돌려 보고 가장 빨리 잡는/딜이 큰 시점). 소환 순간 버프·육각 중첩을 물려받아서 시점이 중요
+  const [summonPick, setSummonPick] = useState<number | null>(null)
+  // 길드 콘텐츠: 방어·시간은 콘텐츠 자료로 (worth.ts·engine/guild.ts)
+  const guild = content === 'guildBoss' ? 'boss' as const : content === 'wolf' ? 'wolf' as const : undefined
+  const [wolfLv, setWolfLv] = useState(1)
+  const custom = isDummy ? dummy : guild ? { defense: 0, timeMs: GUILD[guild].timeMs, ccImmune: true, summonAt: GUILD[guild].firstReadyMs, guild, level: wolfLv } : undefined
+  const ck = JSON.stringify(custom)
+  const job = store.profile.job ?? DEFAULT_JOB
+  // 추천은 계산한 조건(보스·콘텐츠·유물 + 저장 데이터 전체)을 달고, 무엇이든 바뀌면 안 보임 (계산 중에 바뀐 것도).
+  // 레벨·마스터리·보유 동료 등 빠진 입력으로 옛 추천이 남던 것 (A15). ponytail: 매 렌더 직렬화, 느려지면 store 버전 번호로
+  const planKey = JSON.stringify([stage, ck, relicId, store])
+  const plan = planRaw && planRaw !== 'busy' && planRaw.key !== planKey ? null : planRaw
+  // 무거운 부분(추천 소환 시점·오차 범위·MP 차이·최고 챕터·칸별 기여·필요량)은 워커에서 (src/calc.ts bossExtras). 끝날 때까지 이전 결과
+  const { res: ex, stale: exStale, err: exErr } = useCalc('boss', { store, stage, custom, relicId, summonPick, job }, [store, stage, ck, relicId, summonPick])
+  const bestAt = ex?.bestAt
+  const summonAt = summonPick ?? bestAt ?? undefined
+  // 현상수배: 워커가 찾은 서브 동료별 늦게 부르기를 붙여서 계산 (보스 계산 입력엔 안 넣음 — 넣으면 다시 계산이 돌아서)
+  const subKey = JSON.stringify(ex?.subDelays ?? null)
+  const runCustom = custom && ex?.subDelays ? { ...custom, subDelays: ex.subDelays } : custom
+  const bw = useMemo(() => bossWorth(store, stage, runCustom, relicId, summonAt), [store, stage, ck, subKey, relicId, summonAt]) // eslint-disable-line react-hooks/exhaustive-deps
+  const { sim, bossHp = 0 } = bw
+  // 클리어에 필요한 총 피해 = 실제 판정(보호막 교체·회복 상한)으로 구한 필요 딜 배율 × 지금 총 피해 (B01)
+  const mul = useMemo(() => needMul(bw), [bw])
+  const effHp = mul != null && Number.isFinite(mul) && sim ? sim.total * mul : bossHp
+  const { sp = null, mpGain = null, best, drops = [], needs = [] } = ex ?? {}
+
+  const learned = (job: number) => job === 0 || jobLevel(store.profile.level, job) > 0
+  const actives = activesOf(job)
+  const name = (id: number) => actives.find(s => s.id === id)?.name ?? String(id)
+  const moveText = moveTextOf(name)
+  const BASE_ATTACKS = [10000, ...jobData(job).base]
+  const pool = actives.filter(s => learned(s.job) && !MOVE_ONLY.has(s.id)).map(s => s.id)
+  /**
+   * 추천 세팅: 스킬 순서와 동료 소환 시점이 얽혀 있어(소환 순간 버프를 물려받음) 소환 시점 여러 개로 돌려 가장 좋은 값으로 비교.
+   * 한 수씩 바꾸기는 출발 순서에 따라 다른 곳에서 멈춰서, 지금 순서 + 같은 스킬을 다르게 늘어놓은 순서에서 출발해 가장 좋은 것.
+   * ponytail: 찾을 땐 10초 간격 소환 시점(빠르게), 마지막 비교만 2초 간격. 지금 순서와 무관한 격자라 칸 위치를 바꿔도 같은 답
+   */
+  // 추천 세팅은 워커에서 (계산 중에도 화면이 안 멈춤). 계산 내용은 src/optimize.ts
+  const optimize = (from?: number[]) => calc('optimize', { store, stage, custom: runCustom, relicId, bestAt, summonAt, pool, job, from }, true)
+
+  const skillRow = (sl: (number | null)[]) => sl.map(id => id == null ? { label: '' } : { src: icons?.skills[id], pixel: true, label: name(id) })
+
+  const apply = (slots: (number | null)[]) => update(d => {
+    const p = findPreset<SkillPreset>(d, 'skill', activeId(d, 'skill'))
+    const old = p.data.slots ?? []
+    p.data.slots = Array.from({ length: SKILL_SLOTS }, (_, i) => slots[i] == null ? null : { id: slots[i], auto: old.find(x => x?.id === slots[i])?.auto ?? true })
+  }, '스킬 세팅을 바꿨어요')
+
+  const nameOf = (sid: number) => sid === -1 ? '동료 소환' : sid === 112030 ? '씨 서펜트 버스트' : sim?.bySkill.find(x => x.sid === sid)?.name ?? jobData(job).skills[sid]?.name ?? name(sid)
+
+  if (!sim) return <Card title="보스"><div className="stack"><p className="hint">스탯을 넣으면 챕터 보스를 깰 수 있는지 계산해요.</p>
+    {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
+  const vd = verdict(bw)
+  // score 단위 → 화면 (score: 클리어면 2 - 초/1000, 아니면 깎은 비율, 허수아비는 총 피해)
+  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${pctOf(v)}`
+  const spRange = ([lo, hi]: readonly [number, number]) => {
+    const [a, b] = lo > 1 ? [hi, lo] : [lo, hi] // 클리어 시간은 빠른 쪽부터
+    return spText(a) === spText(b) ? spText(a) : `${spText(a)} ~ ${spText(b)}`
+  }
+  // 전투력(스탯창 그대로) vs 실투력(보스 딜에 상관없는 항목 뺀 같은 식)
+  const sd = findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data
+  const { power, real, shown } = powerOf(store, sd)
+  const mpOn = !!sd.mp && !sd.mp.off
+  // 실제 소환된 시각들 (현상수배는 메인 → 서브 1 → 서브 2)
+  const summonTimes = (sim.events.filter(e => e[1] === -1).map(e => `${Math.round(e[0] / 100) / 10}초`).join(' → ')) || `${(summonAt ?? 0) / 1000}초`
+  const kt = vd?.kill != null ? Math.ceil(vd.kill) : null
+  const clear = kt != null
+
+  return (
+    <div className="stack split">{/* PC: 왼쪽 보스·판정·수치, 오른쪽 추천 세팅 / 상세 분석 */}
+      <div className="stack">
+      {/* 보스 선택과 판정은 하위 화면과 상관없이 항상 위에 */}
+      <Card title="보스 시뮬" sub="활성 스탯 + 연결 스킬 프리셋, 순서대로 쿨마다 사용 (자동 끈 칸·동료도 쓴다고 봄)">
+        <div className="stack">
+          <div className="seg" role="tablist">
+            {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
+          </div>
+          {job !== DEFAULT_JOB && <div className="notice">
+            <b>{jobData(job).name}: 검증 전</b>
+            <small> 클라이언트 스킬 자료를 그대로 해석한 결과라 게임과 다를 수 있어요 (바이퍼만 실측 대조).{sim.unsupported ? ` 아직 해석 못 하는 동작: ${sim.unsupported.join(', ')}` : ''}</small>
+          </div>}
+          {guild ? <GuildPanel store={store} update={update} bw={bw} kind={guild} level={wolfLv} setLevel={setWolfLv} /> : isDummy ? <div className="grid">
+            <Field label="시간 (초)"><NumberInput min={1} max={600} value={dummy.timeMs / 1000} onValue={v => setDummy({ ...dummy, timeMs: Math.min(600, Math.max(1, Math.round(v))) * 1000 })} /></Field>
+            <Field label="방어력"><NumberInput min={0} value={dummy.defense} onValue={v => setDummy({ ...dummy, defense: Math.max(0, v) })} /></Field>
+            <Check checked={dummy.ccImmune} onChange={v => setDummy({ ...dummy, ccImmune: v })}>CC 면역 (기절 안 걸림)</Check>
+          </div> : <>
+            <Field label="목표 보스 (홈·성장 추천과 같이 바뀜)">
+              <Select value={stage} onChange={e => { setStage(e.target.value); setPlan(null) }}>
+                {bosses.bosses.map(b => <option key={b.stage} value={b.stage}>{b.stage}{b.stage === best ? ' · 클리어 가능 최고' : ''}</option>)}
+              </Select>
+            </Field>
+            {/* 판정: 대표 숫자 하나를 크게, 나머지는 줄 맞춘 보조 정보 */}
+            <div className="verdict" data-ok={clear || undefined}>
+              <span>{clear ? '클리어 예상' : '실패 예상'}</span>
+              <b>{clear ? `약 ${kt}초` : `HP ${pctOf(1 - (vd?.done ?? 0))} 남음`}</b>
+              <div className="summary-bar"><i style={{ width: `${Math.min(100, (vd?.done ?? 0) * 100)}%` }} /></div>
+              <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
+              {clear ? <div className="kv"><span>딜 여유</span><b>{pctOf(sim.total / effHp - 1)}</b></div>
+                : <div className="kv"><span>딜 더 필요</span><b>+{pctOf(effHp / sim.total - 1)}</b></div>}
+            </div>
+            <small className="hint">기준: {findPreset(store, 'stats', activeId(store, 'stats')).name} 스탯 · 스킬 {findPreset(store, 'skill', activeId(store, 'skill')).name} · MP {mpOn ? '반영' : '무한'}
+              {summonAt != null && <><br />동료 소환 {summonTimes}</>}</small>
+            {/* 클리어하려면: 접어 둠 (판정에 '딜 더 필요'가 이미 있어서). 하나만 올린다면 얼마나 */}
+            {!clear && needs.length > 0 && <Fold title={`클리어하려면 · 딜 ×${(effHp / sim.total).toFixed(2)}, 하나만 올린다면`}>
+              <div className={exStale ? 'stack stale' : 'stack'} style={{ gap: 6 }} aria-busy={exStale}>
+                {needs.map(n => <div key={n.label}>
+                  <div className="kv"><span>{n.label}</span>{n.v == null ? <span className="hint">이것만으로는 불가</span> : <b>+{n.v.toLocaleString()}{n.unit}</b>}</div>
+                  {n.note && <small className="hint">{n.note}</small>}
+                </div>)}
+                <small className="hint">지금 스탯에 더해야 하는 양. 무엇부터는 성장 추천에서.</small>
+              </div>
+            </Fold>}
+            {exErr && <div className="notice" role="alert">추가 계산 실패: {exErr} (새로고침해 보세요)</div>}
+            <small className="hint">지금 스탯으로 깰 수 있는 가장 높은 챕터 보스: <b className={exStale ? 'stale' : undefined}>{best ?? '없음'}{exStale && ' (다시 계산 중)'}</b>
+              {bw.bossEvents.length > 0 && <> · 이 보스: {bw.bossEvents.map(e => `${e.t / 1000}초 ${e.kind === 'shield' ? '보호막' : '회복'} ${Math.round(e.amt / bossHp * 100)}%`).join(' · ')}</>}</small>
+          </>}
+        </div>
+      </Card>
+      <Card title="수치 · 조건">
+        <div className="stack">
+          <div className="grid g3">
+            <Stat label="총 피해" value={big(sim.total)} hero />
+            <Stat label="평균 DPS" value={big(sim.total / (bw.timeMs / 1000))} />
+            <Stat label={bossHp ? '보스 HP' : '시간'} value={bossHp ? big(bossHp) : `${bw.timeMs / 1000}초`} />
+          </div>
+          <div className="stack" style={{ gap: 4 }}>
+            <div className="kv"><span>{shown ? '전투력 (게임 입력)' : '전투력 (계산)'}</span><b>{powerText(power)}</b></div>
+            <div className="kv"><span>실투력</span><b>{powerText(real)}</b></div>
+            <div className="kv"><span>뻥 비율</span><b>{real ? `×${(power / real).toFixed(2)}` : '—'}</b></div>
+          </div>
+          {sp && <small className="hint">
+            오차 범위 · 확률 운 (파이널 어택·동료 발동, 40판 중 10~90%): {spRange(sp.luck)}{sp.timing ? ` · 동료 소환 ±4초: ${spRange(sp.timing)}` : ''}
+          </small>}
+          {sim.mp && <small className={sim.mp.short != null ? 'notice' : 'hint'}>
+            MP {sim.mp.short != null ? <>부족 · <b>{(sim.mp.short / 1000).toFixed(1)}초</b>부터{sim.mp.waitMs ? ` · 기본 공격 못 하고 기다림 ${(sim.mp.waitMs / 1000).toFixed(1)}초` : ''}</> : `충분 · 최저 ${Math.round(sim.mp.min).toLocaleString()}`}
+            {' '}· 물약 {sim.mp.potions}회{mpGain && <> · MP 무한이면 {mpGain.free >= 0.01 ? `+${mpGain.free.toFixed(2)}%` : '차이 없음'}{mpGain.up != null && ` · 물약 다음 레벨이면 ${mpGain.up >= 0.01 ? `+${mpGain.up.toFixed(2)}%` : '차이 없음'}`}{mpGain.needMax && <> · <b>최대 MP {mpGain.needMax.toLocaleString()}이면 부족 없음</b></>}{mpGain.auto && <> · <b>자동 사용 {mpGain.auto.a}% 미만으로 바꾸면 +{mpGain.auto.g.toFixed(2)}%</b></>}</>}
+          </small>}
+          <small className="hint">실투력 = 전투력에서 HP·방어 등 딜과 무관한 항목을 뺀 값</small>
+          <Fold title={`조건 · 동료 소환 ${summonAt != null ? summonTimes : '—'} · 유물 ${store.presets.relic.find(p => p.id === relicId)?.name ?? ''} · MP ${mpOn ? '반영' : '무한'}`}>
+            <div className="stack">
+              <small className="hint">MP는 캐릭터 탭 'MP · 물약'에서 켜요 (지금 {mpOn ? '반영' : '무한으로 계산'}).</small>
+              {bestAt != null && <Field label="동료 소환">
+                <Select value={summonPick ?? ''} onChange={e => setSummonPick(e.target.value ? +e.target.value : null)}>
+                  <option value="">추천 · {bestAt / 1000}초</option>
+                  {Array.from({ length: Math.floor((bw.timeMs - (custom?.summonAt ?? 6000)) / 2000) }, (_, i) => (custom?.summonAt ?? 6000) + i * 2000).map(t => <option key={t} value={t}>{t / 1000}초</option>)}
+                </Select>
+              </Field>}
+              {ex?.subDelays && <small className="hint">현상수배 서브 동료: 준비되면(앞 동료 소환 35초 뒤) {ex.subDelays.map((d, i) => `서브 ${i + 1} ${d ? `${d / 1000}초 늦게` : '바로'}`).join(' · ')} 부르는 게 가장 좋아요</small>}
+              <Field label="유물 프리셋">
+                <Select value={relicId} onChange={e => { setRelicId(e.target.value); setPlan(null) }}>
+                  {store.presets.relic.map(p => <option key={p.id} value={p.id}>{p.name}{p.id === activeId(store, 'relic') ? ' (연결됨)' : ''}</option>)}
+                </Select>
+              </Field>
+              <Check checked={!relicsOffOf(store, findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data)}
+                onChange={v => update(d => { findPreset<StatsData>(d, 'stats', activeId(d, 'stats')).data.relicsOff = !v })}>
+                지금 스탯 프리셋은 연결된 유물을 낀 상태 (끄면 유물 해제 상태로 보고 장착 효과·잠재를 다 더함)
+              </Check>
+              <Field label="보스가 거는 기절·빙결 (22개 보스)">
+                <Select value={store.settings.bossCc ?? 'jump'} onChange={e => update(d => { d.settings.bossCc = e.target.value === 'jump' ? undefined : e.target.value as 'hit' | 'off' })}>
+                  <option value="jump">점프로 피함 (그때마다 점프 시간만큼 못 때림)</option>
+                  <option value="hit">맞음 (자동 전투: 기절 동안 못 때림, 디버프 내성 감소는 아직 안 셈)</option>
+                  <option value="off">안 넣음</option>
+                </Select>
+              </Field>
+              {(store.settings.bossCc ?? 'jump') === 'jump' && <Field label="점프 한 번에 못 때리는 시간 (ms)">
+                <NumberInput min={0} max={3000} value={store.settings.bossJumpMs ?? 700} onValue={v => update(d => { d.settings.bossJumpMs = Math.max(0, Math.min(3000, Math.round(v))) })} />
+              </Field>}
+            </div>
+          </Fold>
+        </div>
+      </Card>
+
+
+      </div>
+      <div className="stack">
+      {/* 판정·수치·조건은 늘 보이고, 아래만 추천 세팅 / 상세 분석으로 나눔 */}
+      <div className="seg sub-tabs" role="tablist">
+        {(['추천', '분석'] as const).map(v => <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>{v === '추천' ? '추천 세팅' : '상세 분석'}</button>)}
+      </div>
+      <div className="stack" style={view === '추천' ? { minHeight: '100vh' } : { display: 'none' }}>
+      {/* 계산 버튼과 결과(합계)를 먼저, 스킬별 제외 효과는 아래 따로 */}
+      <Card title="스킬 세팅 추천" sub="스킬 순서·구성을 바꿔 보며 보스전 딜이 가장 큰 세팅을 찾아요">
+        <div className={exStale ? 'stack stale' : 'stack'} aria-busy={exStale}>
+          <Button variant={plan && plan !== 'busy' ? undefined : 'primary'} disabled={plan === 'busy'} onClick={() => {
+            const prev = plan && plan !== 'busy' ? plan : null
+            setPlan('busy')
+            optimize(prev?.slots).then(p => setPlan(prev && prev.total >= p.total ? prev : { ...p, key: planKey }), err => { setPlan(prev); alert(`추천 계산 실패: ${err.message ?? err}`) })
+          }}>
+            {plan === 'busy' ? '추천 계산 중…' : plan ? '더 찾기 (누를 때마다 이어서 찾음)' : '추천 세팅 계산'}
+          </Button>
+          {plan === 'busy' && <small className="hint">10초쯤 걸려요. 그동안 다른 화면을 봐도 돼요.</small>}
+          {plan && plan !== 'busy' && (plan.total > plan.base * 1.001 ? <>
+            <div className="verdict" data-ok>
+              <span>예상 딜 증가</span>
+              <b>+{(plan.total / plan.base * 100 - 100).toFixed(2)}%</b>
+              {plan.at != null && plan.at !== summonAt && <small className="hint">동료 소환 {plan.at / 1000}초 기준 (적용하면 소환 시점은 다시 추천)</small>}
+            </div>
+            {[0, 1].map(pg => <div key={pg} className="skill-page">
+              <small className="hint">{pg + 1}페이지</small>
+              <ThumbRow items={skillRow(plan.full.slice(pg * 6, pg * 6 + 6))} size={36} />
+            </div>)}
+            <div className="stack" style={{ gap: 4 }}>
+              {plan.moves.map((m, i) => <div key={i} className="kv"><span>{moveText(m)}</span><b>+{m.gain.toFixed(2)}%</b></div>)}
+              {/* 흔들어 찾은 결과는 한 수씩 경로가 없어서, 지금 세팅과의 차이만 */}
+              {!plan.moves.length && (() => {
+                const ps = plan.full.filter((x): x is number => x != null)
+                const add = ps.filter(x => !bw.slots.includes(x)), del = bw.slots.filter(x => !ps.includes(x))
+                return <>
+                  {add.length > 0 && <div className="kv"><span>넣기</span><span>{add.map(name).join(', ')}</span></div>}
+                  {del.length > 0 && <div className="kv"><span>빼기</span><span>{del.map(name).join(', ')}</span></div>}
+                  {ps.filter(x => bw.slots.includes(x)).join() !== bw.slots.filter(x => ps.includes(x)).join() && <div className="kv"><span>순서</span><span>바뀜 (위 배치대로)</span></div>}
+                </>
+              })()}
+            </div>
+            <Button variant="primary" onClick={() => { apply(plan.full); setPlan(null); setSummonPick(null) }}>'{findPreset(store, 'skill', activeId(store, 'skill')).name}' 스킬 프리셋에 적용 (12칸 교체)</Button>
+          </> : <small className="hint">지금 세팅이 가장 좋아요 (0.1% 넘게 오르는 변화 없음).</small>)}
+          <small className="hint">{job === DEFAULT_JOB ? '아직 안 넣은 것: 보스 공격(생존). 가정: 데미지 지연 합산, 파이널 어택 30% 기대값, 럭키 다이스 평균, 챕터 보스는 CC 면역이라 기절·상태이상 데미지 없음.'
+            : '아직 안 넣은 것: 보스 공격(생존), 버프 지속시간 증가. 가정: 발동 확률은 기대값(무작위로 하나 고르는 작업은 비율대로 돌아가며), 스탯창은 전투 밖 상태(타이머·발동 버프 꺼짐), HP·MP 가득, 챕터 보스는 CC 면역.'}</small>
+        </div>
+      </Card>
+
+      <Card title="지금 스킬별 제외 효과" sub="빼면 딜이 얼마나 변하나 · +면 빼는 게 이득">
+        <div className={exStale ? 'stack stale' : 'stack'} style={{ gap: 6 }} aria-busy={exStale}>
+          {drops.map(x => (
+            <div key={x.id} className="kv" style={{ alignItems: 'center' }}>
+              <span className="row" style={{ gap: 8, flexWrap: 'nowrap', minWidth: 0 }}><Thumb src={icons?.skills[x.id]} pixel size={28} />{name(x.id)}</span><b style={{ color: x.d > 0 ? 'var(--accent-text)' : undefined }}>{x.d > 0 ? '+' : ''}{x.d.toFixed(2)}%</b>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <ComboCard store={store} update={update} stage={stage} custom={runCustom} relicId={relicId} summonAt={summonAt} auto={summonPick == null && bestAt != null} bw={bw} />
+
+      </div>
+      <div className="stack" style={view === '분석' ? { minHeight: '100vh' } : { display: 'none' }}>
+      <Card title="스킬별 피해" sub={`공속 배율 ×${sim.rate.toFixed(2)}${Object.entries(sim.uptime).map(([k, v]) => ` · ${k} ${Math.round(v * 100)}%`).join('')}`}>
+        <Bars items={sim.bySkill.filter(x => x.dmg > 0).map(x => ({ label: `${x.name}${x.casts ? ` ×${x.casts}` : ''}`, value: x.dmg / sim.total * 100 }))} />
+      </Card>
+
+      <Card title="타임라인">
+        <div className="stack">
+          <Fold title="초별 딜 (막대를 누르면 그 초의 스킬별 피해)"><DpsChart sim={sim} name={nameOf} /></Fold>
+          <Fold title="스킬 시퀀스 · 버프/디버프 구간"><Sequence sim={sim} name={nameOf} base={BASE_ATTACKS} /></Fold>
+        </div>
+      </Card>
+      {!custom && <BossPattern stage={stage} />}
+      </div>
+      </div>
+    </div>
+  )
+}

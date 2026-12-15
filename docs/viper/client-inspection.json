@@ -1,0 +1,398 @@
+{
+  "client": "1.19.0",
+  "tableVersion": "133",
+  "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f",
+  "bundle": {
+    "textAssets": 4388,
+    "indexedTables": 519,
+    "namesEndingInTable": 364,
+    "tableChunkHeadersHex": {
+      "4d31544302000000": 1952
+    },
+    "selectedIndexes": {
+      "SkillTable": {
+        "keys": 4132,
+        "rows": 4132,
+        "chunks": 42
+      },
+      "HeroSkillTable": {
+        "keys": 496,
+        "rows": 496,
+        "chunks": 5
+      },
+      "HeroSkillMasteryTable": {
+        "keys": 928,
+        "rows": 928,
+        "chunks": 10
+      },
+      "HeroSkillEnhanceTable": {
+        "keys": 394,
+        "rows": 394,
+        "chunks": 4
+      },
+      "StatTypeTable": {
+        "keys": 88,
+        "rows": 88,
+        "chunks": 1
+      },
+      "HeroPowerAbilityOptionTable": {
+        "keys": 78,
+        "rows": 78,
+        "chunks": 1
+      },
+      "AbilityOptionsByGradeType": {
+        "keys": 6,
+        "rows": 78,
+        "chunks": 1
+      },
+      "HeroPowerAbilityGradeProbTable": {
+        "keys": 120,
+        "rows": 120,
+        "chunks": 2
+      },
+      "GearAbilityOptionTable": {
+        "keys": 270,
+        "rows": 6980,
+        "chunks": 70
+      },
+      "GearAddAbilityOptionTable": {
+        "keys": 270,
+        "rows": 6980,
+        "chunks": 70
+      },
+      "ArtifactOptionTable": {
+        "keys": 41,
+        "rows": 41,
+        "chunks": 1
+      },
+      "BattleConstantTable": {
+        "keys": 10,
+        "rows": 10,
+        "chunks": 1
+      }
+    }
+  },
+  "metadataConstants": {
+    "IGearEquipAbilityModel": {
+      "MaxAbilityOptionCount": 3
+    },
+    "IArtifactEquip": {
+      "MaxSlotCount": 5
+    },
+    "IArtifactHiddenForce": {
+      "MaxLockedSlotCount": 2
+    },
+    "IHeroPowerAbilitySlot": {
+      "MaxOptionCount": 8
+    },
+    "IHeroSkillEnhance": {
+      "DefaultLevel": 0,
+      "DefaultSkillLevel": 1
+    },
+    "IHeroSkillSlot": {
+      "SlotCountPerPage": 6,
+      "MaxSlotPage": 2,
+      "MaxSlotCount": 12
+    },
+    "BattleConstant": {
+      "MinimumReduceCoolTimeMs": 4000,
+      "RatioReduceCoolTimeMs": 7000,
+      "AppliedRatioReduceCoolTimeMs": 500,
+      "ChainedPercentageAccumRatio2": 1500
+    },
+    "JobType": {
+      "Viper": 120
+    },
+    "CreatureActionEvent": {
+      "Fps": 30
+    }
+  },
+  "viperLastFrames": {
+    "Idle": 60,
+    "Die": 60,
+    "Run": 30,
+    "Attack1": 30,
+    "Jump": 30,
+    "Knockback": 15,
+    "UpDoubleJump": 30,
+    "SideDoubleJump": 30,
+    "Fly": 30,
+    "SomerSaultKick": 30,
+    "ShockWave": 30,
+    "AdvancedDash": 9,
+    "ScrewPunch": 30,
+    "TurningKick": 30,
+    "SerpentStone": 15,
+    "FistEnrage": 30,
+    "HookBomber": 30,
+    "NautilusStrike": 27,
+    "Vipersition": 30,
+    "TimeLeap": 33,
+    "WindBooster": 27,
+    "LuckyDice": null
+  },
+  "skillEnhanceMaxKeyByStep": {
+    "1": 60,
+    "2": 90,
+    "3": 120,
+    "4": 120
+  },
+  "abilityOptionKeysByGrade": {
+    "Grade1": [
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ],
+    "Grade2": [
+      "AttackPower",
+      "DebuffResist",
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ],
+    "Grade3": [
+      "MinDamageRatio",
+      "MaxDamageRatio",
+      "CriticalChance",
+      "CriticalResist",
+      "AttackPower",
+      "DebuffResist",
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ],
+    "Grade4": [
+      "AttackSpeed",
+      "Toughness",
+      "MinDamageRatio",
+      "MaxDamageRatio",
+      "CriticalChance",
+      "CriticalResist",
+      "AttackPower",
+      "DebuffResist",
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ],
+    "Grade5": [
+      "BonusGoldPercent",
+      "BonusExpPercent",
+      "PiercePower",
+      "AttackPowerToBoss",
+      "AttackPowerExcludeBoss",
+      "AttackSpeed",
+      "Toughness",
+      "MinDamageRatio",
+      "MaxDamageRatio",
+      "CriticalChance",
+      "CriticalResist",
+      "AttackPower",
+      "DebuffResist",
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ],
+    "Grade6": [
+      "BonusGoldPercent",
+      "BonusExpPercent",
+      "PiercePower",
+      "AttackPowerToBoss",
+      "AttackPowerExcludeBoss",
+      "AttackSpeed",
+      "Toughness",
+      "MinDamageRatio",
+      "MaxDamageRatio",
+      "CriticalChance",
+      "CriticalResist",
+      "AttackPower",
+      "DebuffResist",
+      "MainStat",
+      "MaxHp",
+      "MaxMp",
+      "HitChance",
+      "AvoidChance",
+      "MpRegen"
+    ]
+  },
+  "artifactOptionKeys": [
+    30101,
+    30102,
+    30201,
+    30202,
+    40101,
+    40102,
+    40201,
+    40202,
+    40301,
+    40302,
+    40401,
+    40402,
+    40701,
+    40801,
+    40901,
+    50101,
+    50201,
+    50301,
+    50401,
+    50501,
+    50601,
+    50701,
+    50801,
+    50901,
+    51001,
+    51101,
+    51201,
+    51301,
+    51401,
+    51501,
+    51601,
+    51701,
+    51801,
+    51901,
+    52001,
+    52101,
+    52201,
+    52301,
+    52401,
+    52501,
+    52601
+  ],
+  "battleConstantKeys": [
+    "UseSpeedBucketCache",
+    "EnableAutoReviveOnCampaign",
+    "AutoReviveDelayMs",
+    "UseDijkstraPathFindEnemy",
+    "UseDijkstraPathFindPlayer",
+    "PathFindBaseCost",
+    "PathFindWalkCostPenalty",
+    "PathFindDropCostPenalty",
+    "PathFindJumpCostPenalty",
+    "PathFindDoubleJumpCostPenalty"
+  ],
+  "potentialCountCheck": {
+    "source": "장비_슬롯_강화-잠재_옵션_변경.md",
+    "groups": 270,
+    "rows": 6980,
+    "rowCountDifferences": []
+  },
+  "referenceCheck": {
+    "source": "https://mapleidleindex.com/skills/ (client 1.19.0)",
+    "creatureIndexFromReference": 11,
+    "heroSkillIdsAtIndex": [
+      111010,
+      9000,
+      111040,
+      111020,
+      111030,
+      112010,
+      112040,
+      112030,
+      112070,
+      112050,
+      112060,
+      112080,
+      112020,
+      113010,
+      113070,
+      113020,
+      113030,
+      113050,
+      113040,
+      113060,
+      113080,
+      114010,
+      114100,
+      114020,
+      114030,
+      114050,
+      114070,
+      114040,
+      114080,
+      114090,
+      114060
+    ],
+    "sameHeroSkillSet": true,
+    "masteryCountAtIndex": 58,
+    "referenceMasteryCount": 58,
+    "missingMasteryIds": [],
+    "referenceSkillCount": 91,
+    "missingSkillIds": [],
+    "actionDurationComparison": {
+      "SomerSaultKick": {
+        "skillId": 111010,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "ShockWave": {
+        "skillId": 112010,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "AdvancedDash": {
+        "skillId": 112020,
+        "referenceMs": 300,
+        "matches": true
+      },
+      "TurningKick": {
+        "skillId": 113010,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "ScrewPunch": {
+        "skillId": 113020,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "SerpentStone": {
+        "skillId": 113030,
+        "referenceMs": 500,
+        "matches": true
+      },
+      "HookBomber": {
+        "skillId": 114010,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "FistEnrage": {
+        "skillId": 114020,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "NautilusStrike": {
+        "skillId": 114030,
+        "referenceMs": 900,
+        "matches": true
+      },
+      "Vipersition": {
+        "skillId": 114040,
+        "referenceMs": 1000,
+        "matches": true
+      },
+      "WindBooster": {
+        "skillId": 114050,
+        "referenceMs": 900,
+        "matches": true
+      },
+      "TimeLeap": {
+        "skillId": 114060,
+        "referenceMs": 1100,
+        "matches": true
+      }
+    }
+  }
+}

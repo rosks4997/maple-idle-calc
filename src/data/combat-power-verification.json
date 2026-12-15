@@ -1,0 +1,2621 @@
+{
+  "version": {
+    "client": "1.19.0",
+    "table": 133,
+    "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f"
+  },
+  "nativeFunctions": {
+    "BattleCreature.CalculateBattlePower": "0x6ef3730",
+    "statCalculationInputBuilder": "0x74a1740",
+    "CalculateBattlePowerWrapper": "0x748b6b0",
+    "CalculateBattlePowerCore": "0x7475450",
+    "CalculateCreatureBaseStat": "0x748b490",
+    "AccumulateBattlePowerInternal": "0x748b170"
+  },
+  "formula": {
+    "weightDivisor": 100000000,
+    "contribution": "(statValue - DeleteDefaultStatValue) * ValueWeightE8.Default / 100000000",
+    "groupKey": [
+      "CalculateType",
+      "CalculateLineIndex"
+    ],
+    "groupMerge": "같은 묶음의 contribution을 합산",
+    "add": "Add 묶음의 합",
+    "multiply": "각 Multiply 묶음의 (1 + contribution 합)을 곱함",
+    "skillMastery": "StatCalculationInput.LearnedSkillMasteryLinkIndices와 TypeValue를 대조해 습득한 노드만 반영",
+    "skillLevels": "JobStep1SkillLevel/2/3/4와 AllSkillLevel을 독립 raw 스탯으로 line14 안에서 합산",
+    "caution": "표시값 직접 대입과 클라이언트 StatCalculationInput 재구성 결과의 일치는 미검증",
+    "inputBasis": "BattleCreature.CalculateBattlePower는 StatController에서 StatCalculationInput을 구성하고 재계산한다. 화면 최종 스탯을 직접 복사하는 함수가 아니다.",
+    "skillEffects": "공식 문서상 액티브/패시브 스킬 습득은 전투력에 영향 없음. 표시 스탯에 포함된 스킬 효과를 그대로 넣으면 차이가 발생한다."
+  },
+  "battleScoreRows": [
+    {
+      "Index": 1,
+      "Type": "Stat",
+      "TypeValue": "Attack",
+      "CalculateType": "Add",
+      "CalculateLineIndex": 1,
+      "ValueWeightE8": {
+        "Default": 400000000,
+        "Arena": 400000000
+      }
+    },
+    {
+      "Index": 2,
+      "Type": "Stat",
+      "TypeValue": "MaxHp",
+      "CalculateType": "Add",
+      "CalculateLineIndex": 1,
+      "ValueWeightE8": {
+        "Default": 10000000,
+        "Arena": 10000000
+      }
+    },
+    {
+      "Index": 3,
+      "Type": "Stat",
+      "TypeValue": "Defence",
+      "CalculateType": "Add",
+      "CalculateLineIndex": 1,
+      "ValueWeightE8": {
+        "Default": 20000000,
+        "Arena": 20000000
+      }
+    },
+    {
+      "Index": 4,
+      "Type": "Stat",
+      "TypeValue": "MaxHp",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 999,
+      "ValueWeightE8": {
+        "Default": 90,
+        "Arena": 90
+      }
+    },
+    {
+      "Index": 5,
+      "Type": "Stat",
+      "TypeValue": "Defence",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 999,
+      "ValueWeightE8": {
+        "Default": 2000,
+        "Arena": 2000
+      }
+    },
+    {
+      "Index": 6,
+      "Type": "Stat",
+      "TypeValue": "MaxMp",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 999,
+      "ValueWeightE8": {
+        "Default": 1000,
+        "Arena": 1000
+      },
+      "DeleteDefaultStatValue": 500
+    },
+    {
+      "Index": 7,
+      "Type": "Stat",
+      "TypeValue": "AttackPower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 1,
+      "ValueWeightE8": {
+        "Default": 70000,
+        "Arena": 70000
+      }
+    },
+    {
+      "Index": 8,
+      "Type": "Stat",
+      "TypeValue": "AttackSpeed",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 2,
+      "ValueWeightE8": {
+        "Default": 70000,
+        "Arena": 70000
+      }
+    },
+    {
+      "Index": 9,
+      "Type": "Stat",
+      "TypeValue": "CriticalChance",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 3,
+      "ValueWeightE8": {
+        "Default": 35000,
+        "Arena": 35000
+      }
+    },
+    {
+      "Index": 10,
+      "Type": "Stat",
+      "TypeValue": "CriticalPower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 3,
+      "ValueWeightE8": {
+        "Default": 55000,
+        "Arena": 55000
+      },
+      "DeleteDefaultStatValue": 300
+    },
+    {
+      "Index": 11,
+      "Type": "Stat",
+      "TypeValue": "CriticalResist",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 3,
+      "ValueWeightE8": {
+        "Default": 35000,
+        "Arena": 150000
+      }
+    },
+    {
+      "Index": 12,
+      "Type": "Stat",
+      "TypeValue": "MaxDamageRatio",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 4,
+      "ValueWeightE8": {
+        "Default": 35000,
+        "Arena": 35000
+      },
+      "DeleteDefaultStatValue": 1000
+    },
+    {
+      "Index": 13,
+      "Type": "Stat",
+      "TypeValue": "MinDamageRatio",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 4,
+      "ValueWeightE8": {
+        "Default": 35000,
+        "Arena": 35000
+      },
+      "DeleteDefaultStatValue": 650
+    },
+    {
+      "Index": 14,
+      "Type": "Stat",
+      "TypeValue": "HitChance",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 5,
+      "ValueWeightE8": {
+        "Default": 280000,
+        "Arena": 500000
+      }
+    },
+    {
+      "Index": 15,
+      "Type": "Stat",
+      "TypeValue": "AvoidChance",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 5,
+      "ValueWeightE8": {
+        "Default": 80000,
+        "Arena": 500000
+      }
+    },
+    {
+      "Index": 16,
+      "Type": "Stat",
+      "TypeValue": "AttackPowerExcludeBoss",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 6,
+      "ValueWeightE8": {
+        "Default": 35000
+      }
+    },
+    {
+      "Index": 17,
+      "Type": "Stat",
+      "TypeValue": "AttackPowerToBoss",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 6,
+      "ValueWeightE8": {
+        "Default": 35000
+      }
+    },
+    {
+      "Index": 18,
+      "Type": "Stat",
+      "TypeValue": "AttackPowerInCc",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 8,
+      "ValueWeightE8": {
+        "Default": 35000,
+        "Arena": 35000
+      }
+    },
+    {
+      "Index": 19,
+      "Type": "Stat",
+      "TypeValue": "SkillPower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 10,
+      "ValueWeightE8": {
+        "Default": 30000,
+        "Arena": 30000
+      }
+    },
+    {
+      "Index": 20,
+      "Type": "Stat",
+      "TypeValue": "BaseAttackPower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 10,
+      "ValueWeightE8": {
+        "Default": 50000,
+        "Arena": 50000
+      }
+    },
+    {
+      "Index": 21,
+      "Type": "Stat",
+      "TypeValue": "PiercePower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 13,
+      "ValueWeightE8": {
+        "Default": 100000,
+        "Arena": 100000
+      }
+    },
+    {
+      "Index": 22,
+      "Type": "Stat",
+      "TypeValue": "JobStep1SkillLevel",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 14,
+      "ValueWeightE8": {
+        "Default": 50000,
+        "Arena": 50000
+      }
+    },
+    {
+      "Index": 23,
+      "Type": "Stat",
+      "TypeValue": "JobStep2SkillLevel",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 14,
+      "ValueWeightE8": {
+        "Default": 100000,
+        "Arena": 100000
+      }
+    },
+    {
+      "Index": 24,
+      "Type": "Stat",
+      "TypeValue": "JobStep3SkillLevel",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 14,
+      "ValueWeightE8": {
+        "Default": 250000,
+        "Arena": 250000
+      }
+    },
+    {
+      "Index": 25,
+      "Type": "Stat",
+      "TypeValue": "JobStep4SkillLevel",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 14,
+      "ValueWeightE8": {
+        "Default": 450000,
+        "Arena": 450000
+      }
+    },
+    {
+      "Index": 26,
+      "Type": "Stat",
+      "TypeValue": "AllSkillLevel",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 14,
+      "ValueWeightE8": {
+        "Default": 700000,
+        "Arena": 700000
+      }
+    },
+    {
+      "Index": 27,
+      "Type": "Stat",
+      "TypeValue": "BuffDurationRatio",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 15,
+      "ValueWeightE8": {
+        "Default": 25000,
+        "Arena": 25000
+      }
+    },
+    {
+      "Index": 28,
+      "Type": "Stat",
+      "TypeValue": "SupporterDurationRatio",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 16,
+      "ValueWeightE8": {
+        "Default": 25000,
+        "Arena": 25000
+      }
+    },
+    {
+      "Index": 29,
+      "Type": "Stat",
+      "TypeValue": "CoolTimeReduce",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 17,
+      "ValueWeightE8": {
+        "Default": 2500,
+        "Arena": 2500
+      }
+    },
+    {
+      "Index": 30,
+      "Type": "Stat",
+      "TypeValue": "CoolTimeReduceRatio",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 17,
+      "ValueWeightE8": {
+        "Default": 25000,
+        "Arena": 25000
+      }
+    },
+    {
+      "Index": 31,
+      "Type": "Stat",
+      "TypeValue": "BaseAttackMaxHitCount",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 18,
+      "ValueWeightE8": {
+        "Default": 3000000
+      }
+    },
+    {
+      "Index": 32,
+      "Type": "Stat",
+      "TypeValue": "Toughness",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 19,
+      "ValueWeightE8": {
+        "Default": 20000,
+        "Arena": 60000
+      }
+    },
+    {
+      "Index": 33,
+      "Type": "Stat",
+      "TypeValue": "MainDamagePower",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 20,
+      "ValueWeightE8": {
+        "Default": 70000,
+        "Arena": 70000
+      }
+    },
+    {
+      "Index": 34,
+      "Type": "Stat",
+      "TypeValue": "FinalDamage",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 21,
+      "ValueWeightE8": {
+        "Default": 70000,
+        "Arena": 70000
+      }
+    },
+    {
+      "Index": 35,
+      "Type": "Stat",
+      "TypeValue": "AttackPower2",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 22,
+      "ValueWeightE8": {
+        "Default": 70000,
+        "Arena": 70000
+      }
+    },
+    {
+      "Index": 36,
+      "Type": "Stat",
+      "TypeValue": "DebuffResist",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 23,
+      "ValueWeightE8": {
+        "Default": 30000,
+        "Arena": 150000
+      }
+    },
+    {
+      "Index": 37,
+      "Type": "Stat",
+      "TypeValue": "DebuffResistIgnore",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 23,
+      "ValueWeightE8": {
+        "Default": 30000,
+        "Arena": 150000
+      }
+    },
+    {
+      "Index": 100001,
+      "Type": "SkillMastery",
+      "TypeValue": "10",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100001,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100002,
+      "Type": "SkillMastery",
+      "TypeValue": "20",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100001,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100003,
+      "Type": "SkillMastery",
+      "TypeValue": "30",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100001,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100004,
+      "Type": "SkillMastery",
+      "TypeValue": "40",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100001,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100005,
+      "Type": "SkillMastery",
+      "TypeValue": "50",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100001,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100006,
+      "Type": "SkillMastery",
+      "TypeValue": "60",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100007,
+      "Type": "SkillMastery",
+      "TypeValue": "70",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100008,
+      "Type": "SkillMastery",
+      "TypeValue": "80",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100009,
+      "Type": "SkillMastery",
+      "TypeValue": "90",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100010,
+      "Type": "SkillMastery",
+      "TypeValue": "100",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100011,
+      "Type": "SkillMastery",
+      "TypeValue": "110",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100002,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100012,
+      "Type": "SkillMastery",
+      "TypeValue": "120",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100013,
+      "Type": "SkillMastery",
+      "TypeValue": "130",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100014,
+      "Type": "SkillMastery",
+      "TypeValue": "140",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100015,
+      "Type": "SkillMastery",
+      "TypeValue": "150",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100016,
+      "Type": "SkillMastery",
+      "TypeValue": "160",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100017,
+      "Type": "SkillMastery",
+      "TypeValue": "170",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100018,
+      "Type": "SkillMastery",
+      "TypeValue": "180",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100019,
+      "Type": "SkillMastery",
+      "TypeValue": "190",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100020,
+      "Type": "SkillMastery",
+      "TypeValue": "200",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100003,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100021,
+      "Type": "SkillMastery",
+      "TypeValue": "210",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100022,
+      "Type": "SkillMastery",
+      "TypeValue": "220",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100023,
+      "Type": "SkillMastery",
+      "TypeValue": "230",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100024,
+      "Type": "SkillMastery",
+      "TypeValue": "240",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100025,
+      "Type": "SkillMastery",
+      "TypeValue": "250",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100026,
+      "Type": "SkillMastery",
+      "TypeValue": "260",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100027,
+      "Type": "SkillMastery",
+      "TypeValue": "270",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100028,
+      "Type": "SkillMastery",
+      "TypeValue": "280",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 100029,
+      "Type": "SkillMastery",
+      "TypeValue": "290",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 100004,
+      "ValueWeightE8": {
+        "Default": 8000000,
+        "Arena": 8000000
+      }
+    },
+    {
+      "Index": 101010,
+      "Type": "SkillMastery",
+      "TypeValue": "10010",
+      "CalculateType": "Add",
+      "CalculateLineIndex": 110001,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101020,
+      "Type": "SkillMastery",
+      "TypeValue": "10020",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110001,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101030,
+      "Type": "SkillMastery",
+      "TypeValue": "10030",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110001,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101040,
+      "Type": "SkillMastery",
+      "TypeValue": "10040",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110001,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101050,
+      "Type": "SkillMastery",
+      "TypeValue": "10050",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110001,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101060,
+      "Type": "SkillMastery",
+      "TypeValue": "10060",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110002,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101070,
+      "Type": "SkillMastery",
+      "TypeValue": "10070",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110002,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101080,
+      "Type": "SkillMastery",
+      "TypeValue": "10080",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110002,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101090,
+      "Type": "SkillMastery",
+      "TypeValue": "10090",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110002,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101100,
+      "Type": "SkillMastery",
+      "TypeValue": "10100",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110002,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101110,
+      "Type": "SkillMastery",
+      "TypeValue": "10110",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101120,
+      "Type": "SkillMastery",
+      "TypeValue": "10120",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101130,
+      "Type": "SkillMastery",
+      "TypeValue": "10130",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101140,
+      "Type": "SkillMastery",
+      "TypeValue": "10140",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101150,
+      "Type": "SkillMastery",
+      "TypeValue": "10150",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101160,
+      "Type": "SkillMastery",
+      "TypeValue": "10160",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101170,
+      "Type": "SkillMastery",
+      "TypeValue": "10170",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {}
+    },
+    {
+      "Index": 101180,
+      "Type": "SkillMastery",
+      "TypeValue": "10180",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101190,
+      "Type": "SkillMastery",
+      "TypeValue": "10190",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110003,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101200,
+      "Type": "SkillMastery",
+      "TypeValue": "10200",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101210,
+      "Type": "SkillMastery",
+      "TypeValue": "10210",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101220,
+      "Type": "SkillMastery",
+      "TypeValue": "10220",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101230,
+      "Type": "SkillMastery",
+      "TypeValue": "10230",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101240,
+      "Type": "SkillMastery",
+      "TypeValue": "10240",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101250,
+      "Type": "SkillMastery",
+      "TypeValue": "10250",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101260,
+      "Type": "SkillMastery",
+      "TypeValue": "10260",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101270,
+      "Type": "SkillMastery",
+      "TypeValue": "10270",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101280,
+      "Type": "SkillMastery",
+      "TypeValue": "10280",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    },
+    {
+      "Index": 101290,
+      "Type": "SkillMastery",
+      "TypeValue": "10290",
+      "CalculateType": "Multiply",
+      "CalculateLineIndex": 110004,
+      "ValueWeightE8": {
+        "Default": 2500000,
+        "Arena": 2500000
+      }
+    }
+  ],
+  "viperMasteries": [
+    {
+      "masteryIndex": 110010,
+      "linkIndex": 10,
+      "requiredLevel": 12,
+      "isMain": true,
+      "scoreRows": [
+        100001
+      ]
+    },
+    {
+      "masteryIndex": 110020,
+      "linkIndex": 20,
+      "requiredLevel": 15,
+      "isMain": true,
+      "scoreRows": [
+        100002
+      ]
+    },
+    {
+      "masteryIndex": 110030,
+      "linkIndex": 30,
+      "requiredLevel": 19,
+      "isMain": true,
+      "scoreRows": [
+        100003
+      ]
+    },
+    {
+      "masteryIndex": 110040,
+      "linkIndex": 40,
+      "requiredLevel": 22,
+      "isMain": true,
+      "scoreRows": [
+        100004
+      ]
+    },
+    {
+      "masteryIndex": 110050,
+      "linkIndex": 50,
+      "requiredLevel": 26,
+      "isMain": true,
+      "scoreRows": [
+        100005
+      ]
+    },
+    {
+      "masteryIndex": 110060,
+      "linkIndex": 60,
+      "requiredLevel": 32,
+      "isMain": true,
+      "scoreRows": [
+        100006
+      ]
+    },
+    {
+      "masteryIndex": 110070,
+      "linkIndex": 70,
+      "requiredLevel": 37,
+      "isMain": true,
+      "scoreRows": [
+        100007
+      ]
+    },
+    {
+      "masteryIndex": 110080,
+      "linkIndex": 80,
+      "requiredLevel": 42,
+      "isMain": true,
+      "scoreRows": [
+        100008
+      ]
+    },
+    {
+      "masteryIndex": 110090,
+      "linkIndex": 90,
+      "requiredLevel": 47,
+      "isMain": true,
+      "scoreRows": [
+        100009
+      ]
+    },
+    {
+      "masteryIndex": 110100,
+      "linkIndex": 100,
+      "requiredLevel": 52,
+      "isMain": true,
+      "scoreRows": [
+        100010
+      ]
+    },
+    {
+      "masteryIndex": 110110,
+      "linkIndex": 110,
+      "requiredLevel": 56,
+      "isMain": true,
+      "scoreRows": [
+        100011
+      ]
+    },
+    {
+      "masteryIndex": 110120,
+      "linkIndex": 120,
+      "requiredLevel": 62,
+      "isMain": true,
+      "scoreRows": [
+        100012
+      ]
+    },
+    {
+      "masteryIndex": 110130,
+      "linkIndex": 130,
+      "requiredLevel": 66,
+      "isMain": true,
+      "scoreRows": [
+        100013
+      ]
+    },
+    {
+      "masteryIndex": 110140,
+      "linkIndex": 140,
+      "requiredLevel": 71,
+      "isMain": true,
+      "scoreRows": [
+        100014
+      ]
+    },
+    {
+      "masteryIndex": 110150,
+      "linkIndex": 150,
+      "requiredLevel": 76,
+      "isMain": true,
+      "scoreRows": [
+        100015
+      ]
+    },
+    {
+      "masteryIndex": 110160,
+      "linkIndex": 160,
+      "requiredLevel": 80,
+      "isMain": true,
+      "scoreRows": [
+        100016
+      ]
+    },
+    {
+      "masteryIndex": 110170,
+      "linkIndex": 170,
+      "requiredLevel": 84,
+      "isMain": true,
+      "scoreRows": [
+        100017
+      ]
+    },
+    {
+      "masteryIndex": 110180,
+      "linkIndex": 180,
+      "requiredLevel": 88,
+      "isMain": true,
+      "scoreRows": [
+        100018
+      ]
+    },
+    {
+      "masteryIndex": 110190,
+      "linkIndex": 190,
+      "requiredLevel": 92,
+      "isMain": true,
+      "scoreRows": [
+        100019
+      ]
+    },
+    {
+      "masteryIndex": 110200,
+      "linkIndex": 200,
+      "requiredLevel": 96,
+      "isMain": true,
+      "scoreRows": [
+        100020
+      ]
+    },
+    {
+      "masteryIndex": 110210,
+      "linkIndex": 210,
+      "requiredLevel": 102,
+      "isMain": true,
+      "scoreRows": [
+        100021
+      ]
+    },
+    {
+      "masteryIndex": 110220,
+      "linkIndex": 220,
+      "requiredLevel": 106,
+      "isMain": true,
+      "scoreRows": [
+        100022
+      ]
+    },
+    {
+      "masteryIndex": 110230,
+      "linkIndex": 230,
+      "requiredLevel": 111,
+      "isMain": true,
+      "scoreRows": [
+        100023
+      ]
+    },
+    {
+      "masteryIndex": 110240,
+      "linkIndex": 240,
+      "requiredLevel": 116,
+      "isMain": true,
+      "scoreRows": [
+        100024
+      ]
+    },
+    {
+      "masteryIndex": 110250,
+      "linkIndex": 250,
+      "requiredLevel": 120,
+      "isMain": true,
+      "scoreRows": [
+        100025
+      ]
+    },
+    {
+      "masteryIndex": 110260,
+      "linkIndex": 260,
+      "requiredLevel": 124,
+      "isMain": true,
+      "scoreRows": [
+        100026
+      ]
+    },
+    {
+      "masteryIndex": 110270,
+      "linkIndex": 270,
+      "requiredLevel": 128,
+      "isMain": true,
+      "scoreRows": [
+        100027
+      ]
+    },
+    {
+      "masteryIndex": 110280,
+      "linkIndex": 280,
+      "requiredLevel": 132,
+      "isMain": true,
+      "scoreRows": [
+        100028
+      ]
+    },
+    {
+      "masteryIndex": 110290,
+      "linkIndex": 290,
+      "requiredLevel": 136,
+      "isMain": true,
+      "scoreRows": [
+        100029
+      ]
+    },
+    {
+      "masteryIndex": 110015,
+      "linkIndex": 10010,
+      "requiredLevel": 14,
+      "isMain": false,
+      "scoreRows": [
+        101010
+      ]
+    },
+    {
+      "masteryIndex": 110025,
+      "linkIndex": 10020,
+      "requiredLevel": 17,
+      "isMain": false,
+      "scoreRows": [
+        101020
+      ]
+    },
+    {
+      "masteryIndex": 110035,
+      "linkIndex": 10030,
+      "requiredLevel": 21,
+      "isMain": false,
+      "scoreRows": [
+        101030
+      ]
+    },
+    {
+      "masteryIndex": 110045,
+      "linkIndex": 10040,
+      "requiredLevel": 24,
+      "isMain": false,
+      "scoreRows": [
+        101040
+      ]
+    },
+    {
+      "masteryIndex": 110055,
+      "linkIndex": 10050,
+      "requiredLevel": 28,
+      "isMain": false,
+      "scoreRows": [
+        101050
+      ]
+    },
+    {
+      "masteryIndex": 110065,
+      "linkIndex": 10060,
+      "requiredLevel": 34,
+      "isMain": false,
+      "scoreRows": [
+        101060
+      ]
+    },
+    {
+      "masteryIndex": 110075,
+      "linkIndex": 10070,
+      "requiredLevel": 39,
+      "isMain": false,
+      "scoreRows": [
+        101070
+      ]
+    },
+    {
+      "masteryIndex": 110085,
+      "linkIndex": 10080,
+      "requiredLevel": 44,
+      "isMain": false,
+      "scoreRows": [
+        101080
+      ]
+    },
+    {
+      "masteryIndex": 110095,
+      "linkIndex": 10090,
+      "requiredLevel": 49,
+      "isMain": false,
+      "scoreRows": [
+        101090
+      ]
+    },
+    {
+      "masteryIndex": 110105,
+      "linkIndex": 10100,
+      "requiredLevel": 54,
+      "isMain": false,
+      "scoreRows": [
+        101100
+      ]
+    },
+    {
+      "masteryIndex": 110115,
+      "linkIndex": 10110,
+      "requiredLevel": 58,
+      "isMain": false,
+      "scoreRows": [
+        101110
+      ]
+    },
+    {
+      "masteryIndex": 110125,
+      "linkIndex": 10120,
+      "requiredLevel": 64,
+      "isMain": false,
+      "scoreRows": [
+        101120
+      ]
+    },
+    {
+      "masteryIndex": 110135,
+      "linkIndex": 10130,
+      "requiredLevel": 68,
+      "isMain": false,
+      "scoreRows": [
+        101130
+      ]
+    },
+    {
+      "masteryIndex": 110145,
+      "linkIndex": 10140,
+      "requiredLevel": 73,
+      "isMain": false,
+      "scoreRows": [
+        101140
+      ]
+    },
+    {
+      "masteryIndex": 110155,
+      "linkIndex": 10150,
+      "requiredLevel": 78,
+      "isMain": false,
+      "scoreRows": [
+        101150
+      ]
+    },
+    {
+      "masteryIndex": 110165,
+      "linkIndex": 10160,
+      "requiredLevel": 82,
+      "isMain": false,
+      "scoreRows": [
+        101160
+      ]
+    },
+    {
+      "masteryIndex": 110175,
+      "linkIndex": 10170,
+      "requiredLevel": 86,
+      "isMain": false,
+      "scoreRows": [
+        101170
+      ]
+    },
+    {
+      "masteryIndex": 110185,
+      "linkIndex": 10180,
+      "requiredLevel": 90,
+      "isMain": false,
+      "scoreRows": [
+        101180
+      ]
+    },
+    {
+      "masteryIndex": 110195,
+      "linkIndex": 10190,
+      "requiredLevel": 94,
+      "isMain": false,
+      "scoreRows": [
+        101190
+      ]
+    },
+    {
+      "masteryIndex": 110205,
+      "linkIndex": 10200,
+      "requiredLevel": 98,
+      "isMain": false,
+      "scoreRows": [
+        101200
+      ]
+    },
+    {
+      "masteryIndex": 110215,
+      "linkIndex": 10210,
+      "requiredLevel": 104,
+      "isMain": false,
+      "scoreRows": [
+        101210
+      ]
+    },
+    {
+      "masteryIndex": 110225,
+      "linkIndex": 10220,
+      "requiredLevel": 108,
+      "isMain": false,
+      "scoreRows": [
+        101220
+      ]
+    },
+    {
+      "masteryIndex": 110235,
+      "linkIndex": 10230,
+      "requiredLevel": 113,
+      "isMain": false,
+      "scoreRows": [
+        101230
+      ]
+    },
+    {
+      "masteryIndex": 110245,
+      "linkIndex": 10240,
+      "requiredLevel": 118,
+      "isMain": false,
+      "scoreRows": [
+        101240
+      ]
+    },
+    {
+      "masteryIndex": 110255,
+      "linkIndex": 10250,
+      "requiredLevel": 122,
+      "isMain": false,
+      "scoreRows": [
+        101250
+      ]
+    },
+    {
+      "masteryIndex": 110265,
+      "linkIndex": 10260,
+      "requiredLevel": 126,
+      "isMain": false,
+      "scoreRows": [
+        101260
+      ]
+    },
+    {
+      "masteryIndex": 110275,
+      "linkIndex": 10270,
+      "requiredLevel": 130,
+      "isMain": false,
+      "scoreRows": [
+        101270
+      ]
+    },
+    {
+      "masteryIndex": 110285,
+      "linkIndex": 10280,
+      "requiredLevel": 134,
+      "isMain": false,
+      "scoreRows": [
+        101280
+      ]
+    },
+    {
+      "masteryIndex": 110295,
+      "linkIndex": 10290,
+      "requiredLevel": 138,
+      "isMain": false,
+      "scoreRows": [
+        101290
+      ]
+    }
+  ],
+  "sample": {
+    "level": 111,
+    "observedPowerRaw": "1151281000000000",
+    "statsRaw": {
+      "Attack": 282450000,
+      "MaxHp": 25042222,
+      "Defence": 57975,
+      "MaxMp": 7998,
+      "CriticalChance": 1657,
+      "CriticalPower": 2753,
+      "AttackSpeed": 665,
+      "MainDamagePower": 11335,
+      "Toughness": 235,
+      "AttackPower": 8517,
+      "AttackPower2": 585,
+      "BaseAttackPower": 484,
+      "SkillPower": 1016,
+      "PiercePower": 190,
+      "AttackPowerToBoss": 2931,
+      "AttackPowerExcludeBoss": 1035,
+      "AttackPowerInCc": 237,
+      "HitChance": 335,
+      "AvoidChance": 250,
+      "MinDamageRatio": 2124,
+      "MaxDamageRatio": 2345,
+      "FinalDamage": 489,
+      "DebuffResist": 12,
+      "BaseAttackMaxHitCount": 1,
+      "JobStep1SkillLevel": 12,
+      "JobStep2SkillLevel": 11,
+      "JobStep3SkillLevel": 34,
+      "JobStep4SkillLevel": 88,
+      "AllSkillLevel": 41
+    },
+    "assumedZeroStats": [
+      "CriticalResist",
+      "BuffDurationRatio",
+      "SupporterDurationRatio",
+      "CoolTimeReduce",
+      "CoolTimeReduceRatio",
+      "DebuffResistIgnore"
+    ],
+    "assumedLearnedMasteryIndices": [
+      110010,
+      110020,
+      110030,
+      110040,
+      110050,
+      110060,
+      110070,
+      110080,
+      110090,
+      110100,
+      110110,
+      110120,
+      110130,
+      110140,
+      110150,
+      110160,
+      110170,
+      110180,
+      110190,
+      110200,
+      110210,
+      110220,
+      110230,
+      110015,
+      110025,
+      110035,
+      110045,
+      110055,
+      110065,
+      110075,
+      110085,
+      110095,
+      110105,
+      110115,
+      110125,
+      110135,
+      110145,
+      110155,
+      110165,
+      110175,
+      110185,
+      110195,
+      110205,
+      110215,
+      110225
+    ],
+    "trace": [
+      {
+        "calculateType": "Add",
+        "calculateLineIndex": 1,
+        "sum": 1132315817.2,
+        "factor": null,
+        "terms": [
+          {
+            "index": 1,
+            "type": "Stat",
+            "typeValue": "Attack",
+            "valueAfterDefaultSubtraction": 282450000,
+            "contribution": 1129800000.0
+          },
+          {
+            "index": 2,
+            "type": "Stat",
+            "typeValue": "MaxHp",
+            "valueAfterDefaultSubtraction": 25042222,
+            "contribution": 2504222.2
+          },
+          {
+            "index": 3,
+            "type": "Stat",
+            "typeValue": "Defence",
+            "valueAfterDefaultSubtraction": 57975,
+            "contribution": 11595.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 999,
+        "sum": 23.772479800000003,
+        "factor": 24.772479800000003,
+        "terms": [
+          {
+            "index": 4,
+            "type": "Stat",
+            "typeValue": "MaxHp",
+            "valueAfterDefaultSubtraction": 25042222,
+            "contribution": 22.5379998
+          },
+          {
+            "index": 5,
+            "type": "Stat",
+            "typeValue": "Defence",
+            "valueAfterDefaultSubtraction": 57975,
+            "contribution": 1.1595
+          },
+          {
+            "index": 6,
+            "type": "Stat",
+            "typeValue": "MaxMp",
+            "valueAfterDefaultSubtraction": 7498,
+            "contribution": 0.07498
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 1,
+        "sum": 5.9619,
+        "factor": 6.9619,
+        "terms": [
+          {
+            "index": 7,
+            "type": "Stat",
+            "typeValue": "AttackPower",
+            "valueAfterDefaultSubtraction": 8517,
+            "contribution": 5.9619
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 2,
+        "sum": 0.4655,
+        "factor": 1.4655,
+        "terms": [
+          {
+            "index": 8,
+            "type": "Stat",
+            "typeValue": "AttackSpeed",
+            "valueAfterDefaultSubtraction": 665,
+            "contribution": 0.4655
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 3,
+        "sum": 1.9291,
+        "factor": 2.9291,
+        "terms": [
+          {
+            "index": 9,
+            "type": "Stat",
+            "typeValue": "CriticalChance",
+            "valueAfterDefaultSubtraction": 1657,
+            "contribution": 0.57995
+          },
+          {
+            "index": 10,
+            "type": "Stat",
+            "typeValue": "CriticalPower",
+            "valueAfterDefaultSubtraction": 2453,
+            "contribution": 1.34915
+          },
+          {
+            "index": 11,
+            "type": "Stat",
+            "typeValue": "CriticalResist",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 4,
+        "sum": 0.98665,
+        "factor": 1.98665,
+        "terms": [
+          {
+            "index": 12,
+            "type": "Stat",
+            "typeValue": "MaxDamageRatio",
+            "valueAfterDefaultSubtraction": 1345,
+            "contribution": 0.47075
+          },
+          {
+            "index": 13,
+            "type": "Stat",
+            "typeValue": "MinDamageRatio",
+            "valueAfterDefaultSubtraction": 1474,
+            "contribution": 0.5159
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 5,
+        "sum": 1.138,
+        "factor": 2.138,
+        "terms": [
+          {
+            "index": 14,
+            "type": "Stat",
+            "typeValue": "HitChance",
+            "valueAfterDefaultSubtraction": 335,
+            "contribution": 0.938
+          },
+          {
+            "index": 15,
+            "type": "Stat",
+            "typeValue": "AvoidChance",
+            "valueAfterDefaultSubtraction": 250,
+            "contribution": 0.2
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 6,
+        "sum": 1.3881,
+        "factor": 2.3880999999999997,
+        "terms": [
+          {
+            "index": 16,
+            "type": "Stat",
+            "typeValue": "AttackPowerExcludeBoss",
+            "valueAfterDefaultSubtraction": 1035,
+            "contribution": 0.36225
+          },
+          {
+            "index": 17,
+            "type": "Stat",
+            "typeValue": "AttackPowerToBoss",
+            "valueAfterDefaultSubtraction": 2931,
+            "contribution": 1.02585
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 8,
+        "sum": 0.08295,
+        "factor": 1.08295,
+        "terms": [
+          {
+            "index": 18,
+            "type": "Stat",
+            "typeValue": "AttackPowerInCc",
+            "valueAfterDefaultSubtraction": 237,
+            "contribution": 0.08295
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 10,
+        "sum": 0.5468,
+        "factor": 1.5468,
+        "terms": [
+          {
+            "index": 19,
+            "type": "Stat",
+            "typeValue": "SkillPower",
+            "valueAfterDefaultSubtraction": 1016,
+            "contribution": 0.3048
+          },
+          {
+            "index": 20,
+            "type": "Stat",
+            "typeValue": "BaseAttackPower",
+            "valueAfterDefaultSubtraction": 484,
+            "contribution": 0.242
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 13,
+        "sum": 0.19,
+        "factor": 1.19,
+        "terms": [
+          {
+            "index": 21,
+            "type": "Stat",
+            "typeValue": "PiercePower",
+            "valueAfterDefaultSubtraction": 190,
+            "contribution": 0.19
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 14,
+        "sum": 0.785,
+        "factor": 1.7850000000000001,
+        "terms": [
+          {
+            "index": 22,
+            "type": "Stat",
+            "typeValue": "JobStep1SkillLevel",
+            "valueAfterDefaultSubtraction": 12,
+            "contribution": 0.006
+          },
+          {
+            "index": 23,
+            "type": "Stat",
+            "typeValue": "JobStep2SkillLevel",
+            "valueAfterDefaultSubtraction": 11,
+            "contribution": 0.011
+          },
+          {
+            "index": 24,
+            "type": "Stat",
+            "typeValue": "JobStep3SkillLevel",
+            "valueAfterDefaultSubtraction": 34,
+            "contribution": 0.085
+          },
+          {
+            "index": 25,
+            "type": "Stat",
+            "typeValue": "JobStep4SkillLevel",
+            "valueAfterDefaultSubtraction": 88,
+            "contribution": 0.396
+          },
+          {
+            "index": 26,
+            "type": "Stat",
+            "typeValue": "AllSkillLevel",
+            "valueAfterDefaultSubtraction": 41,
+            "contribution": 0.287
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 15,
+        "sum": 0.0,
+        "factor": 1.0,
+        "terms": [
+          {
+            "index": 27,
+            "type": "Stat",
+            "typeValue": "BuffDurationRatio",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 16,
+        "sum": 0.0,
+        "factor": 1.0,
+        "terms": [
+          {
+            "index": 28,
+            "type": "Stat",
+            "typeValue": "SupporterDurationRatio",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 17,
+        "sum": 0.0,
+        "factor": 1.0,
+        "terms": [
+          {
+            "index": 29,
+            "type": "Stat",
+            "typeValue": "CoolTimeReduce",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 30,
+            "type": "Stat",
+            "typeValue": "CoolTimeReduceRatio",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 18,
+        "sum": 0.03,
+        "factor": 1.03,
+        "terms": [
+          {
+            "index": 31,
+            "type": "Stat",
+            "typeValue": "BaseAttackMaxHitCount",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.03
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 19,
+        "sum": 0.047,
+        "factor": 1.047,
+        "terms": [
+          {
+            "index": 32,
+            "type": "Stat",
+            "typeValue": "Toughness",
+            "valueAfterDefaultSubtraction": 235,
+            "contribution": 0.047
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 20,
+        "sum": 7.9345,
+        "factor": 8.9345,
+        "terms": [
+          {
+            "index": 33,
+            "type": "Stat",
+            "typeValue": "MainDamagePower",
+            "valueAfterDefaultSubtraction": 11335,
+            "contribution": 7.9345
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 21,
+        "sum": 0.3423,
+        "factor": 1.3423,
+        "terms": [
+          {
+            "index": 34,
+            "type": "Stat",
+            "typeValue": "FinalDamage",
+            "valueAfterDefaultSubtraction": 489,
+            "contribution": 0.3423
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 22,
+        "sum": 0.4095,
+        "factor": 1.4095,
+        "terms": [
+          {
+            "index": 35,
+            "type": "Stat",
+            "typeValue": "AttackPower2",
+            "valueAfterDefaultSubtraction": 585,
+            "contribution": 0.4095
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 23,
+        "sum": 0.0036,
+        "factor": 1.0036,
+        "terms": [
+          {
+            "index": 36,
+            "type": "Stat",
+            "typeValue": "DebuffResist",
+            "valueAfterDefaultSubtraction": 12,
+            "contribution": 0.0036
+          },
+          {
+            "index": 37,
+            "type": "Stat",
+            "typeValue": "DebuffResistIgnore",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 100001,
+        "sum": 0.4,
+        "factor": 1.4,
+        "terms": [
+          {
+            "index": 100001,
+            "type": "SkillMastery",
+            "typeValue": "10",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100002,
+            "type": "SkillMastery",
+            "typeValue": "20",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100003,
+            "type": "SkillMastery",
+            "typeValue": "30",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100004,
+            "type": "SkillMastery",
+            "typeValue": "40",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100005,
+            "type": "SkillMastery",
+            "typeValue": "50",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 100002,
+        "sum": 0.48,
+        "factor": 1.48,
+        "terms": [
+          {
+            "index": 100006,
+            "type": "SkillMastery",
+            "typeValue": "60",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100007,
+            "type": "SkillMastery",
+            "typeValue": "70",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100008,
+            "type": "SkillMastery",
+            "typeValue": "80",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100009,
+            "type": "SkillMastery",
+            "typeValue": "90",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100010,
+            "type": "SkillMastery",
+            "typeValue": "100",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100011,
+            "type": "SkillMastery",
+            "typeValue": "110",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 100003,
+        "sum": 0.72,
+        "factor": 1.72,
+        "terms": [
+          {
+            "index": 100012,
+            "type": "SkillMastery",
+            "typeValue": "120",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100013,
+            "type": "SkillMastery",
+            "typeValue": "130",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100014,
+            "type": "SkillMastery",
+            "typeValue": "140",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100015,
+            "type": "SkillMastery",
+            "typeValue": "150",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100016,
+            "type": "SkillMastery",
+            "typeValue": "160",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100017,
+            "type": "SkillMastery",
+            "typeValue": "170",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100018,
+            "type": "SkillMastery",
+            "typeValue": "180",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100019,
+            "type": "SkillMastery",
+            "typeValue": "190",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100020,
+            "type": "SkillMastery",
+            "typeValue": "200",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 100004,
+        "sum": 0.24,
+        "factor": 1.24,
+        "terms": [
+          {
+            "index": 100021,
+            "type": "SkillMastery",
+            "typeValue": "210",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100022,
+            "type": "SkillMastery",
+            "typeValue": "220",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100023,
+            "type": "SkillMastery",
+            "typeValue": "230",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.08
+          },
+          {
+            "index": 100024,
+            "type": "SkillMastery",
+            "typeValue": "240",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 100025,
+            "type": "SkillMastery",
+            "typeValue": "250",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 100026,
+            "type": "SkillMastery",
+            "typeValue": "260",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 100027,
+            "type": "SkillMastery",
+            "typeValue": "270",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 100028,
+            "type": "SkillMastery",
+            "typeValue": "280",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 100029,
+            "type": "SkillMastery",
+            "typeValue": "290",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Add",
+        "calculateLineIndex": 110001,
+        "sum": 0.0,
+        "factor": null,
+        "terms": [
+          {
+            "index": 101010,
+            "type": "SkillMastery",
+            "typeValue": "10010",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 110001,
+        "sum": 0.05,
+        "factor": 1.05,
+        "terms": [
+          {
+            "index": 101020,
+            "type": "SkillMastery",
+            "typeValue": "10020",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          },
+          {
+            "index": 101030,
+            "type": "SkillMastery",
+            "typeValue": "10030",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101040,
+            "type": "SkillMastery",
+            "typeValue": "10040",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101050,
+            "type": "SkillMastery",
+            "typeValue": "10050",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 110002,
+        "sum": 0.1,
+        "factor": 1.1,
+        "terms": [
+          {
+            "index": 101060,
+            "type": "SkillMastery",
+            "typeValue": "10060",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          },
+          {
+            "index": 101070,
+            "type": "SkillMastery",
+            "typeValue": "10070",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101080,
+            "type": "SkillMastery",
+            "typeValue": "10080",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101090,
+            "type": "SkillMastery",
+            "typeValue": "10090",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101100,
+            "type": "SkillMastery",
+            "typeValue": "10100",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 110003,
+        "sum": 0.15000000000000002,
+        "factor": 1.15,
+        "terms": [
+          {
+            "index": 101110,
+            "type": "SkillMastery",
+            "typeValue": "10110",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          },
+          {
+            "index": 101120,
+            "type": "SkillMastery",
+            "typeValue": "10120",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          },
+          {
+            "index": 101130,
+            "type": "SkillMastery",
+            "typeValue": "10130",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101140,
+            "type": "SkillMastery",
+            "typeValue": "10140",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101150,
+            "type": "SkillMastery",
+            "typeValue": "10150",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101160,
+            "type": "SkillMastery",
+            "typeValue": "10160",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101170,
+            "type": "SkillMastery",
+            "typeValue": "10170",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.0
+          },
+          {
+            "index": 101180,
+            "type": "SkillMastery",
+            "typeValue": "10180",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101190,
+            "type": "SkillMastery",
+            "typeValue": "10190",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          }
+        ]
+      },
+      {
+        "calculateType": "Multiply",
+        "calculateLineIndex": 110004,
+        "sum": 0.07500000000000001,
+        "factor": 1.075,
+        "terms": [
+          {
+            "index": 101200,
+            "type": "SkillMastery",
+            "typeValue": "10200",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101210,
+            "type": "SkillMastery",
+            "typeValue": "10210",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101220,
+            "type": "SkillMastery",
+            "typeValue": "10220",
+            "valueAfterDefaultSubtraction": 1,
+            "contribution": 0.025
+          },
+          {
+            "index": 101230,
+            "type": "SkillMastery",
+            "typeValue": "10230",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101240,
+            "type": "SkillMastery",
+            "typeValue": "10240",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101250,
+            "type": "SkillMastery",
+            "typeValue": "10250",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101260,
+            "type": "SkillMastery",
+            "typeValue": "10260",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101270,
+            "type": "SkillMastery",
+            "typeValue": "10270",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101280,
+            "type": "SkillMastery",
+            "typeValue": "10280",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          },
+          {
+            "index": 101290,
+            "type": "SkillMastery",
+            "typeValue": "10290",
+            "valueAfterDefaultSubtraction": 0,
+            "contribution": 0.0
+          }
+        ]
+      }
+    ],
+    "additiveBase": 1132315817.2,
+    "statMultiplier": 488828.01762045454,
+    "masteryMultiplier": 6.30998274984,
+    "withoutMastery": 553507696242161.0,
+    "withMastery": 3492624015191714.5,
+    "predictedToObservedRatio": 3.0336850996339857,
+    "matchStatus": "미일치. 표시값 대입 및 미제공 능력치 0 가정. 실측과 일치하는 원시 입력은 미확인.",
+    "presetEvidence": {
+      "source": "NAS /store 읽기. 사용자 연결 프리셋 확인용. 계정 데이터 변경 없음.",
+      "presetName": "챕터 보스 (2026-12-13)",
+      "attackFlat": 642631,
+      "attackPercent": 26828.6,
+      "mainStat": 113352,
+      "mainStatPercent": 171.6,
+      "equippedRelics": [
+        {
+          "name": "육각 수정 목걸이",
+          "awake": 4
+        },
+        {
+          "name": "순환의 고리",
+          "awake": 1
+        },
+        {
+          "name": "고대의 책",
+          "awake": 1
+        },
+        {
+          "name": "헬레나의 오래된 장갑",
+          "awake": 4
+        }
+      ],
+      "baselineAttackFromDetail": 173051531.466,
+      "baselineAttackStatus": "공격력 상세값의 + × (1 + %) 계산. 화면 반올림 정밀도와 내부 스탯 재구성의 나머지 조건은 미확인."
+    }
+  },
+  "verificationStatus": {
+    "tableWeights": "확인",
+    "nativeEntrypointsAndAccumulator": "확인",
+    "masteryLinkAndGroupRows": "확인",
+    "providedSampleMatch": "미확인. 실측 1151.281조 재현 안 됨.",
+    "runtimeTrace": "실제 게임 프로세스의 내부 StatCalculationInput 캡처·함수 실행은 수행하지 않음."
+  }
+}

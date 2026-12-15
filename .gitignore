@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+docs/now/raw/
+docs/viper/client/
+__pycache__/
+data/accuracy.json
+public/maple/
+docs/combat-stats.md
+data/my-*.json
+dist-share/
+dist-share.zip
+.wrangler/
+.public-tree/

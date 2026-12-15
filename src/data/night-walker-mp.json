@@ -1,0 +1,4448 @@
+{
+  "version": {
+    "client": "1.19.0",
+    "table": 133,
+    "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f"
+  },
+  "scope": "NightWalker 13 / Campaign boss, dummy",
+  "ratioUnit": 1000,
+  "cost": {
+    "levelFactorColumn": 20,
+    "factorByEffectiveLevel": [
+      null,
+      1000,
+      1010,
+      1020,
+      1030,
+      1040,
+      1050,
+      1060,
+      1070,
+      1080,
+      1090,
+      1100,
+      1110,
+      1120,
+      1130,
+      1140,
+      1150,
+      1160,
+      1170,
+      1180,
+      1190,
+      1200,
+      1211,
+      1222,
+      1233,
+      1244,
+      1255,
+      1266,
+      1277,
+      1288,
+      1299,
+      1310,
+      1321,
+      1332,
+      1343,
+      1354,
+      1365,
+      1376,
+      1387,
+      1398,
+      1410,
+      1422,
+      1434,
+      1446,
+      1458,
+      1470,
+      1482,
+      1494,
+      1506,
+      1518,
+      1530,
+      1542,
+      1554,
+      1566,
+      1578,
+      1590,
+      1602,
+      1615,
+      1628,
+      1641,
+      1654,
+      1667,
+      1680,
+      1693,
+      1706,
+      1719,
+      1732,
+      1745,
+      1758,
+      1771,
+      1784,
+      1797,
+      1811,
+      1825,
+      1839,
+      1853,
+      1867,
+      1881,
+      1895,
+      1909,
+      1923,
+      1937,
+      1951,
+      1965,
+      1979,
+      1993,
+      2007,
+      2022,
+      2037,
+      2052,
+      2067,
+      2082,
+      2097,
+      2112,
+      2127,
+      2142,
+      2157,
+      2172,
+      2187,
+      2202,
+      2218,
+      2234,
+      2250,
+      2266,
+      2282,
+      2298,
+      2314,
+      2330,
+      2346,
+      2362,
+      2378,
+      2394,
+      2410,
+      2427,
+      2444,
+      2461,
+      2478,
+      2495,
+      2512,
+      2529,
+      2546,
+      2563,
+      2580,
+      2597,
+      2615,
+      2633,
+      2651,
+      2669,
+      2687,
+      2705,
+      2723,
+      2741,
+      2759,
+      2777,
+      2795,
+      2813,
+      2832,
+      2851,
+      2870,
+      2889,
+      2908,
+      2927,
+      2946,
+      2965,
+      2984,
+      3003,
+      3023,
+      3043,
+      3063,
+      3083,
+      3103,
+      3123,
+      3143,
+      3163,
+      3183,
+      3203,
+      3224,
+      3245,
+      3266,
+      3287,
+      3308,
+      3329,
+      3350,
+      3371,
+      3392,
+      3413,
+      3435,
+      3457,
+      3479,
+      3501,
+      3523,
+      3545,
+      3567,
+      3589,
+      3611,
+      3634,
+      3657,
+      3680,
+      3703,
+      3726,
+      3749,
+      3772,
+      3795,
+      3818,
+      3842,
+      3866,
+      3890,
+      3914,
+      3938,
+      3962,
+      3986,
+      4010,
+      4035,
+      4060,
+      4085,
+      4110,
+      4135,
+      4160,
+      4185,
+      4210,
+      4236,
+      4262,
+      4288,
+      4314,
+      4340,
+      4366,
+      4392,
+      4418,
+      4445,
+      4472,
+      4499,
+      4526,
+      4553,
+      4580,
+      4607,
+      4635,
+      4663,
+      4691,
+      4719,
+      4747,
+      4775,
+      4803,
+      4832,
+      4861,
+      4890,
+      4919,
+      4948,
+      4977,
+      5006,
+      5036,
+      5066,
+      5096,
+      5126,
+      5156,
+      5186,
+      5216,
+      5247,
+      5278,
+      5309,
+      5340,
+      5371,
+      5402,
+      5434,
+      5466,
+      5498,
+      5530,
+      5562,
+      5594,
+      5626,
+      5659,
+      5692,
+      5725,
+      5758,
+      5791,
+      5824,
+      5858,
+      5892,
+      5926,
+      5960,
+      5994,
+      6028,
+      6063,
+      6098,
+      6133,
+      6168,
+      6203,
+      6239,
+      6275,
+      6311,
+      6347,
+      6383,
+      6419,
+      6456,
+      6493,
+      6530,
+      6567,
+      6604,
+      6642,
+      6680,
+      6718,
+      6756,
+      6794,
+      6832,
+      6871,
+      6910,
+      6949,
+      6988,
+      7027,
+      7067,
+      7107,
+      7147,
+      7187,
+      7227,
+      7268,
+      7309,
+      7350,
+      7391,
+      7432,
+      7474,
+      7516,
+      7558,
+      7600,
+      7643,
+      7686,
+      7729,
+      7772,
+      7815,
+      7859,
+      7903,
+      7947,
+      7991,
+      8035,
+      8080,
+      8125,
+      8170,
+      8215,
+      8261,
+      8307,
+      8353,
+      8399,
+      8446,
+      8493,
+      8540,
+      8587,
+      8634,
+      8682,
+      8730,
+      8778,
+      8826,
+      8875,
+      8924,
+      8973,
+      9022,
+      9072,
+      9122,
+      9172,
+      9222,
+      9273,
+      9324,
+      9375,
+      9426,
+      9478,
+      9530,
+      9582,
+      9634,
+      9687,
+      9740,
+      9793,
+      9846,
+      9900,
+      9954,
+      10008,
+      10063,
+      10118,
+      10173,
+      10228,
+      10284,
+      10340,
+      10396,
+      10452,
+      10509,
+      10566,
+      10623,
+      10681,
+      10739,
+      10797,
+      10856,
+      10915,
+      10974,
+      11033,
+      11093,
+      11153,
+      11213,
+      11274,
+      11335,
+      11396,
+      11457,
+      11519,
+      11581,
+      11643,
+      11706,
+      11769,
+      11832,
+      11896,
+      11960,
+      12024,
+      12089,
+      12154,
+      12219,
+      12285,
+      12351,
+      12417,
+      12484,
+      12551,
+      12618,
+      12686,
+      12754,
+      12822,
+      12891,
+      12960,
+      13029,
+      13099,
+      13169,
+      13239,
+      13310,
+      13381,
+      13452,
+      13524,
+      13596,
+      13668,
+      13741,
+      13814,
+      13888,
+      13962,
+      14036,
+      14111,
+      14186,
+      14261,
+      14337,
+      14413,
+      14490,
+      14567,
+      14644,
+      14722,
+      14800,
+      14879,
+      14958,
+      15037,
+      15117,
+      15197,
+      15278,
+      15359,
+      15440,
+      15522,
+      15604,
+      15687,
+      15770,
+      15853,
+      15937,
+      16021,
+      16106,
+      16191,
+      16276,
+      16362,
+      16448,
+      16535,
+      16622,
+      16710,
+      16798,
+      16887,
+      16976,
+      17065,
+      17155,
+      17245,
+      17336,
+      17427,
+      17519,
+      17611,
+      17704,
+      17797,
+      17891,
+      17985,
+      18079,
+      18174,
+      18269,
+      18365,
+      18461,
+      18558,
+      18655,
+      18753,
+      18851,
+      18950,
+      19049,
+      19149,
+      19249,
+      19350,
+      19451,
+      19553,
+      19655,
+      19758,
+      19861,
+      19965,
+      20069,
+      20174,
+      20279,
+      20385,
+      20491,
+      20598,
+      20706,
+      20814,
+      20923,
+      21032,
+      21142,
+      21252,
+      21363,
+      21474,
+      21586,
+      21698,
+      21811,
+      21925,
+      22039,
+      22154,
+      22269,
+      22385,
+      22501,
+      22618,
+      22736,
+      22854,
+      22973,
+      23092,
+      23212,
+      23333,
+      23454,
+      23576,
+      23698,
+      23821,
+      23945,
+      24069,
+      24194,
+      24319,
+      24445,
+      24572,
+      24699,
+      24827,
+      24956,
+      25085,
+      25215,
+      25346,
+      25477,
+      25609,
+      25742,
+      25875,
+      26009,
+      26144,
+      26279,
+      26415,
+      26552,
+      26689,
+      26827,
+      26966,
+      27105,
+      27245,
+      27386,
+      27527,
+      27669,
+      27812,
+      27956,
+      28100,
+      28245,
+      28391,
+      28537,
+      28684,
+      28832,
+      28981,
+      29130,
+      29280,
+      29431,
+      29583,
+      29735,
+      29888,
+      30042,
+      30197,
+      30353,
+      30509,
+      30666,
+      30824,
+      30983,
+      31142,
+      31302,
+      31463,
+      31625,
+      31788,
+      31951,
+      32115,
+      32280,
+      32446,
+      32613,
+      32781,
+      32949,
+      33118,
+      33288,
+      33459,
+      33631,
+      33804,
+      33978,
+      34152,
+      34327,
+      34503,
+      34680,
+      34858,
+      35037,
+      35217,
+      35398,
+      35580,
+      35762,
+      35945,
+      36129,
+      36314,
+      36500,
+      36687,
+      36875,
+      37064,
+      37254,
+      37445,
+      37637,
+      37830,
+      38024,
+      38219,
+      38415,
+      38612,
+      38810,
+      39009,
+      39209,
+      39410,
+      39612,
+      39815,
+      40019,
+      40224,
+      40430,
+      40637,
+      40845,
+      41054,
+      41264,
+      41475,
+      41687,
+      41900,
+      42114,
+      42329,
+      42545,
+      42762,
+      42980,
+      43199,
+      43420,
+      43642,
+      43865,
+      44089,
+      44314,
+      44540,
+      44767,
+      44995,
+      45224,
+      45455,
+      45687,
+      45920,
+      46154,
+      46389,
+      46625,
+      46863,
+      47102,
+      47342,
+      47583,
+      47825,
+      48069,
+      48314,
+      48560,
+      48807,
+      49056,
+      49306,
+      49557,
+      49809,
+      50063,
+      50318,
+      50574,
+      50831,
+      51090,
+      51350,
+      51611,
+      51874,
+      52138,
+      52403,
+      52670,
+      52938,
+      53207,
+      53478,
+      53750,
+      54023,
+      54298,
+      54574,
+      54851,
+      55130,
+      55410,
+      55692,
+      55975,
+      56259,
+      56545,
+      56832,
+      57121,
+      57411,
+      57703,
+      57996,
+      58290,
+      58586,
+      58883,
+      59182,
+      59482,
+      59784,
+      60087,
+      60392,
+      60698,
+      61006,
+      61316,
+      61627,
+      61940,
+      62254,
+      62570,
+      62887,
+      63206,
+      63527,
+      63849,
+      64173,
+      64498,
+      64825,
+      65154,
+      65484,
+      65816,
+      66150,
+      66485,
+      66822,
+      67161,
+      67501,
+      67843,
+      68187,
+      68532,
+      68879,
+      69228,
+      69579,
+      69931,
+      70285,
+      70641,
+      70999,
+      71359,
+      71720,
+      72083,
+      72448,
+      72815,
+      73184,
+      73554,
+      73926,
+      74300,
+      74676,
+      75054,
+      75434,
+      75816,
+      76200,
+      76586,
+      76973,
+      77362,
+      77753,
+      78146,
+      78541,
+      78938,
+      79337,
+      79738,
+      80141,
+      80546,
+      80953,
+      81362,
+      81773,
+      82186,
+      82601,
+      83019,
+      83439,
+      83861,
+      84285,
+      84711,
+      85139,
+      85569,
+      86001,
+      86436,
+      86873,
+      87312,
+      87753,
+      88196,
+      88641,
+      89089,
+      89539,
+      89991,
+      90445,
+      90902,
+      91361,
+      91822,
+      92286,
+      92752,
+      93220,
+      93691,
+      94164,
+      94639,
+      95117,
+      95597,
+      96080,
+      96565,
+      97052,
+      97542,
+      98034,
+      98529,
+      99026,
+      99526,
+      100028,
+      100533,
+      101040,
+      101550,
+      102062,
+      102577,
+      103094,
+      103614,
+      104137,
+      104662,
+      105190,
+      105720,
+      106253,
+      106789,
+      107327,
+      107868,
+      108412,
+      108959,
+      109508,
+      110060,
+      110615,
+      111173,
+      111733,
+      112296,
+      112862,
+      113431,
+      114003,
+      114578,
+      115155,
+      115735,
+      116318,
+      116904,
+      117493,
+      118085,
+      118680,
+      119278,
+      119879,
+      120483,
+      121090,
+      121700,
+      122313,
+      122929,
+      123548,
+      124170,
+      124795,
+      125423,
+      126055,
+      126690,
+      127328,
+      127969,
+      128613,
+      129261,
+      129912,
+      130566,
+      131223,
+      131884,
+      132548,
+      133215,
+      133886,
+      134560,
+      135237,
+      135918,
+      136602,
+      137290,
+      137981,
+      138675,
+      139373,
+      140074,
+      140779,
+      141487,
+      142199,
+      142915,
+      143634,
+      144357,
+      145083,
+      145813,
+      146547,
+      147284,
+      148025,
+      148770,
+      149518,
+      150270,
+      151026,
+      151786,
+      152549,
+      153316,
+      154087,
+      154862,
+      155641,
+      156424,
+      157211,
+      158002,
+      158797,
+      159596,
+      160398,
+      161205,
+      162016,
+      162831,
+      163650,
+      164473,
+      165300,
+      166131,
+      166966,
+      167805,
+      168649,
+      169497,
+      170349,
+      171205,
+      172066,
+      172931,
+      173800,
+      174674,
+      175552,
+      176434,
+      177321,
+      178212,
+      179108,
+      180008,
+      180913,
+      181822,
+      182736,
+      183654,
+      184577,
+      185504,
+      186436,
+      187373,
+      188314,
+      189260,
+      190211,
+      191167,
+      192127,
+      193092,
+      194062,
+      195037,
+      196017,
+      197002,
+      197992,
+      198986,
+      199985,
+      200989,
+      201998,
+      203013,
+      204033,
+      205058,
+      206088,
+      207123,
+      208163,
+      209208,
+      210259,
+      211315,
+      212376,
+      213442,
+      214514,
+      215591,
+      216673,
+      217761,
+      218854,
+      219953,
+      221057,
+      222167,
+      223282,
+      224403,
+      225530,
+      226662,
+      227800,
+      228944,
+      230093,
+      231248,
+      232409,
+      233576,
+      234748,
+      235926,
+      237110,
+      238300,
+      239496,
+      240698,
+      241906,
+      243120,
+      244340,
+      245566,
+      246798,
+      248037,
+      249282,
+      250533,
+      251790,
+      253053,
+      254323,
+      255599,
+      256882,
+      258171,
+      259466,
+      260768,
+      262076,
+      263391,
+      264712,
+      266040,
+      267375,
+      268716,
+      270064,
+      271419,
+      272781,
+      274149,
+      275524,
+      276906
+    ],
+    "effectiveLevel": "GetSkillLevel + GetAdditionalSkillLevel",
+    "formula": [
+      "x = disableSkillLevel ? mpBase : mpBase + trunc(mpBase * (factorByEffectiveLevel[L] - 1000) / 1000)",
+      "x = overrideMp ?? x",
+      "x = trunc(x * (1000 + skillMpRatio) / 1000) + skillMpFlat",
+      "cost = max(0, trunc(x * (1000 + trunc(MpConsumeRatio)) / 1000) + trunc(MpConsumeValue))"
+    ],
+    "examplesBeforeModifiers": true,
+    "outsideCurve": "미확인",
+    "modifiers": [],
+    "masteryMpModifiers": []
+  },
+  "skills": {
+    "9999": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": null,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "9001": {
+      "name": "엘리멘탈 하모니",
+      "mpBase": 80,
+      "mpFieldPresent": true,
+      "disableSkillLevel": true,
+      "levelSourceSkillId": 9001,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 80,
+        "60": 80,
+        "120": 80,
+        "162": 80,
+        "163": 80
+      }
+    },
+    "10002": {
+      "name": "일반 기본 공격",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 10002,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130010": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130010,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130015": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130015,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130020": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130025": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130025,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130030": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130035": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130035,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130040": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130045": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130045,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130050": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130055": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130055,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130060": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130060,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130065": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130065,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130070": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130070,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130075": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130075,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130080": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130080,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130085": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130085,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130090": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130090,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130095": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130095,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130100": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130100,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130105": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130105,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130110": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130110,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130115": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130115,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130120": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130120,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130125": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130125,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130130": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130130,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130135": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130140": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130140,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130145": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130145,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130150": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130150,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130155": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130155,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130160": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130160,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130165": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130165,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130170": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130170,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130175": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130175,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130180": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130180,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130185": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130185,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130190": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130190,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130195": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130195,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130200": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130200,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130205": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130205,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130210": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130210,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130215": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130215,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130220": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130220,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130225": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130225,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130230": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130230,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130235": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130235,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130240": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130240,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130245": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130245,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130250": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130250,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130255": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130255,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130260": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130260,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130265": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130265,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130270": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130270,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130275": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130275,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130280": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130280,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130285": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130285,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130290": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130290,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "130295": {
+      "name": null,
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 130295,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131010": {
+      "name": "럭키 세븐",
+      "mpBase": 15,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {
+        "1": 15,
+        "60": 24,
+        "120": 38,
+        "162": 50,
+        "163": 50
+      }
+    },
+    "131011": {
+      "name": "럭키 세븐 연계 131011",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {}
+    },
+    "131020": {
+      "name": "쉐도우 점프",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": true,
+      "levelSourceSkillId": 131020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131030": {
+      "name": "엘리멘트 : 다크니스",
+      "mpBase": 10,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 10,
+        "60": 16,
+        "120": 25,
+        "162": 33,
+        "163": 33
+      }
+    },
+    "131031": {
+      "name": "엘리멘트 : 다크니스 연계 131031",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131032": {
+      "name": "다크니스 어뎁팅 연계 131032",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131033": {
+      "name": "다크니스 어뎁팅 II 연계 131033",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133060,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131040": {
+      "name": "쉐도우 배트",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131041": {
+      "name": "쉐도우 배트 연계 131041",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 131040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131042": {
+      "name": "배트 커뮤니온 연계 131042",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "131043": {
+      "name": "배트 커뮤니온 II 연계 131043",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132010": {
+      "name": "트리플 스로우",
+      "mpBase": 25,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {
+        "1": 25,
+        "60": 41,
+        "120": 63,
+        "162": 83,
+        "163": 84
+      }
+    },
+    "132011": {
+      "name": "트리플 스로우 연계 132011",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {}
+    },
+    "132020": {
+      "name": "스타더스트",
+      "mpBase": 50,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 50,
+        "60": 82,
+        "120": 127,
+        "162": 167,
+        "163": 168
+      }
+    },
+    "132021": {
+      "name": "스타더스트 연계 132021",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132030": {
+      "name": "배트 커뮤니온",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132040": {
+      "name": "스로잉 액셀레이션",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132050": {
+      "name": "다크니스 어뎁팅",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132060": {
+      "name": "스로잉 마스터리",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132060,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132070": {
+      "name": "크리티컬 스로우",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132070,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "132080": {
+      "name": "피지컬 트레이닝",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 132080,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "133010": {
+      "name": "쿼드러플 스로우",
+      "mpBase": 50,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {
+        "1": 50,
+        "60": 82,
+        "120": 127,
+        "162": 167,
+        "163": 168
+      }
+    },
+    "133011": {
+      "name": "쿼드러플 스로우 연계 133011",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {}
+    },
+    "133020": {
+      "name": "쉐도우 서번트",
+      "mpBase": 70,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 70,
+        "60": 115,
+        "120": 178,
+        "162": 234,
+        "163": 235
+      }
+    },
+    "133030": {
+      "name": "다크니스 어센션",
+      "mpBase": 55,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 55,
+        "60": 90,
+        "120": 140,
+        "162": 184,
+        "163": 185
+      }
+    },
+    "133040": {
+      "name": "쉐도우 모멘텀",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "133050": {
+      "name": "배트 커뮤니온 II",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "133060": {
+      "name": "다크니스 어뎁팅 II",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133060,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "133070": {
+      "name": "스피릿 스로잉",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133070,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "133080": {
+      "name": "래디컬 다크니스",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 133080,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134010": {
+      "name": "퀸터플 스로우",
+      "mpBase": 130,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {
+        "1": 130,
+        "60": 215,
+        "120": 330,
+        "162": 435,
+        "163": 438
+      }
+    },
+    "134011": {
+      "name": "퀸터플 스로우 연계 134011",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134010,
+      "replaceBaseAttack": true,
+      "costByEffectiveLevel": {}
+    },
+    "134020": {
+      "name": "다크니스 오멘",
+      "mpBase": 150,
+      "mpFieldPresent": true,
+      "disableSkillLevel": true,
+      "levelSourceSkillId": 134020,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 150,
+        "60": 150,
+        "120": 150,
+        "162": 150,
+        "163": 150
+      }
+    },
+    "134021": {
+      "name": "다크니스 오멘 연계 134021",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134021,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134030": {
+      "name": "다크니스 이베이젼",
+      "mpBase": 145,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 145,
+        "60": 239,
+        "120": 369,
+        "162": 485,
+        "163": 488
+      }
+    },
+    "134031": {
+      "name": "다크니스 이베이젼 연계 134031",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134031,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134032": {
+      "name": "다크니스 이베이젼 연계 134032",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134030,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134040": {
+      "name": "쉐도우 스티치",
+      "mpBase": 135,
+      "mpFieldPresent": true,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134040,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {
+        "1": 135,
+        "60": 223,
+        "120": 343,
+        "162": 452,
+        "163": 455
+      }
+    },
+    "134050": {
+      "name": "배트 커뮤니온 III",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134050,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134060": {
+      "name": "다크니스 어뎁팅 III",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134060,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134070": {
+      "name": "스로잉 엑스퍼트",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134070,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134080": {
+      "name": "사이펀 바이탈리티",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134080,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134081": {
+      "name": "사이펀 바이탈리티 연계 134081",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134080,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134090": {
+      "name": "다크니스 블레싱",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134090,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    },
+    "134100": {
+      "name": "시그너스 나이츠",
+      "mpBase": 0,
+      "mpFieldPresent": false,
+      "disableSkillLevel": false,
+      "levelSourceSkillId": 134100,
+      "replaceBaseAttack": false,
+      "costByEffectiveLevel": {}
+    }
+  },
+  "insufficientMp": {
+    "canPay": "currentMp >= cost",
+    "replacementPresentNoUsableCandidate": "skip basic attack this update",
+    "auto": "skip unavailable candidate",
+    "manualQueue": "미확인"
+  },
+  "maxMp": {
+    "base": 500,
+    "formula": "(500 + flat) * (1000 + MaxMpR) / 1000 * (1000 + skillRatio) / 1000 + skillFlat",
+    "directHeroLevelTerm": "미확인",
+    "rounding": "미확인"
+  },
+  "regen": {
+    "periodMs": 200,
+    "baseMpRegen": 5,
+    "baseMpRegenRatio": 0,
+    "baseMpRecoverPower": 0,
+    "perTick": "max(0, (MpRegen + MaxMp * MpRegenRatio / 1000) * (1000 + MpRecoverPower) / 1000) / 5",
+    "cap": "MaxMp"
+  },
+  "recovery": {
+    "ratioFormula": "MaxMp * effectiveValueRaw / 1000 * (1000 + MpRecoverPower) / 1000",
+    "friendPriority": "미확인",
+    "effects": []
+  },
+  "potions": {
+    "potionIndex": 2,
+    "initialThresholdRaw": 800,
+    "autoCondition": "min(1000, trunc(currentMp * 1000 / MaxMp)) < thresholdRaw",
+    "cooldownMs": "trunc(coolTimeMs * (1000 - trunc(MpPotionCoolTimeReduceRatio)) / 1000)",
+    "recovery": "(flat + MaxMp * maxMpRatioRaw / 1000) * mpPotionRatioRaw / 1000 * (1000 + MpPotionPower) / 1000 * (1000 + MpRecoverPower) / 1000",
+    "chapterBossUse": true,
+    "explicitCountLimitFound": false,
+    "serverLimit": "미확인",
+    "stages": {
+      "1-4": {
+        "battleDefine": "MapleIsland_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 30000
+      },
+      "2-8": {
+        "battleDefine": "Henesys",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 25000
+      },
+      "3-10": {
+        "battleDefine": "Ellinia",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 40000
+      },
+      "4-10": {
+        "battleDefine": "Perion",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 55000
+      },
+      "5-10": {
+        "battleDefine": "Kerning_3",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "6-10": {
+        "battleDefine": "FlorinaBeach",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "7-10": {
+        "battleDefine": "AntCave",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "8-10": {
+        "battleDefine": "Perion_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "9-10": {
+        "battleDefine": "AntCave",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "10-10": {
+        "battleDefine": "Orbis",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "11-10": {
+        "battleDefine": "Orbis_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "12-10": {
+        "battleDefine": "Elnas",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "13-10": {
+        "battleDefine": "Elnas_3",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "14-10": {
+        "battleDefine": "AquaRoad",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "15-10": {
+        "battleDefine": "Ludibrium",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "16-10": {
+        "battleDefine": "Ludibrium_3",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "17-10": {
+        "battleDefine": "LudibriumB23_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "18-10": {
+        "battleDefine": "OmegaCenter_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "19-10": {
+        "battleDefine": "AquaDeep",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "20-10": {
+        "battleDefine": "DownVillage",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "21-10": {
+        "battleDefine": "DownVillage",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "22-10": {
+        "battleDefine": "Arriant_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "23-10": {
+        "battleDefine": "Magatia_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "24-10": {
+        "battleDefine": "Magatia_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "25-10": {
+        "battleDefine": "Minarforest",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "26-10": {
+        "battleDefine": "Minar_DragonNest",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "27-10": {
+        "battleDefine": "MuLungforest_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "28-10": {
+        "battleDefine": "Backcho_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "29-15": {
+        "battleDefine": "MuLungforest_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "30-15": {
+        "battleDefine": "GoldTemple_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "31-15": {
+        "battleDefine": "GoldTemple_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "32-15": {
+        "battleDefine": "Timetemple_1",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "33-15": {
+        "battleDefine": "Timetemple_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "34-15": {
+        "battleDefine": "Timetemple_3",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "35-15": {
+        "battleDefine": "CrimsonwoodCastle",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "36-15": {
+        "battleDefine": "CrimsonwoodCastle",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "37-15": {
+        "battleDefine": "KerningTower_Boss",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "38-15": {
+        "battleDefine": "KerningTower_Boss",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "39-20": {
+        "battleDefine": "TheRaiders",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "40-20": {
+        "battleDefine": "TheLivingMountain",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "41-20": {
+        "battleDefine": "TheColossalHeart",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "42-20": {
+        "battleDefine": "Ereb_2",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "43-20": {
+        "battleDefine": "Rien",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "44-20": {
+        "battleDefine": "RienaStrait",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "45-20": {
+        "battleDefine": "GoldBeach_Normal",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "46-20": {
+        "battleDefine": "GoldBeach_Deep",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "47-20": {
+        "battleDefine": "GoldBeach_Wave",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "48-20": {
+        "battleDefine": "DestructionHenesis_Forest",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "49-20": {
+        "battleDefine": "DestructionHenesis_Park",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      },
+      "50-20": {
+        "battleDefine": "DarkEreb",
+        "mpPotionRatioRaw": 1000,
+        "timeLimitMs": 70000
+      }
+    },
+    "levels": [
+      {
+        "level": 1,
+        "step": 0,
+        "flat": 250,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 1,
+        "flat": 255,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 2,
+        "flat": 260,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 3,
+        "flat": 265,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 4,
+        "flat": 270,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 5,
+        "flat": 275,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 6,
+        "flat": 280,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 7,
+        "flat": 285,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 8,
+        "flat": 290,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 1,
+        "step": 9,
+        "flat": 295,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 0,
+        "flat": 325,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 1,
+        "flat": 335,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 2,
+        "flat": 345,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 3,
+        "flat": 355,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 4,
+        "flat": 365,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 5,
+        "flat": 375,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 6,
+        "flat": 385,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 7,
+        "flat": 395,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 8,
+        "flat": 405,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 2,
+        "step": 9,
+        "flat": 415,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 0,
+        "flat": 457,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 1,
+        "flat": 472,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 2,
+        "flat": 487,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 3,
+        "flat": 502,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 4,
+        "flat": 517,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 5,
+        "flat": 532,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 6,
+        "flat": 547,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 7,
+        "flat": 562,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 8,
+        "flat": 577,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 3,
+        "step": 9,
+        "flat": 592,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 0,
+        "flat": 651,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 1,
+        "flat": 671,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 2,
+        "flat": 691,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 3,
+        "flat": 711,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 4,
+        "flat": 731,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 5,
+        "flat": 751,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 6,
+        "flat": 771,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 7,
+        "flat": 791,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 8,
+        "flat": 811,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 4,
+        "step": 9,
+        "flat": 831,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 0,
+        "flat": 914,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 1,
+        "flat": 939,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 2,
+        "flat": 964,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 3,
+        "flat": 989,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 4,
+        "flat": 1014,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 5,
+        "flat": 1039,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 6,
+        "flat": 1064,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 7,
+        "flat": 1089,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 8,
+        "flat": 1114,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 5,
+        "step": 9,
+        "flat": 1139,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 0,
+        "flat": 1253,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 1,
+        "flat": 1283,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 2,
+        "flat": 1313,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 3,
+        "flat": 1343,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 4,
+        "flat": 1373,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 5,
+        "flat": 1403,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 6,
+        "flat": 1433,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 7,
+        "flat": 1463,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 8,
+        "flat": 1493,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 6,
+        "step": 9,
+        "flat": 1523,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 0,
+        "flat": 1675,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 1,
+        "flat": 1710,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 2,
+        "flat": 1745,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 3,
+        "flat": 1780,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 4,
+        "flat": 1815,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 5,
+        "flat": 1850,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 6,
+        "flat": 1885,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 7,
+        "flat": 1920,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 8,
+        "flat": 1955,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 7,
+        "step": 9,
+        "flat": 1990,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 0,
+        "flat": 2189,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 1,
+        "flat": 2229,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 2,
+        "flat": 2269,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 3,
+        "flat": 2309,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 4,
+        "flat": 2349,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 5,
+        "flat": 2389,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 6,
+        "flat": 2429,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 7,
+        "flat": 2469,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 8,
+        "flat": 2509,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 8,
+        "step": 9,
+        "flat": 2549,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 0,
+        "flat": 2804,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 1,
+        "flat": 2849,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 2,
+        "flat": 2894,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 3,
+        "flat": 2939,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 4,
+        "flat": 2984,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 5,
+        "flat": 3029,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 6,
+        "flat": 3074,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 7,
+        "flat": 3119,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 8,
+        "flat": 3164,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 9,
+        "step": 9,
+        "flat": 3209,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 0,
+        "flat": 3530,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 1,
+        "flat": 3580,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 2,
+        "flat": 3630,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 3,
+        "flat": 3680,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 4,
+        "flat": 3730,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 5,
+        "flat": 3780,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 6,
+        "flat": 3830,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 7,
+        "flat": 3880,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 8,
+        "flat": 3930,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 10,
+        "step": 9,
+        "flat": 3980,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 0,
+        "flat": 4378,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 1,
+        "flat": 4433,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 2,
+        "flat": 4488,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 3,
+        "flat": 4543,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 4,
+        "flat": 4598,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 5,
+        "flat": 4653,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 6,
+        "flat": 4708,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 7,
+        "flat": 4763,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 8,
+        "flat": 4818,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 11,
+        "step": 9,
+        "flat": 4873,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 0,
+        "flat": 5360,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 1,
+        "flat": 5420,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 2,
+        "flat": 5480,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 3,
+        "flat": 5540,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 4,
+        "flat": 5600,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 5,
+        "flat": 5660,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 6,
+        "flat": 5720,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 7,
+        "flat": 5780,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 8,
+        "flat": 5840,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 12,
+        "step": 9,
+        "flat": 5900,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 0,
+        "flat": 6490,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 1,
+        "flat": 6555,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 2,
+        "flat": 6620,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 3,
+        "flat": 6685,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 4,
+        "flat": 6750,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 5,
+        "flat": 6815,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 6,
+        "flat": 6880,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 7,
+        "flat": 6945,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 8,
+        "flat": 7010,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 13,
+        "step": 9,
+        "flat": 7075,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 0,
+        "flat": 7783,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 1,
+        "flat": 7853,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 2,
+        "flat": 7923,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 3,
+        "flat": 7993,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 4,
+        "flat": 8063,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 5,
+        "flat": 8133,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 6,
+        "flat": 8203,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 7,
+        "flat": 8273,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 8,
+        "flat": 8343,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 14,
+        "step": 9,
+        "flat": 8413,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 0,
+        "flat": 9254,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 1,
+        "flat": 9329,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 2,
+        "flat": 9404,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 3,
+        "flat": 9479,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 4,
+        "flat": 9554,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 5,
+        "flat": 9629,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 6,
+        "flat": 9704,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 7,
+        "flat": 9779,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 8,
+        "flat": 9854,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 15,
+        "step": 9,
+        "flat": 9929,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 0,
+        "flat": 10922,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 1,
+        "flat": 11162,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 2,
+        "flat": 11402,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 3,
+        "flat": 11642,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 4,
+        "flat": 11882,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 5,
+        "flat": 12122,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 6,
+        "flat": 12362,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 7,
+        "flat": 12602,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 8,
+        "flat": 12842,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 16,
+        "step": 9,
+        "flat": 13082,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 0,
+        "flat": 14390,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 1,
+        "flat": 14645,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 2,
+        "flat": 14900,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 3,
+        "flat": 15155,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 4,
+        "flat": 15410,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 5,
+        "flat": 15665,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 6,
+        "flat": 15920,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 7,
+        "flat": 16175,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 8,
+        "flat": 16430,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 17,
+        "step": 9,
+        "flat": 16685,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 0,
+        "flat": 18354,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 1,
+        "flat": 18624,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 2,
+        "flat": 18894,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 3,
+        "flat": 19164,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 4,
+        "flat": 19434,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 5,
+        "flat": 19704,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 6,
+        "flat": 19974,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 7,
+        "flat": 20244,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 8,
+        "flat": 20514,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 18,
+        "step": 9,
+        "flat": 20784,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 0,
+        "flat": 22862,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 1,
+        "flat": 23147,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 2,
+        "flat": 23432,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 3,
+        "flat": 23717,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 4,
+        "flat": 24002,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 5,
+        "flat": 24287,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 6,
+        "flat": 24572,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 7,
+        "flat": 24857,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 8,
+        "flat": 25142,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 19,
+        "step": 9,
+        "flat": 25427,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 0,
+        "flat": 27970,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 1,
+        "flat": 28270,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 2,
+        "flat": 28570,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 3,
+        "flat": 28870,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 4,
+        "flat": 29170,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 5,
+        "flat": 29470,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 6,
+        "flat": 29770,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 7,
+        "flat": 30070,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 8,
+        "flat": 30370,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 20,
+        "step": 9,
+        "flat": 30670,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 0,
+        "flat": 33737,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 1,
+        "flat": 34052,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 2,
+        "flat": 34367,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 3,
+        "flat": 34682,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 4,
+        "flat": 34997,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 5,
+        "flat": 35312,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 6,
+        "flat": 35627,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 7,
+        "flat": 35942,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 8,
+        "flat": 36257,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 21,
+        "step": 9,
+        "flat": 36572,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 0,
+        "flat": 40229,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 1,
+        "flat": 40559,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 2,
+        "flat": 40889,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 3,
+        "flat": 41219,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 4,
+        "flat": 41549,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 5,
+        "flat": 41879,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 6,
+        "flat": 42209,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 7,
+        "flat": 42539,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 8,
+        "flat": 42869,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 22,
+        "step": 9,
+        "flat": 43199,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 0,
+        "flat": 47519,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 1,
+        "flat": 47864,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 2,
+        "flat": 48209,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 3,
+        "flat": 48554,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 4,
+        "flat": 48899,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 5,
+        "flat": 49244,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 6,
+        "flat": 49589,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 7,
+        "flat": 49934,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 8,
+        "flat": 50279,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 23,
+        "step": 9,
+        "flat": 50624,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 0,
+        "flat": 55686,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 1,
+        "flat": 56046,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 2,
+        "flat": 56406,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 3,
+        "flat": 56766,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 4,
+        "flat": 57126,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 5,
+        "flat": 57486,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 6,
+        "flat": 57846,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 7,
+        "flat": 58206,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 8,
+        "flat": 58566,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 24,
+        "step": 9,
+        "flat": 58926,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 0,
+        "flat": 64819,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 1,
+        "flat": 65194,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 2,
+        "flat": 65569,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 3,
+        "flat": 65944,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 4,
+        "flat": 66319,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 5,
+        "flat": 66694,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 6,
+        "flat": 67069,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 7,
+        "flat": 67444,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 8,
+        "flat": 67819,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 25,
+        "step": 9,
+        "flat": 68194,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 0,
+        "flat": 75013,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 1,
+        "flat": 75403,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 2,
+        "flat": 75793,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 3,
+        "flat": 76183,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 4,
+        "flat": 76573,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 5,
+        "flat": 76963,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 6,
+        "flat": 77353,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 7,
+        "flat": 77743,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 8,
+        "flat": 78133,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 26,
+        "step": 9,
+        "flat": 78523,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 0,
+        "flat": 86375,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 1,
+        "flat": 86780,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 2,
+        "flat": 87185,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 3,
+        "flat": 87590,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 4,
+        "flat": 87995,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 5,
+        "flat": 88400,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 6,
+        "flat": 88805,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 7,
+        "flat": 89210,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 8,
+        "flat": 89615,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 27,
+        "step": 9,
+        "flat": 90020,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 0,
+        "flat": 99022,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 1,
+        "flat": 99442,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 2,
+        "flat": 99862,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 3,
+        "flat": 100282,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 4,
+        "flat": 100702,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 5,
+        "flat": 101122,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 6,
+        "flat": 101542,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 7,
+        "flat": 101962,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 8,
+        "flat": 102382,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 28,
+        "step": 9,
+        "flat": 102802,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 0,
+        "flat": 113082,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 1,
+        "flat": 113517,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 2,
+        "flat": 113952,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 3,
+        "flat": 114387,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 4,
+        "flat": 114822,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 5,
+        "flat": 115257,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 6,
+        "flat": 115692,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 7,
+        "flat": 116127,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 8,
+        "flat": 116562,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 29,
+        "step": 9,
+        "flat": 116997,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 0,
+        "flat": 128697,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 1,
+        "flat": 129147,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 2,
+        "flat": 129597,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 3,
+        "flat": 130047,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 4,
+        "flat": 130497,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 5,
+        "flat": 130947,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 6,
+        "flat": 131397,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 7,
+        "flat": 131847,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 8,
+        "flat": 132297,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      },
+      {
+        "level": 30,
+        "step": 9,
+        "flat": 132747,
+        "maxMpRatioRaw": 0,
+        "coolTimeMs": 12000
+      }
+    ]
+  },
+  "unknowns": [
+    "전투 시작 MP",
+    "동일 시각 회복과 스킬의 처리 순서",
+    "수동 예약의 모든 재시도 조건"
+  ]
+}

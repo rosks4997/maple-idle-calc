@@ -1,0 +1,1723 @@
+{
+ "version": {
+  "client": "1.19.0",
+  "table": 133,
+  "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f"
+ },
+ "rule": {
+  "stat": "BuffDurationRatio",
+  "statId": 87,
+  "unitRaw": 1000,
+  "rawPerPercent": 10,
+  "formula": "trunc(baseDurationMs * (1000 + trunc(targetFinalRaw87)) / 1000)",
+  "fullFormula": "max(0, trunc(max(0, trunc(baseDurationMs * (1000 + operationRatioRaw + buffRaw) / 1000) + operationFlatMs) * (1000 + stateRatioRaw) / 1000) + stateFlatMs)",
+  "buffRaw": "state.Buff === true ? trunc(targetFinalRaw87) : 0",
+  "rounding": "truncate toward zero at raw conversion and each integer ratio multiplication, unit 1ms",
+  "aggregation": "Add active flat raw87 sources. Add raw87 to operation duration ratio before multiplication. Apply state duration ratio separately.",
+  "appliesTo": [
+   "finite operation with StateData.Buff=true",
+   "ModStat",
+   "ModStatR",
+   "State",
+   "GetHotByMaxHpR",
+   "CreateShield",
+   "CreateShieldByMaxHpR",
+   "UsePassiveSkill",
+   "SpawnServant"
+  ],
+  "operationTypesAreObservedExamplesOnly": true,
+  "excludes": [
+   "missing StateData",
+   "StateData.Buff=false",
+   "independent extension of WatchOperationNo followers",
+   "independent extension of condition-only watchers",
+   "permanent passive operations in audited calculator data",
+   "skill DurationTimeMs",
+   "CoolTimeMs",
+   "TickTimeMs",
+   "periodMs",
+   "TriggerTimeMs",
+   "DelayMs",
+   "QueueDelayMs",
+   "ordinary projectile lifetime",
+   "SupporterDurationRatio summon lifetime",
+   "GetDot operations in audited tables"
+  ],
+  "whoseStat": "receiving target creature final stat 87",
+  "companionInheritsPlayerStat87": false,
+  "allowNegative": true,
+  "minimumAfterModifierStageMs": 0,
+  "maxValueInStatTypeTable": null,
+  "durationCachedAfterCalculation": true,
+  "missingBuffFieldOnExistingStateRow": false,
+  "missingStateRowPolicy": "lookup StateTable or supplied override; do not infer from name",
+  "preserveExistingActivationConditions": true,
+  "preserveWatchRelationships": true,
+  "preserveExistingEarlyTermination": true
+ },
+ "dllEvidence": {
+  "OperationInfo.CalculateFinalDurationMs": "0x705A300",
+  "durationBaseRead": "0x705A45B",
+  "operationModifierRead": "0x705A629",
+  "CalcDurationWithStatCall": "0x705A6F1",
+  "IStateModifier.CalcDurationWithStat": "0x7604470",
+  "buffCheck": "0x760449C",
+  "StateData.get_Buff": "0x8010330",
+  "targetStatRead": "0x76044B3",
+  "stat87Constant": "0x76044CE",
+  "finalStatCall": "0x76044D9",
+  "rawTruncate": "0x76044DE",
+  "operationRatioAdd": "0x705A7EC",
+  "operationRatioApply": "0x705A812",
+  "operationFlatApply": "0x705A82E",
+  "stateRatioApply": "0x705A847",
+  "stateFlatApply": "0x705A84C",
+  "ratioMath": "0x7601F50",
+  "durationCache": [
+   "0x704DB07",
+   "0x705664A"
+  ]
+ },
+ "sources": [
+  {
+   "kind": "relic",
+   "id": 303,
+   "name": "무녀의 구슬",
+   "state": "Artifact_3_3",
+   "levelStartsAt": 0,
+   "equipSkillIds": [
+    9030300,
+    9030310,
+    9030320,
+    9030330,
+    9030340,
+    9030350
+   ],
+   "valueRawByLevel": [
+    60,
+    72,
+    84,
+    96,
+    108,
+    120
+   ],
+   "operationType": "ModStat",
+   "targetType": "Myself",
+   "requiresEquipped": true,
+   "durationMs": 99999999,
+   "sticky": true
+  },
+  {
+   "kind": "passive",
+   "id": 44070,
+   "job": "archmage-il",
+   "name": "마스터 매직",
+   "baseRaw": 100,
+   "levelStartsAt": 1,
+   "levelFactorColumn": 22,
+   "valueLevelFactors": [
+    1,
+    22
+   ],
+   "valueRawByLevel": [
+    100,
+    100,
+    100,
+    101,
+    101,
+    101,
+    102,
+    102,
+    102,
+    103,
+    103,
+    103,
+    103,
+    104,
+    104,
+    104,
+    105,
+    105,
+    105,
+    106
+   ],
+   "valueRawByLevelRange": [
+    1,
+    20
+   ],
+   "formula": "trunc(100 * F22(effectiveLevel) / 1000)"
+  },
+  {
+   "kind": "passive",
+   "id": 54070,
+   "job": "archmage-fp",
+   "name": "마스터 매직",
+   "baseRaw": 100,
+   "levelStartsAt": 1,
+   "levelFactorColumn": 22,
+   "valueLevelFactors": [
+    1,
+    22
+   ],
+   "valueRawByLevel": [
+    100,
+    100,
+    100,
+    101,
+    101,
+    101,
+    102,
+    102,
+    102,
+    103,
+    103,
+    103,
+    103,
+    104,
+    104,
+    104,
+    105,
+    105,
+    105,
+    106
+   ],
+   "valueRawByLevelRange": [
+    1,
+    20
+   ],
+   "formula": "trunc(100 * F22(effectiveLevel) / 1000)"
+  },
+  {
+   "kind": "passive",
+   "id": 64070,
+   "job": "bishop",
+   "name": "마스터 매직",
+   "baseRaw": 100,
+   "levelStartsAt": 1,
+   "levelFactorColumn": 22,
+   "valueLevelFactors": [
+    1,
+    22
+   ],
+   "valueRawByLevel": [
+    100,
+    100,
+    100,
+    101,
+    101,
+    101,
+    102,
+    102,
+    102,
+    103,
+    103,
+    103,
+    103,
+    104,
+    104,
+    104,
+    105,
+    105,
+    105,
+    106
+   ],
+   "valueRawByLevelRange": [
+    1,
+    20
+   ],
+   "formula": "trunc(100 * F22(effectiveLevel) / 1000)"
+  },
+  {
+   "kind": "passive",
+   "id": 154050,
+   "job": "flame-wizard",
+   "name": "꺼지지 않는 화염",
+   "baseRaw": 60,
+   "levelStartsAt": 1,
+   "levelFactorColumn": 22,
+   "valueLevelFactors": [
+    1,
+    22
+   ],
+   "valueRawByLevel": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    61,
+    61,
+    61,
+    61,
+    61,
+    61,
+    62,
+    62,
+    62,
+    62,
+    62,
+    63,
+    63,
+    63,
+    63
+   ],
+   "valueRawByLevelRange": [
+    1,
+    20
+   ],
+   "formula": "trunc(60 * F22(effectiveLevel) / 1000)"
+  },
+  {
+   "kind": "gearPotential",
+   "id": "GearAbilityOptionTable:Belt",
+   "name": "벨트 잠재",
+   "gearPartType": "Belt",
+   "valueRawByLevel": [
+    50,
+    80,
+    120,
+    200
+   ],
+   "rawByGradeAndSlot": {
+    "Grade1": [
+     [],
+     [],
+     []
+    ],
+    "Grade2": [
+     [],
+     [],
+     []
+    ],
+    "Grade3": [
+     [
+      50
+     ],
+     [
+      50
+     ],
+     [
+      50
+     ]
+    ],
+    "Grade4": [
+     [
+      80
+     ],
+     [
+      50,
+      80
+     ],
+     [
+      50,
+      80
+     ]
+    ],
+    "Grade5": [
+     [
+      120
+     ],
+     [
+      80,
+      120
+     ],
+     [
+      80,
+      120
+     ]
+    ],
+    "Grade6": [
+     [
+      200
+     ],
+     [
+      120,
+      200
+     ],
+     [
+      120,
+      200
+     ]
+    ]
+   },
+   "optionIdToRaw": {
+    "703001": 50,
+    "703101": 50,
+    "703201": 50,
+    "704001": 80,
+    "704101": 50,
+    "704102": 80,
+    "704201": 50,
+    "704202": 80,
+    "705001": 120,
+    "705101": 80,
+    "705102": 120,
+    "705201": 80,
+    "705202": 120,
+    "706001": 200,
+    "706101": 120,
+    "706102": 200,
+    "706201": 120,
+    "706202": 200
+   }
+  },
+  {
+   "kind": "gearAdditionalPotential",
+   "id": "GearAddAbilityOptionTable:Belt",
+   "name": "벨트 에디셔널",
+   "gearPartType": "Belt",
+   "valueRawByLevel": [
+    50,
+    80,
+    120,
+    200
+   ],
+   "rawByGradeAndSlot": {
+    "Grade1": [
+     [],
+     [],
+     []
+    ],
+    "Grade2": [
+     [],
+     [],
+     []
+    ],
+    "Grade3": [
+     [
+      50
+     ],
+     [
+      50
+     ],
+     [
+      50
+     ]
+    ],
+    "Grade4": [
+     [
+      80
+     ],
+     [
+      50,
+      80
+     ],
+     [
+      50,
+      80
+     ]
+    ],
+    "Grade5": [
+     [
+      120
+     ],
+     [
+      80,
+      120
+     ],
+     [
+      80,
+      120
+     ]
+    ],
+    "Grade6": [
+     [
+      200
+     ],
+     [
+      120,
+      200
+     ],
+     [
+      120,
+      200
+     ]
+    ]
+   },
+   "optionIdToRaw": {
+    "703001": 50,
+    "703101": 50,
+    "703201": 50,
+    "704001": 80,
+    "704101": 50,
+    "704102": 80,
+    "704201": 50,
+    "704202": 80,
+    "705001": 120,
+    "705101": 80,
+    "705102": 120,
+    "705201": 80,
+    "705202": 120,
+    "706001": 200,
+    "706101": 120,
+    "706102": 200,
+    "706201": 120,
+    "706202": 200
+   }
+  },
+  {
+   "kind": "guildMastery",
+   "id": 82,
+   "name": "길드 토벌전 버프 지속시간 증가",
+   "levelStartsAt": 1,
+   "valueRawByLevel": [
+    60,
+    120,
+    200
+   ],
+   "enableDungeonTypes": [
+    "GuildBoss"
+   ],
+   "requiredGuildLevel": 8,
+   "useCurrentLevelOnly": true
+  },
+  {
+   "kind": "encounter",
+   "id": 9720014,
+   "name": "핑크빈 석상 3 사망 효과",
+   "skillIds": [
+    9720014,
+    9729014
+   ],
+   "valueRawByLevel": [
+    500
+   ],
+   "state": "PinkBean_Statue3_OnDieBuff",
+   "parentState": "PinkBean_Statue_OnDieBuff",
+   "parentBaseDurationMs": 80000,
+   "watchOperationNo": 1,
+   "targetType": "Parent",
+   "temporary": true,
+   "includeInDefaultPanel": false
+  }
+ ],
+ "levelFactors": {
+  "22": {
+   "source": "SkillLevelFactorTable.Factor[22]",
+   "verifiedLevelRange": [
+    1,
+    1000
+   ],
+   "formula": "level === 1 ? 1000 : 1000 + 3 * level"
+  }
+ },
+ "projectileExceptions": [
+  {
+   "job": "captain",
+   "masterySkillId": 120215,
+   "operationType": "ModSkillProjectileR",
+   "projectileIds": [
+    122031,
+    123041
+   ],
+   "property": "DurationTimeMs",
+   "baseDurationMs": 20000,
+   "expression": "$CreatureFinalStat(UsedCreature;BuffDurationRatio)",
+   "recalculateEveryMs": 200,
+   "durationAtRaw60": 21200,
+   "durationAtRaw120": 22400
+  }
+ ],
+ "buffStatesByJob": {
+  "archmage-fp": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 51030,
+    "state": "MagicGuard",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 52040,
+    "state": "Meditation",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 53041,
+    "state": "ImmuneDebuff",
+    "baseDurationMs": 2000
+   },
+   {
+    "skillId": 54050,
+    "state": "Infinity",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 54080,
+    "state": "ArcaneAim",
+    "baseDurationMs": 10000
+   }
+  ],
+  "archmage-il": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 41030,
+    "state": "MagicGuard",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 42040,
+    "state": "Meditation",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 43041,
+    "state": "ImmuneDebuff",
+    "baseDurationMs": 2000
+   },
+   {
+    "skillId": 44050,
+    "state": "Infinity",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 44080,
+    "state": "ArcaneAim",
+    "baseDurationMs": 10000
+   }
+  ],
+  "bishop": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 61030,
+    "state": "MagicGuard",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 62020,
+    "state": "Heal",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 62030,
+    "state": "Bless",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 63021,
+    "state": "HolyFountain_Buff",
+    "baseDurationMs": 15000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 63030,
+    "state": "HolyMagicShell_Ally",
+    "baseDurationMs": 22000
+   },
+   {
+    "skillId": 63041,
+    "state": "ImmuneDebuff",
+    "baseDurationMs": 2000
+   },
+   {
+    "skillId": 63050,
+    "state": "TriumphFeather",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 63060,
+    "state": "HolySymbol_Ally",
+    "baseDurationMs": 14000
+   },
+   {
+    "skillId": 63061,
+    "state": "HolySymbol_Ally",
+    "baseDurationMs": 14000
+   },
+   {
+    "skillId": 64040,
+    "state": "AdvancedBless",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 64050,
+    "state": "Infinity",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 64080,
+    "state": "ArcaneAim",
+    "baseDurationMs": 10000
+   }
+  ],
+  "bowmaster": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 73060,
+    "state": "73060_2",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 73070,
+    "state": "73070",
+    "baseDurationMs": 6000
+   },
+   {
+    "skillId": 74030,
+    "state": "SharpEyes",
+    "baseDurationMs": 18000
+   },
+   {
+    "skillId": 74070,
+    "state": "IllusionStep",
+    "baseDurationMs": 9000
+   }
+  ],
+  "captain": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 120255,
+    "state": "CrewCommandership",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 123060,
+    "state": "LuckyDice_2",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 123060,
+    "state": "LuckyDice_3",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 123060,
+    "state": "LuckyDice_4",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 123060,
+    "state": "LuckyDice_5",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 123060,
+    "state": "LuckyDice_6",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 124060,
+    "state": "PirateStyle",
+    "baseDurationMs": 18000
+   },
+   {
+    "skillId": 124090,
+    "state": "CaptainDignity",
+    "baseDurationMs": 5000
+   }
+  ],
+  "dark-knight": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 32040,
+    "state": "HyperBody",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 33030,
+    "state": "CrossOverChain_Icon",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 33070,
+    "state": "LordOfDarkness",
+    "baseDurationMs": 8000
+   },
+   {
+    "skillId": 34030,
+    "state": "DarkResonance",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 34051,
+    "state": "IgnoreDamage",
+    "baseDurationMs": 1000
+   }
+  ],
+  "flame-wizard": [
+   {
+    "skillId": 9001,
+    "state": "ElementalHarmony",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 151020,
+    "state": "FW_ElementFlame",
+    "baseDurationMs": 12000
+   },
+   {
+    "skillId": 152080,
+    "state": "FW_OrbitalExplosion",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 154040,
+    "state": "FW_BurningRegion_Ally",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 154061,
+    "state": "IgnoreDamage",
+    "baseDurationMs": 1000
+   },
+   {
+    "skillId": 154080,
+    "state": "Shield",
+    "baseDurationMs": 5000
+   }
+  ],
+  "hero": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 12030,
+    "state": "ComboAttack",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 12040,
+    "state": "SpiritBladeAttack",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 13040,
+    "state": "ScaringSword",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 14050,
+    "state": "Enrage",
+    "baseDurationMs": 7000
+   },
+   {
+    "skillId": 14051,
+    "state": "Enrage",
+    "baseDurationMs": 7000
+   }
+  ],
+  "marksman": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 82080,
+    "state": "Shield",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 83050,
+    "state": "PainKiller",
+    "baseDurationMs": 3000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 83070,
+    "state": "83070_2",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 84030,
+    "state": "SharpEyes",
+    "baseDurationMs": 18000
+   },
+   {
+    "skillId": 84070,
+    "state": "IllusionStep",
+    "baseDurationMs": 9000
+   }
+  ],
+  "night-lord": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 91031,
+    "state": "DarkSight",
+    "baseDurationMs": 8000
+   },
+   {
+    "skillId": 92030,
+    "state": "ShadowRush_Mastery",
+    "baseDurationMs": 3000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 93080,
+    "state": "93080_Attack",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 94040,
+    "state": "PurgeArea_SelfBuff",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 94070,
+    "state": "Fake_AvoidChanceUp",
+    "baseDurationMs": 3000,
+    "defaultDisabled": true
+   }
+  ],
+  "night-walker": [
+   {
+    "skillId": 9001,
+    "state": "ElementalHarmony",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 131030,
+    "state": "Element_Darkness",
+    "baseDurationMs": 12000
+   },
+   {
+    "skillId": 133020,
+    "state": "ShadowServant",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 133030,
+    "state": "DarknessAscension",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 133040,
+    "state": "ShadowMomentum",
+    "baseDurationMs": 2000
+   },
+   {
+    "skillId": 134030,
+    "state": "DarknessEvasion",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 134032,
+    "state": "DarknessEvasion_OnCc",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 134081,
+    "state": "Shield",
+    "baseDurationMs": 5000
+   }
+  ],
+  "paladin": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 22030,
+    "state": "HolyCharge",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 23030,
+    "state": "Restoration",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 23050,
+    "state": "CombatOrders",
+    "baseDurationMs": 25000
+   },
+   {
+    "skillId": 23080,
+    "state": "Shield",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 23080,
+    "state": "BlessingArmor",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 23081,
+    "state": "Shield",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 23081,
+    "state": "BlessingArmor",
+    "baseDurationMs": 10000
+   },
+   {
+    "skillId": 24050,
+    "state": "DivineBlessing",
+    "baseDurationMs": 22000
+   },
+   {
+    "skillId": 24060,
+    "state": "GuardianSpirit_Self",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 24060,
+    "state": "GuardianSpirit_Ally",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 24070,
+    "state": "DivineJudgement_Buff",
+    "baseDurationMs": 5000
+   }
+  ],
+  "shadower": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 101031,
+    "state": "DarkSight",
+    "baseDurationMs": 8000
+   },
+   {
+    "skillId": 102020,
+    "state": "102020_2",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 103031,
+    "state": "Greed",
+    "baseDurationMs": 5000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 103070,
+    "state": "IntoDarkness",
+    "baseDurationMs": 13000
+   },
+   {
+    "skillId": 103070,
+    "state": "IgnoreBaseAttackDamage",
+    "baseDurationMs": 2000
+   },
+   {
+    "skillId": 104040,
+    "state": "SmokeShell_SelfBuff",
+    "baseDurationMs": 20000
+   },
+   {
+    "skillId": 104070,
+    "state": "Fake_AvoidChanceUp",
+    "baseDurationMs": 3000,
+    "defaultDisabled": true
+   }
+  ],
+  "soul-master": [
+   {
+    "skillId": 9001,
+    "state": "ElementalHarmony",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 161020,
+    "state": "SM_ElementSoul",
+    "baseDurationMs": 12000
+   },
+   {
+    "skillId": 162020,
+    "state": "SM_SolunaTime",
+    "baseDurationMs": 15000
+   }
+  ],
+  "viper": [
+   {
+    "skillId": 9000,
+    "state": "10070",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 110205,
+    "state": "GroggyMastery",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 112020,
+    "state": "AdvancedDash_Toughness",
+    "baseDurationMs": 5000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 113060,
+    "state": "LuckyDice_2",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 113060,
+    "state": "LuckyDice_3",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 113060,
+    "state": "LuckyDice_4",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 113060,
+    "state": "LuckyDice_5",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 113060,
+    "state": "LuckyDice_6",
+    "baseDurationMs": 5000
+   },
+   {
+    "skillId": 114040,
+    "state": "Vipersition",
+    "baseDurationMs": 12000
+   },
+   {
+    "skillId": 114050,
+    "state": "WindBooster",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 114060,
+    "state": "TimeLeap",
+    "baseDurationMs": 40000
+   }
+  ],
+  "wind-breaker": [
+   {
+    "skillId": 9001,
+    "state": "ElementalHarmony",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 141030,
+    "state": "Element_Storm",
+    "baseDurationMs": 12000
+   },
+   {
+    "skillId": 142030,
+    "state": "WindWalk_Mastery",
+    "baseDurationMs": 3000,
+    "defaultDisabled": true
+   },
+   {
+    "skillId": 143071,
+    "state": "SecondWind_Active",
+    "baseDurationMs": 8000
+   },
+   {
+    "skillId": 144030,
+    "state": "SharpEyes",
+    "baseDurationMs": 18000
+   },
+   {
+    "skillId": 144040,
+    "state": "StormBringer",
+    "baseDurationMs": 15000
+   },
+   {
+    "skillId": 144082,
+    "state": "EmeraldDust_SelfBuff",
+    "baseDurationMs": 20000
+   }
+  ]
+ },
+ "relicBuffStates": [
+  {
+   "relic": "죽은자의 부적",
+   "artifactIndex": 301,
+   "skillIdAtAwake0": 9030100,
+   "state": "Artifact_3_1",
+   "baseDurationMs": 5000,
+   "durationAtRaw60": 5300,
+   "durationAtRaw120": 5600,
+   "periodMs": 10000,
+   "extended": true
+  },
+  {
+   "relic": "무지개색 달팽이 등껍질",
+   "artifactIndex": 401,
+   "skillIdAtAwake0": 9040100,
+   "state": "Artifact_4_1",
+   "baseDurationMs": 15000,
+   "durationAtRaw60": 15900,
+   "durationAtRaw120": 16800,
+   "watchFollowers": [
+    "Artifact_4_1_2"
+   ],
+   "extended": true
+  },
+  {
+   "relic": "육각 수정 목걸이",
+   "artifactIndex": 402,
+   "skillIdAtAwake0": 9040200,
+   "state": "Artifact_4_2",
+   "baseDurationMs": 30000,
+   "durationAtRaw60": 31800,
+   "durationAtRaw120": 33600,
+   "periodMs": 20000,
+   "maxStack": 3,
+   "stackRule": "Override",
+   "stackExpiryModel": "unconfirmed",
+   "extended": true
+  },
+  {
+   "relic": "성배",
+   "artifactIndex": 501,
+   "skillIdAtAwake0": 9050100,
+   "state": "Artifact_5_1",
+   "baseDurationMs": 30000,
+   "durationAtRaw60": 31800,
+   "durationAtRaw120": 33600,
+   "extended": true
+  },
+  {
+   "relic": "낡은 오르골",
+   "artifactIndex": 502,
+   "skillIdAtAwake0": 9050200,
+   "state": "Artifact_5_2",
+   "baseDurationMs": 25000,
+   "durationAtRaw60": 26500,
+   "durationAtRaw120": 28000,
+   "extended": true
+  },
+  {
+   "relic": "월로",
+   "artifactIndex": 506,
+   "skillIdAtAwake0": 9050600,
+   "state": "IgnoreDamage",
+   "baseDurationMs": 1000,
+   "baseDurationMsByAwake": [
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400
+   ],
+   "durationAtRaw60ByAwake": [
+    1060,
+    1272,
+    1484,
+    1696,
+    1908,
+    2120,
+    2332,
+    2544
+   ],
+   "durationAtRaw120ByAwake": [
+    1120,
+    1344,
+    1568,
+    1792,
+    2016,
+    2240,
+    2464,
+    2688
+   ],
+   "extended": true
+  }
+ ],
+ "missingStateRows": [
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "10070",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "10070_2",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "AdvancedDash_Toughness",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "AssaultMode",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "Block_TimeLeap",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "GroggyMastery",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_1",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_2",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_3",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_4",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_5",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "LuckyDice_6",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "SerpentEnhancement_1",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "SerpentEnhancement_2",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "SerpentMark",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "SerpentStone",
+   "Buff": false
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "TimeLeap",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "Vipersition",
+   "Buff": true
+  },
+  {
+   "file": "src/data/viper-combat.json",
+   "state": "WindBooster",
+   "Buff": true
+  }
+ ],
+ "omittedBuffFalseByJob": {
+  "archmage-fp": [
+   "10070_2",
+   "ArchMageBurn",
+   "ArchMagePoison",
+   "ElementalReset",
+   "InfinityStack",
+   "MagicGuard_2",
+   "PoisonRegion",
+   "PoisonRegion_Attack"
+  ],
+  "archmage-il": [
+   "10070_2",
+   "ElementalReset",
+   "FreezingBreath_Weakness",
+   "Ice",
+   "Ice_2",
+   "Ice_3",
+   "InfinityStack",
+   "MagicGuard_2"
+  ],
+  "bishop": [
+   "10070_2",
+   "AdvancedBless_Myself",
+   "BigbangEffect",
+   "Heal_Buff",
+   "HolyFountain_Check",
+   "HolyMagicShell_Self",
+   "HolySymbol_Ally2",
+   "HolySymbol_Self",
+   "InfinityStack",
+   "MagicGuard_2",
+   "TriumphFeather_Check"
+  ],
+  "bowmaster": [
+   "10070_2",
+   "73060",
+   "73070_2",
+   "SharpEyes_Self"
+  ],
+  "captain": [
+   "10070_2",
+   "BattleShip_FirstDrop",
+   "BattleShip_Summon",
+   "LuckyDice_1",
+   "QuickDraw",
+   "QuickDraw_FusilladeBuff",
+   "SiegeBomber_FirstDrop",
+   "SwiftFire_Weakness"
+  ],
+  "dark-knight": [
+   "10070_2",
+   "Beholder",
+   "BeholdersBuff",
+   "BeholdersBuff_2",
+   "BeholdersRevenge",
+   "BeholdersRevenge_CheckDamaged",
+   "BeholdersRevenge_Off",
+   "CrossOverChain",
+   "CrossOverChain_2",
+   "HyperBody_AttackUp",
+   "LordOfDarkness_2",
+   "MagicCrash",
+   "Reincarnation",
+   "Reincarnation_Check",
+   "Reincarnation_FinalDamage"
+  ],
+  "flame-wizard": [
+   "ElementalHarmony_2",
+   "FW_BornPhoenix",
+   "FW_BornPhoenix_Check",
+   "FW_BornPhoenix_FinalDamage",
+   "FW_BurningRegion",
+   "FW_BurningRegion_Ally2",
+   "FW_BurningRegion_Heat",
+   "FW_ElementFlame_2",
+   "FW_ElementFlame_3",
+   "FW_ElementFlame_4",
+   "FW_FireBlink_Buff",
+   "FW_FireBlink_Change",
+   "FW_FireBlink_Spot",
+   "FW_Maelstrom_Weakness",
+   "FW_SpiritFox",
+   "FW_SpiritLion"
+  ],
+  "hero": [
+   "10070_2",
+   "ComboAttack2",
+   "ComboAttack3",
+   "ComboAttack_Effect",
+   "Incising_Dot",
+   "Incising_Weakness",
+   "MagicCrash",
+   "ScaringSword_AttackDown",
+   "ScaringSword_Weakness",
+   "SpiritBladeToughness"
+  ],
+  "marksman": [
+   "10070_2",
+   "83070",
+   "ArrowIllusion_Bind",
+   "BoltFlow_Buff",
+   "BoltFlow_Change",
+   "BoltFlow_Spot",
+   "SharpEyes_Self",
+   "Sniping"
+  ],
+  "night-lord": [
+   "10070_2",
+   "91030",
+   "92040",
+   "93080",
+   "93080_Speed",
+   "DarkSight_2",
+   "Fake_Off",
+   "Fake_On",
+   "MarkOfAssassin_Weakness",
+   "PurgeArea_CriticalResistDown",
+   "PurgeArea_MoveSpeedDown",
+   "PurgeArea_Weakness",
+   "SuddenRaid_Dot",
+   "Venom",
+   "Venom_Weakness"
+  ],
+  "night-walker": [
+   "Element_Darkness_Dot",
+   "Element_Darkness_Mark",
+   "Element_Darkness_Weakness",
+   "ElementalHarmony_2"
+  ],
+  "paladin": [
+   "10070_2",
+   "AdvancedHolyCharge",
+   "CombatOrders_4th",
+   "CombatOrders_MpConsumeRatioDown",
+   "CombatOrders_Self",
+   "DivineJudgement",
+   "DivineStigma",
+   "GuardianSpirit_ToughnessAlly",
+   "GuardianSpirit_ToughnessSelf",
+   "NobleDemand",
+   "PageOrder",
+   "ParashockGuard"
+  ],
+  "shadower": [
+   "10070_2",
+   "101030",
+   "102020",
+   "Assassination",
+   "BloodyPocket",
+   "Bloody_Assassination",
+   "DarkSight_2",
+   "Fake_Off",
+   "Fake_On",
+   "Meso",
+   "SmokeShell_AvoidchanceDown",
+   "SmokeShell_CriticalPowerUp",
+   "SmokeShell_CriticalResistDown",
+   "SmokeShell_DefenceDown",
+   "SmokeShell_HitchanceDown",
+   "SmokeShell_Toughness",
+   "SuddenRaid_Dot",
+   "Venom",
+   "Venom_Weakness"
+  ],
+  "soul-master": [
+   "ElementalHarmony_2",
+   "SM_CosmicShower_Damaged",
+   "SM_ElementSoul_2",
+   "SM_ElementSoul_2C",
+   "SM_ElementSoul_3",
+   "SM_SolunaTime_BAP",
+   "SM_SolunaTime_FD",
+   "SM_SoulPenetration",
+   "SM_SoulPenetration_Weakness",
+   "SM_TrueSight"
+  ],
+  "wind-breaker": [
+   "Element_Storm_2",
+   "ElementalHarmony_2",
+   "EmeraldDust_Weakness",
+   "EmeraldFlower_MoveSpeedDown",
+   "EmeraldFlower_Weakness",
+   "PinPointPierce_Weakness",
+   "SecondWind_Count",
+   "SecondWind_Deactive",
+   "SharpEyes_Self",
+   "TriflingWhim_Damaged"
+  ]
+ },
+ "durationExamplesMs": {
+  "columns": [
+   "base",
+   "raw60",
+   "raw120"
+  ],
+  "rows": [
+   [
+    1000,
+    1060,
+    1120
+   ],
+   [
+    1200,
+    1272,
+    1344
+   ],
+   [
+    1400,
+    1484,
+    1568
+   ],
+   [
+    1600,
+    1696,
+    1792
+   ],
+   [
+    1800,
+    1908,
+    2016
+   ],
+   [
+    2000,
+    2120,
+    2240
+   ],
+   [
+    2200,
+    2332,
+    2464
+   ],
+   [
+    2400,
+    2544,
+    2688
+   ],
+   [
+    3000,
+    3180,
+    3360
+   ],
+   [
+    5000,
+    5300,
+    5600
+   ],
+   [
+    6000,
+    6360,
+    6720
+   ],
+   [
+    7000,
+    7420,
+    7840
+   ],
+   [
+    8000,
+    8480,
+    8960
+   ],
+   [
+    9000,
+    9540,
+    10080
+   ],
+   [
+    10000,
+    10600,
+    11200
+   ],
+   [
+    12000,
+    12720,
+    13440
+   ],
+   [
+    13000,
+    13780,
+    14560
+   ],
+   [
+    14000,
+    14840,
+    15680
+   ],
+   [
+    15000,
+    15900,
+    16800
+   ],
+   [
+    18000,
+    19080,
+    20160
+   ],
+   [
+    20000,
+    21200,
+    22400
+   ],
+   [
+    22000,
+    23320,
+    24640
+   ],
+   [
+    25000,
+    26500,
+    28000
+   ],
+   [
+    30000,
+    31800,
+    33600
+   ],
+   [
+    40000,
+    42400,
+    44800
+   ]
+  ]
+ },
+ "audit": {
+  "jobCount": 16,
+  "jobBuffSkillStatePairs": 118,
+  "jobBuffOperationCount": 121,
+  "missingJobStateRows": 19,
+  "omittedFalseJobStateFieldsExcludingViper": 158,
+  "incorrectExistingBuffFlags": 0,
+  "companionStateRows": 94,
+  "companionBuffStateCount": 24,
+  "companionBuffSkillStatePairs": 83,
+  "companionMissingStateRows": 0,
+  "relicStateRows": 79,
+  "relicBuffStateCount": 6,
+  "relicBuffSkillStatePairsIncludingAwakenings": 42,
+  "relicMissingStateRows": 0,
+  "slimJobFilesPreserveBuffFlags": false,
+  "slimJobFilesPreserveOperationStateNames": true,
+  "sourceTableCount": 364,
+  "sourceSkillRows": 4132,
+  "sourceStateRows": 761
+ },
+ "unconfirmed": [
+  {
+   "key": "Artifact_4_2.stackExpiryModel",
+   "description": "개별 중첩 독립 만료 여부와 재부여 시 기존 중첩 전체의 만료 갱신 여부"
+  },
+  {
+   "key": "globalBuffDurationRatioCap",
+   "description": "StatTypeTable과 확인한 지속시간 연산에는 상한이 없으나 별도 전역 제한의 존재 여부는 미확인"
+  },
+  {
+   "key": "permanentOperationClassification",
+   "description": "OperationInfo 내부 +0x84 플래그의 모든 설정 조건과 99999999 지속시간의 전역 처리 규칙"
+  },
+  {
+   "key": "specialDurationOverrides",
+   "description": "강제 종료, 접촉, 특수 플래그, 일부 후처리의 전체 적용 조건"
+  },
+  {
+   "key": "expirationTickBoundary",
+   "description": "동일 전투 틱의 만료와 재부여 처리 순서 및 실제 관측 만료 시각"
+  },
+  {
+   "key": "GetDotWithBuffTrue",
+   "description": "조사한 전체 SkillTable에 해당 조합이 없어 가상 작업의 특수 처리 여부는 미확인"
+  },
+  {
+   "key": "PinkBeanEncounterActivation",
+   "description": "9720014와 9729014의 노출 콘텐츠 및 별도 발동 경로 전체. 조건부 +500 작업 자체는 확인"
+  }
+ ]
+}
