@@ -5,7 +5,6 @@ import Character from './tabs/Character'
 import Companions from './tabs/Companions'
 import Relics from './tabs/Relics'
 import Scrolls from './tabs/Scrolls'
-import Summary from './Summary'
 import { Button, FileButton, Fold, Icon, Sheet, Tabs, type IconName } from './ui'
 import Help from './Help'
 import Home from './tabs/Home'
@@ -163,7 +162,6 @@ export default function App() {
         <Button size="sm" variant="ghost" onClick={() => { replaceAll(undo.prev); sync.touch() }}>되돌리기</Button></div>}
       <Sheet open={help} onClose={() => setHelp(false)} title="도움말"><Help /></Sheet>
       <Tabs tabs={GROUPS} value={group.id} onChange={openGroup} />
-      {tab !== '홈' && <Summary store={store} onOpen={() => setTab('보스')} onEmpty={() => setTab('캐릭터')} />}
       {group.tabs.length > 1 && <div className="seg sub-tabs" role="tablist">
         {group.tabs.map(t => <button key={t} role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>{t}</button>)}
       </div>}
