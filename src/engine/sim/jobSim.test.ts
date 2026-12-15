@@ -123,3 +123,12 @@ test('발동 주기 식 #FastByAttackSpeed: 보우마스터 퀴버 카트리지�
   expect(a).toBeGreaterThan(0)
   expect(b / a).toBeGreaterThan(1.9) // 1000ms → 500ms (끝 경계로 2배 근처)
 })
+
+test('나이트워커: 연계 투사체 피해도 ReplaceBaseAttack이면 기공, 반사 투사체 첫 타는 발사 수 0 (배트 커뮤니온 II, docs/combat-share-and-lifetime.md)', async () => {
+  const { jobData } = await import('./jobData')
+  const r = simulate({ job: 'night-walker', stats: { ...DEFAULT_STATS, attack: 1e6 }, target: { defense: 0, evasion: 0, isBoss: true }, charLevel: 125,
+    baseLevels: [60, 90, 120, 75], bonus: [0, 0, 0, 0], allBonus: 0, masteries: new Set(jobData('night-walker').masteries.filter(m => m.req <= 125).map(m => m.id)),
+    slots: [134010, 9001, 131030, 132020, 133020, 133030, 134020, 134040, 134030], ccImmune: true, rng: () => 0 })
+  expect(r.groups.some(g => g.sid === 134011 && g.base)).toBe(true) // 퀸터플 스로우 연계
+  expect(r.bySkill.find(b => b.name === '배트 커뮤니온 II 연계')?.dmg ?? 0).toBeGreaterThan(0)
+})

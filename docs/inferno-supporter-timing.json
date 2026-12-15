@@ -246,7 +246,7 @@
   ],
   "unconfirmed": [
     "동일 시각 표시와 실제 전투 틱의 대응",
-    "만료 후 시전자 참조가 사라지는 정확한 시점 및 남은 버프별 피해값",
+    "개별 참조의 최종 해제 틱과 만료 후 남은 버프별 피해값",
     "강제 제거·웨이브 교체·전투 종료 경계의 개별 결과"
   ],
   "afterExpiry": {
@@ -1041,6 +1041,24 @@
         "ParentOperationNo": 1,
         "EnableCondition": "$CreatureStateCountByFiredCreature(TargetCreature;SupportSoulMaster_SoulPenetration) > 0"
       }
-    ]
+    ],
+    "referenceLifetime": {
+      "fixedLifetimeMs": null,
+      "policy": "전투 스냅샷에서 도달 가능한 참조를 보존. 개별 최종 해제 틱은 미확인",
+      "sweepClock": "GameTimer.Now",
+      "sweepMinIntervalSeconds": 1,
+      "useAsDamageCutoff": false,
+      "rva": [
+        "0x6C3EA6C",
+        "0x6EF9F70",
+        "0x6EF9F7E",
+        "0x6EF9F94",
+        "0x6EFA069",
+        "0x6EFA0C4",
+        "0x6EFA14E",
+        "0x7BA1DBE",
+        "0x7BA1DCA"
+      ]
+    }
   }
 }

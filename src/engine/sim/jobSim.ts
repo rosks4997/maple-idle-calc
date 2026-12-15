@@ -108,7 +108,7 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
   const changeOf = (id: number, t: number) => change.filter(c => c.from === id && c.s <= t && t < c.e).pop()?.to ?? id
   const setOf = (k: string, t: number) => sets.filter(x => x.k === k && x.s <= t && t < x.e).pop()?.v
   const count = (name: string, t: number) => Math.min(cap(name), at(states[name] ?? [], t).length)
-  const projLive: Record<string, (Iv & { n: number; max: number; pid: number; mul: number; dot: boolean; cut?: boolean })[]> = {}
+  const projLive: Record<string, (Iv & { n: number; max: number; pid: number; mul: number; dot: boolean; cut?: boolean; b?: boolean })[]> = {}
   const passives = Object.entries(D.skills).map(([id, s]) => ({ id: +id, s })).filter(({ id, s }) => s.trig && (s.req == null || learned(id)))
   // 발동 패시브가 켜져 있는 것: 배운 패시브 스킬 + 배운 마스터리의 효과 스킬 (+ UsePassiveSkill로 켜진 구간)
   const heroRoots = new Set(passives.filter(p => p.s.type === 'PassiveSkill').map(p => p.id))
@@ -342,8 +342,11 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
   }
   let mulNow = 1, dotNow = false // 서번트 복제 투사체: 피해 비율, 지속 피해 취급
   /** 피해 작업: 스킬 틱 k번째. 틱 작업 목록이 있으면 그 틱만(목록에 든 틱에서만 불림), 피해 틱 수가 스킬 틱 수와 같으면 그 틱만, 아니면 첫 틱에 전부 */
-  const damage = (sid: number, op: number, k: number, nTicks: number, t0: number, r: number, base: boolean) => {
+  const damage = (sid: number, op: number, k: number, nTicks: number, t0: number, r: number, base0: boolean) => {
     const S = SK(sid)
+    // 기공 분류 = 작업의 기본 공격 여부 || 피해를 내는 스킬의 ReplaceBaseAttack (GetDamageR.ProcessDamage 0x71A9A71~0x71A9AA9, docs/combat-share-and-lifetime.md).
+    // 투사체 자식(럭키 세븐 연계 등)은 발사 때 false로 와도 자기 플래그로 기공. 발동 판정(hitTrigger)의 base는 전처럼 전달값 (미확인)
+    const base = base0 || !!S?.flags?.includes('ReplaceBaseAttack')
     for (const d of S?.dmg ?? []) {
       if (d.op !== op || d.flags.includes('ExcludeTarget')) continue
       const tks = S!.tickOps || d.ticks.length === nTicks ? [S!.tickOps ? S!.ticks[k] : d.ticks[k]] : k === 0 ? (d.ticks.length ? d.ticks : [0]) : []
@@ -365,7 +368,7 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
         // 발동 깊이·투사체 배율 등 지금 맥락은 들고 감
         if (n > 0) { const ctx = [inProc, mulNow, dotNow, fireCount] as const; later(when, t => {
           const keep = [inProc, mulNow, dotNow, fireCount] as const
-          ;[inProc, mulNow, dotNow, fireCount] = ctx; hitTrigger(t, { sid, base, dot }, n); [inProc, mulNow, dotNow, fireCount] = keep
+          ;[inProc, mulNow, dotNow, fireCount] = ctx; hitTrigger(t, { sid, base: base0, dot }, n); [inProc, mulNow, dotNow, fireCount] = keep
         }) }
       }
     }
@@ -453,23 +456,25 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
     if (p.n >= p.max || t >= T || t > p.e || (p.cut && t >= p.e)) return
     p.n++
     const keep = [mulNow, dotNow, fireCount] as const
-    mulNow = p.mul; dotNow = p.dot; fireCount = p.n
+    mulNow = p.mul; dotNow = p.dot; fireCount = p.b ? p.n - 1 : p.n // 반사형은 무지연 첫 작업을 발사 수 올리기 전에 평가 → 첫 타 0 (0x778BEDE·0x7A60671)
     for (const c of D.projectiles[p.pid].child) if (cond(SK(c)?.cond, t)) fire(c, t, rateAt(t), false) // 자식 스킬 조건 (캡틴 좌우 포격·전함 둘 중 하나, B02)
     ;[mulNow, dotNow, fireCount] = keep
     if (p.n >= p.max) p.e = t
   }
-  // ponytail: 최대 개수를 넘으면 가장 오래된 것을 끝내지만 이미 계산한 그 정기 틱은 남김. 주기 없이 튕기는 투사체(131040·132030·162030, 속도 12000mm/s)는 도달할 때마다 발사: 간격 = 이동 거리 / 속도를 100ms 틱으로 올림
-  //   (HasReachedBounceTarget, Codex 확인). 반사마다 이동 거리 = DIST_MM, 단일 보스 재탐색 성공은 미확인 가정
+  // ponytail: 최대 개수를 넘으면 가장 오래된 것을 끝내지만 이미 계산한 그 정기 틱은 남김. 주기 없이 튕기는 투사체(131040·132030·162030, 속도 12000mm/s)는 대상에 닿을 때 발사: 간격 = 이동 거리 / 속도를 100ms 틱으로 올림
+  //   (HasReachedBounceTarget, Codex 확인). 단일 보스: 맞힌 대상은 제외 목록에 들어가 같은 투사체가 다시 못 침 (A→A 불가, 0x7A6065E·0x7A5DC9C) → 한 번만.
+  //   파생 투사체(133050 등)는 따로 만들어져 독립 판정. 다수 대상은 시뮬 안 함
   const projectile = (pid: number, s: number, mul = 1, dot = false) => {
     const P = D.projectiles[pid]
     if (!P) return
     const life = Math.min(pm(pid, 'DurationTimeMs', 0, P.dur ?? T), T)
     const list = (projLive[pid] ??= []), live = list.filter(x => x.s <= s && s < x.e)
     if (live.length >= pm(pid, 'MaxProjectileCount', 0, P.cap ?? 1e9)) { live[0].e = s; live[0].cut = true }
-    const p: Proj = { s, e: s + life, v: 1, n: 0, max: pm(pid, 'MaxFireCount', 0, P.fires ?? 1e9), pid, mul, dot }
-    list.push(p)
     const fast = /FastByAttackSpeed\((\d+)\)/.exec(P.tick ?? '')
     const lo = num(P.tick ?? undefined), hi = num(P.tick2 ?? undefined) ?? lo
+    const b = !fast && lo == null && !!P.fires // 반사형
+    const p: Proj = { s, e: s + life, v: 1, n: 0, max: b ? 1 : pm(pid, 'MaxFireCount', 0, P.fires ?? 1e9), pid, mul, dot, b }
+    list.push(p)
     const tick = fast ? +fast[1] / rateAt(s) : lo == null ? (P.fires ? Math.max(100, Math.ceil(DIST_MM * 1000 / (P.speed || 12000) / 100) * 100) : null) : (pm(pid, 'TickTimeMs', 0, lo) + pm(pid, 'TickTimeMs', 1, hi ?? lo)) / 2
     if (tick === 0) { shoot(p, s); return }
     if (!tick || tick >= FOREVER) return

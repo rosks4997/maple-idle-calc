@@ -6,6 +6,8 @@
 - [inferno-supporter-timing.json](inferno-supporter-timing.json)은 guild-content.json, companion-combat.json, relic-combat.json의 보완 자료다. (2026-12-15부터 공유판에도 사용)
 - 시뮬 검토 순서는 scripts/slim-jobs.mjs의 작업 번호·큐 배열 보존 → src/engine/jobSim.ts의 틱 선택과 지연 → 투사체 → 동료 순이다. 이 자료 작성 중 앱 변경은 없었다.
 
+2026-12-15 추가 확인은 [기공·스공 비교와 참조 수명](combat-share-and-lifetime.md)에 정리했다. 동료 수거 검사의 1초를 피해 종료선으로 쓰지 않는다.
+
 ## 1. 현상수배 동료
 
 ### 소환과 계승
@@ -93,7 +95,7 @@ SkillTriggerType의 OnStart는 16, OnTimer는 17이다. AddCreature의 0x77975A3
 
 #### 이동과 공속 이월
 
-- 131040·132030·162030은 각각 최대 발사 3·4·1회이며 SkillProjectileTable에서 FollowOffsetMm=(0,300,0), SpeedMms=12000, TickTimeMs 미지정이다. 0x7A5D852 이동 → 0x7A5D8E5 HasReachedBounceTarget → 0x7A6049B~0x7A604A4에서 추적 지점과의 Z 제외 잔여 거리 <2 확인 → 0x7A60589 TryFireBounceSkill → 0x7A605D8·0x7A606AA 재탐색 분기다. 단순 등속에서 100ms당 1200mm다. 300ms는 3600mm 이동 예시이며 고정 주기가 아니다. 단일 보스의 재선택 성공과 이동 좌표는 미확인이다.
+- 131040·132030·162030은 각각 최대 발사 3·4·1회이며 SkillProjectileTable에서 FollowOffsetMm=(0,300,0), SpeedMms=12000, TickTimeMs 미지정이다. 0x7A5D852 이동 → 0x7A5D8E5 HasReachedBounceTarget → 0x7A6049B~0x7A604A4에서 추적 지점과의 Z 제외 잔여 거리 <2 확인 → 0x7A60589 TryFireBounceSkill → 0x7A605D8·0x7A606AA 재탐색 분기다. 단순 등속에서 100ms당 1200mm다. 300ms는 3600mm 이동 예시이며 고정 주기가 아니다. 단일 보스 A→A는 제외되며 이동 좌표는 미확인이다. [추가 분석과 함수 근거](combat-share-and-lifetime.md)를 참조한다.
 - 0x730236A~0x730239C에서 배속을 적용한다. UsingSkillInfo.UpdateTick 0x746F411·0x746F47A~0x746F49E에서 진행량에서 지속 D를 뺀다. End 0x746F091~0x746F126은 초과량을 [0,D]로 제한한다. 0x73023AD와 0x7306C1B~0x7306C6D에서 정상 종료 시 스킬 ID로 저장하고, 0x730807E·0x73090E0~0x7309103 → 0x730818C·0x746E966에서 다음 진행량으로 읽는다. 예를 들어 D=1000, 유효 공속 665, 100ms 단위면 6틱에 999, 7틱에 1165.5로 165.5가 남는다. 같은 스킬의 다음 시전은 6틱이면 된다. 이 예시는 틱 단위 진행량 설명이며 별도 시전 대기·취소는 제외했다.
 
 ## 2. 15개 직업 공통 처리
@@ -152,7 +154,7 @@ SkillTriggerType의 OnStart는 16, OnTimer는 17이다. AddCreature의 0x77975A3
 ### 구현 검토와 미확인
 
 - scripts/slim-jobs.mjs에서 d.queueDelayMs.reduce로 합치면 거리 계수가 사라진다. s.tickOperations, 투사체 IsTouchType·Flag·SpeedMms·ChildProjectileIndices도 보존한다. src/engine/jobSim.ts의 PER_TICK, 피해 틱 수 비교, 큐 합산, 투사체 기본 300ms 경로는 위 표로 회귀 검사한다. 기존 스탯창의 상시 패시브·스탯 마스터리를 추가하지 않는다.
-- 미확인 항목은 서버 실측 시각·거리와 접촉 지속·충돌 위치·재탐색·동시 대상 순서, 만료 후 시전자 참조 수명과 잔존 버프별 실피해, 별도 강제 취소와 웨이브 전환이다. 출시 제외 목록과 대조했으며 불확실한 아이콘 72031·73090은 스킬로 포함하지 않았다. 직업 검증 완료를 의미하지 않는다.
+- 미확인 항목은 서버 실측 시각·거리와 접촉 지속·충돌 위치·재탐색·동시 대상 순서, 시전자 참조의 최종 해제 틱과 잔존 버프별 실피해, 별도 강제 취소와 웨이브 전환이다. 출시 제외 목록과 대조했으며 불확실한 아이콘 72031·73090은 스킬로 포함하지 않았다. 직업 검증 완료를 의미하지 않는다.
 
 ## 3. 직업별 행동과 투사체 원값
 
