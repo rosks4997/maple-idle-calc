@@ -3,7 +3,7 @@
 import type { Stats } from '../sim/damage'
 import { DEFAULT_JOB, curve, jobData, masteryMods } from '../sim/jobData'
 
-/** 전투력에만 쓰는 능력치 (보스 딜 계산엔 안 씀). % 는 화면 값 그대로 */
+/** 전투력용 능력치 (버프·동료 지속, 쿨감, 회피, 최대 MP는 보스 시뮬에도 씀). % 는 화면 값 그대로 */
 export interface PowerExtra {
   maxHp?: number; defense?: number; maxMp?: number; avoid?: number; statDamage?: number; critResist?: number
   damageTaken?: number; buffDuration?: number; summonDuration?: number; coolSec?: number; coolPct?: number

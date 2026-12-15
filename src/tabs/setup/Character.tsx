@@ -13,7 +13,7 @@ interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?:
 
 const AiImport = lazy(() => import('./AiImport'))
 const StatSync = lazy(() => import('./StatSync')) // 장비·어빌리티 자료가 커서 따로 불러옴
-// 전투력 계산에만 쓰는 능력치 (보스 딜 계산엔 안 씀)
+// 전투력용 능력치. 이 중 버프·동료 지속, 재사용 대기 감소, 회피, 최대 MP는 보스 시뮬에도 씀 (calc/worth.ts)
 const POWER: [keyof PowerExtra, string][] = [
   ['maxHp', '최대 HP'], ['defense', '방어력'], ['avoid', '회피'], ['statDamage', '스탯 비례 데미지 %'],
   ['critResist', '크리티컬 저항 %'], ['damageTaken', '받는 피해 감소 %'], ['buffDuration', '버프 지속시간 %'], ['summonDuration', '동료 소환 지속시간 %'],
@@ -154,6 +154,7 @@ export default function Character({ store, update, goBoss, part }: Props) {
                 위 스탯과 이 칸을 스탯창 그대로 넣으면 자동 계산해요. 스탯창엔 직업 패시브·마스터리 실행 효과·고대의 책·헬레나의 장갑 효과가 섞여 있어 그만큼 빼고 공식에 넣어요 (마스터리 {masteryLv}레벨까지 습득, 게임과 약 1% 차이).
                 럭키 다이스 같은 발동 버프가 켜져 있을 때 옮긴 스탯이면 조금 높게 나와요. '게임 전투력' 칸을 넣으면 그 값을 써요{extra.shown ? ` (계산값 ${powerText(calc)}, 게임 대비 ${((calc / power - 1) * 100).toFixed(1)}%)` : ''}. 
                 실투력 = 같은 식에서 HP·방어력·MP·회피·크리 저항·일반 몬스터 데미지·받는 피해 감소·디버프 내성·대상 수를 뺀 값 (보스 딜에 상관있는 것만).
+                버프 지속시간·동료 소환 지속시간·재사용 대기 감소·회피(보스 공격 피하기)·최대 MP는 보스 시뮬에도 들어가요.
               </small>
             </div>
           </Fold>

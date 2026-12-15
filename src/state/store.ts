@@ -95,7 +95,7 @@ export interface Profile { level: number; chapter: number; stage: number; skillE
   /** 직업 (engine/jobs.ts 키, 없으면 바이퍼) */
   job?: string }
 /** 스탯 프리셋 data: 스탯창 값 + 스탯창 '스킬 레벨' 추가분 [1차, 2차, 3차, 4차, 모든 스킬] */
-/** power = 전투력 계산에만 쓰는 능력치 (HP·방어력 등) */
+/** power = 전투력용 능력치 (HP·방어력 등. 버프·동료 지속, 쿨감, 회피, 최대 MP는 보스 시뮬에도) */
 /** 보스 시뮬 MP 추적 (있고 off가 아니면 켜짐, 끌 때 값은 남김). 최대 MP는 power.maxMp */
 export interface MpPlan { off?: boolean; regen?: number; potionLv?: number; potionStep?: number; auto?: number }
 /** 길드 스킬 레벨 (GUILD_OFF 키 → 0~3). 스탯창(일반 사냥)과 챕터 보스(시련)에서 다르게 붙는 것만 */

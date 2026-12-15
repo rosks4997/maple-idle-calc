@@ -17,6 +17,7 @@
 - [guild-content.md](guild-content.md) — 길드 토벌전·현상수배
 - [companion-combat.md](companion-combat.md) — 메인 동료 소환·버프·디버프
 - [relic-combat.md](relic-combat.md) — 유물 장착 효과와 스탯 창
+- [combat-timing-handoff.md](combat-timing-handoff.md), [job-timing.json](job-timing.json) — 행동 시간·예약 지연·거리·투사체·동료 만료 타이밍 (16직업 공통 엔진)
 
 ## 직업 시뮬
 
@@ -27,6 +28,7 @@
 ## 성장
 
 - [gear-data.md](gear-data.md) — 장비 옵션·잠재·마법 부여·옵션 변환·스타포스
+- [gear-ring-slot.md](gear-ring-slot.md) — 반지1·반지2 장착 칸 판정
 - [hero-ability.md](hero-ability.md), [hero-power.md](hero-power.md) — 어빌리티, 용사의 힘
 - [leveling.md](leveling.md) — 레벨업 계산기
 - [maple-web-data.md](maple-web-data.md) — 주문서 계산 연동
