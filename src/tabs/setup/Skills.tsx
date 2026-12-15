@@ -73,10 +73,11 @@ export default function Skills({ store, update }: Props) {
       <Card title="스킬 프리셋" sub="1·2페이지 × 6칸, 앞 칸부터 쿨마다 사용">
         <div className="stack">
           <PresetBar kind="skill" store={store} selected={preset} onSelect={setPresetId} update={update} />
-          {/* 1·2페이지를 한 번에 (페이지 탭으로 오가던 것, 사용자 요청) */}
+          {/* 1·2페이지를 한 번에, 1페이지 왼쪽·2페이지 오른쪽 (사용자 요청) */}
+          <div className="skill-pages">
           {[0, 1].map(page => <div key={page} className="stack" style={{ gap: 'var(--sp-1)' }}>
           <small className="hint">{page + 1}페이지</small>
-          <div className="tiles skill-page">
+          <div className="tiles skill-tiles">
             {slots.slice(page * 6, page * 6 + 6).map((x, k) => {
               const i = page * 6 + k
               const s = x ? byId.get(x.id) : undefined
@@ -90,6 +91,7 @@ export default function Skills({ store, update }: Props) {
             })}
           </div>
           </div>)}
+          </div>
           <p className="hint">딜·추천은 보스 탭에서. 패시브는 자동, 기본 공격 대체({baseNames})는 칸에 넣어야 적용.</p>
         </div>
       </Card>

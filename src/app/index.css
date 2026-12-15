@@ -674,6 +674,7 @@ select option { color: var(--oc, var(--text)); }
   .cmp-now { position: sticky; top: var(--sp-2); }
 }
 
-/* 스킬 프리셋: 페이지마다 6칸, 좁으면 3열 × 2줄, 넓으면 6열 한 줄 */
-.tiles.skill-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (min-width: 760px) { .tiles.skill-page { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* 스킬 프리셋: 1페이지 왼쪽 · 2페이지 오른쪽, 페이지마다 3열 × 2줄 (게임 배치). 좁은 폰에선 칸 간격·이름 글자를 줄임 */
+.skill-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.tiles.skill-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) { .skill-pages { gap: var(--sp-2); } .tiles.skill-tiles { gap: 4px; } .tiles.skill-tiles .tile-name { font-size: .7rem; } .tiles.skill-tiles .thumb { width: 34px !important; height: 34px !important; } }
