@@ -673,3 +673,7 @@ select option { color: var(--oc, var(--text)); }
   .cmp-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--sp-4); }
   .cmp-now { position: sticky; top: var(--sp-2); }
 }
+
+/* 스킬 프리셋: 페이지마다 6칸, 좁으면 3열 × 2줄, 넓으면 6열 한 줄 */
+.tiles.skill-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 760px) { .tiles.skill-page { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
