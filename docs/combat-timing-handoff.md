@@ -1,9 +1,9 @@
 # 클로드 전달용 전투 타이밍과 현상수배 동료
 
-클라이언트 1.19.0 · 테이블 133 · GameAssembly.dll RVA · 정적 분석. 실전 로그와 서버 판정은 미확인이다. 직업 자료는 챕터 보스·허수아비용이며 현상수배 부분은 개인판 전용이다. 이 문서와 두 JSON은 분석용으로만 쓴다.
+클라이언트 1.19.0 · 테이블 133 · GameAssembly.dll RVA · 정적 분석. 실전 로그와 서버 판정은 미확인이다. 직업 자료는 챕터 보스·허수아비용이며 현상수배 부분은 처음엔 개인판 전용이었고 2026-12-15 사용자 결정으로 공유판에도 넣었다. 이 문서와 두 JSON은 분석용으로만 쓴다.
 
 - [job-timing.json](job-timing.json)의 jobs[직업].skills[ID]와 projectiles[ID]를 기존 src/data/<job>-combat.json에 ID로 연결한다. 원본을 덮어쓰지 않는다. 원본의 레벨 곡선·마스터리·simRules·상태·발동 조건도 유지한다.
-- [inferno-supporter-timing.json](inferno-supporter-timing.json)은 guild-content.json, companion-combat.json, relic-combat.json의 보완 자료다. 공유판에는 넣지 않는다.
+- [inferno-supporter-timing.json](inferno-supporter-timing.json)은 guild-content.json, companion-combat.json, relic-combat.json의 보완 자료다. (2026-12-15부터 공유판에도 사용)
 - 시뮬 검토 순서는 scripts/slim-jobs.mjs의 작업 번호·큐 배열 보존 → src/engine/jobSim.ts의 틱 선택과 지연 → 투사체 → 동료 순이다. 이 자료 작성 중 앱 변경은 없었다.
 
 ## 1. 현상수배 동료

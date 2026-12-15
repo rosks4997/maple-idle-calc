@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { GUILD, guildBossRun, guildScore } from './guild'
+import { GUILD, guildBossRun, guildScore, wolfRun } from './guild'
 import { DEFAULT_STATS } from '../sim/damage'
 import type { SimResult } from '../sim/sim'
 
@@ -15,4 +15,13 @@ test('토벌전: 위상마다 처치·무적을 따로 판정 (합친 로그면 
   const merged = [...a, ...b].map(([t, d, c]) => [t, d / 2, c] as [number, number, number]).sort((p, q) => p[0] - q[0])
   const r = guildBossRun({ hitLog: merged, phaseLogs: [a, b] } as unknown as SimResult, DEFAULT_STATS)
   expect(r.dealt).toBeCloseTo((H + y) / 2)
+})
+
+test('현상수배: 위상마다 클리어 판정 (한 위상만 잡으면 실패, 깎은 비율 평균)', () => {
+  const a: [number, number, number][] = [[1000, 1e12, 0]], b: [number, number, number][] = [[200000, 1e12, 0]] // b는 제한시간 뒤
+  const merged = [...a, ...b].map(([t, d, c]) => [t, d / 2, c] as [number, number, number])
+  const r = wolfRun({ hitLog: merged, phaseLogs: [a, b] } as unknown as SimResult, DEFAULT_STATS, 1)
+  expect(r.kill).toBeNull()
+  expect(r.done).toBeCloseTo(0.5)
+  expect(wolfRun({ hitLog: a, phaseLogs: [a, a] } as unknown as SimResult, DEFAULT_STATS, 1).kill).toBe(1)
 })

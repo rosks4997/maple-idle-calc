@@ -1,0 +1,1046 @@
+{
+  "version": {
+    "client": "1.19.0",
+    "table": 133,
+    "bundleSha256": "024a56396a7809f293f61d671bd4f78133683b2f327a9952cb4cc8e2a6b2911f"
+  },
+  "scope": "InfernoWolf 전용. 2026-12-15 사용자 결정으로 공유판에도 포함",
+  "doc": "combat-timing-handoff.md",
+  "units": "ms, raw 1000 = 100%",
+  "source": [
+    "guild-content.json",
+    "companion-combat.json",
+    "relic-combat.json"
+  ],
+  "summon": {
+    "timeLimitMs": 120000,
+    "spawnableSubSupporterCount": 2,
+    "subSupporterSpawnCoolTimeMs": 35000,
+    "supporterOrder": [
+      "main",
+      "sub1",
+      "sub2"
+    ],
+    "earliestReadyMsWithoutModifiers": [
+      6000,
+      41000,
+      76000
+    ],
+    "subReadyRule": "previousSuccessfulSpawnMs + 35000",
+    "supporterInitialCooldownRatio": 100,
+    "baseDurationMs": 30000,
+    "durationStat": "SupporterDurationRatio",
+    "allowOverlap": true,
+    "wrap": false,
+    "expireWhen": "nowMs > endMs",
+    "expireRva": [
+      "0x7BA63DB",
+      "0x7BA5336",
+      "0x6EF0DF4",
+      "0x6EEAD52",
+      "0x7A621FE"
+    ]
+  },
+  "snapshot": {
+    "eachSuccessfulSpawn": true,
+    "inheritance": {
+      "statsWithSupporterFlag": [
+        "Attack",
+        "Defence",
+        "MaxHp",
+        "MaxMp",
+        "CriticalChance",
+        "CriticalPower",
+        "AttackSpeed",
+        "Str",
+        "Dex",
+        "Int",
+        "Luk",
+        "MainStat",
+        "MainDamagePower",
+        "MpRegen",
+        "DebuffAvoidChance",
+        "DebuffHitChance",
+        "BreakPower",
+        "Toughness",
+        "RunSpeedMms",
+        "HpRegenRatio",
+        "MpRegenRatio",
+        "AttackPower",
+        "AttackPower2",
+        "BaseAttackPower",
+        "SkillPower",
+        "HpRecoverPower",
+        "MpRecoverPower",
+        "HealPower",
+        "PiercePower",
+        "HpRegen",
+        "AttackPowerToBoss",
+        "AttackPowerExcludeBoss",
+        "AttackPowerInCc",
+        "MpConsumeRatio",
+        "BaseAttackToughness",
+        "BaseAttackWeakness",
+        "SkillToughness",
+        "SkillWeakness",
+        "CoolTimeSpeed",
+        "CriticalResist",
+        "HitChance",
+        "AvoidChance",
+        "MinDamageRatio",
+        "MaxDamageRatio",
+        "FinalDamage",
+        "DebuffResist",
+        "DebuffResistIgnore",
+        "SupporterDamage"
+      ],
+      "excludePlayerSkillLevelAndCooldownReduction": true
+    },
+    "attack": {
+      "baseFormula": "trunc(linkedAttackBaseRatioRaw * linkedAttackFactorCurve[level] / 1000)",
+      "belowCompareLevelFormula": "trunc(baseRatioRaw * playerLevel / linkedAttackCompareCharacterLevel)",
+      "maxRatioRaw": 900,
+      "snapshot": "player battle attack at summon"
+    },
+    "rva": [
+      "0x7BA6403",
+      "0x7BA65A7",
+      "0x7BA6AC1",
+      "0x74B9EEA",
+      "0x7BA640E"
+    ]
+  },
+  "horn": {
+    "trigger": "OnSpawnSupporterSkill",
+    "condition": "$CreatureIsSupporterSpawned(UsedCreature) == 0",
+    "checkBeforeSpawn": true,
+    "clearPollMs": 200,
+    "chapterAmplification": false,
+    "retriggerDuringOverlap": false,
+    "rva": [
+      "0x7BA76B2",
+      "0x7307CF3",
+      "0x7783E9C",
+      "0x7BA3790",
+      "0x730C953",
+      "0x730C9DE",
+      "0x7469101",
+      "0x7469087",
+      "0x7468CDF",
+      "0x7468D77"
+    ],
+    "clearAnchor": "9051900 op4 UsePassiveSkill로 정리 패시브를 등록한 메인 시각 H (각성별 ID +10)",
+    "firstClearCheckFromRegistrationMs": 100,
+    "clearCheckFormula": "H + 100 + 200*n, n>=0",
+    "resetOnOverlappingSpawn": false
+  },
+  "watch": {
+    "owner": "eachSupporter",
+    "state": "Artifact_5_25_1",
+    "maxStacks": 10,
+    "periodMs": 3000,
+    "firstDueFromFirstEvaluationMs": 2900,
+    "firstEvaluationOffsetFromSpawnMs": 0,
+    "clock": "GetMainTimeMs",
+    "playerAttackAlreadyInPanel": true,
+    "rva": [
+      "0x7BA5E73",
+      "0x7BA5FB6",
+      "0x77975A3",
+      "0x7468C79",
+      "0x74690E8",
+      "0x7469101",
+      "0x7469087",
+      "0x84FF514",
+      "0x730CB73",
+      "0x72EC8EE",
+      "0x730C92E",
+      "0x730C953",
+      "0x730C9DE"
+    ],
+    "firstEvaluation": "정상 소환 중 OnStart에서 OnTimer를 등록하는 즉시 최초 평가. 메인 시간 기준",
+    "firstDueFromSpawnMs": 2900,
+    "tenthDueFromSpawnMs": 29900
+  },
+  "relicsByAwake": [
+    {
+      "awake": 0,
+      "hornSkill": 9051900,
+      "hornFinalDamageRaw": 100,
+      "watchSupporterSkill": 9052500,
+      "watchPlayerSkill": 9052501,
+      "watchTimerSkill": 9052502,
+      "watchAttackRaw": 100,
+      "watchPerStackFinalDamageRaw": 40
+    },
+    {
+      "awake": 1,
+      "hornSkill": 9051910,
+      "hornFinalDamageRaw": 120,
+      "watchSupporterSkill": 9052510,
+      "watchPlayerSkill": 9052511,
+      "watchTimerSkill": 9052512,
+      "watchAttackRaw": 120,
+      "watchPerStackFinalDamageRaw": 48
+    },
+    {
+      "awake": 2,
+      "hornSkill": 9051920,
+      "hornFinalDamageRaw": 140,
+      "watchSupporterSkill": 9052520,
+      "watchPlayerSkill": 9052521,
+      "watchTimerSkill": 9052522,
+      "watchAttackRaw": 140,
+      "watchPerStackFinalDamageRaw": 56
+    },
+    {
+      "awake": 3,
+      "hornSkill": 9051930,
+      "hornFinalDamageRaw": 160,
+      "watchSupporterSkill": 9052530,
+      "watchPlayerSkill": 9052531,
+      "watchTimerSkill": 9052532,
+      "watchAttackRaw": 160,
+      "watchPerStackFinalDamageRaw": 64
+    },
+    {
+      "awake": 4,
+      "hornSkill": 9051940,
+      "hornFinalDamageRaw": 180,
+      "watchSupporterSkill": 9052540,
+      "watchPlayerSkill": 9052541,
+      "watchTimerSkill": 9052542,
+      "watchAttackRaw": 180,
+      "watchPerStackFinalDamageRaw": 72
+    },
+    {
+      "awake": 5,
+      "hornSkill": 9051950,
+      "hornFinalDamageRaw": 200,
+      "watchSupporterSkill": 9052550,
+      "watchPlayerSkill": 9052551,
+      "watchTimerSkill": 9052552,
+      "watchAttackRaw": 200,
+      "watchPerStackFinalDamageRaw": 80
+    },
+    {
+      "awake": 6,
+      "hornSkill": 9051960,
+      "hornFinalDamageRaw": 220,
+      "watchSupporterSkill": 9052560,
+      "watchPlayerSkill": 9052561,
+      "watchTimerSkill": 9052562,
+      "watchAttackRaw": 220,
+      "watchPerStackFinalDamageRaw": 88
+    },
+    {
+      "awake": 7,
+      "hornSkill": 9051970,
+      "hornFinalDamageRaw": 240,
+      "watchSupporterSkill": 9052570,
+      "watchPlayerSkill": 9052571,
+      "watchTimerSkill": 9052572,
+      "watchAttackRaw": 240,
+      "watchPerStackFinalDamageRaw": 96
+    }
+  ],
+  "unconfirmed": [
+    "동일 시각 표시와 실제 전투 틱의 대응",
+    "만료 후 시전자 참조가 사라지는 정확한 시점 및 남은 버프별 피해값",
+    "강제 제거·웨이브 교체·전투 종료 경계의 개별 결과"
+  ],
+  "afterExpiry": {
+    "scope": "정상 시간 만료, 동일 전투·대상 생존. 작업이 남는 것과 최종 피해 성립은 별도 판정",
+    "stopNewActions": true,
+    "stopPendingCasterQueue": true,
+    "stopNewRegularProjectileFires": true,
+    "clearTargetReservationsOnCasterExpiry": false,
+    "clearTargetDotsOnCasterExpiry": false,
+    "requiresFiredCreatureReference": true,
+    "perHitChecks": [
+      "대상 생존",
+      "시전자 참조",
+      "작업 조건·상태·교체·해제",
+      "전투 종료"
+    ],
+    "rva": {
+      "assignTarget": [
+        "0x72FC117",
+        "0x72FC13F"
+      ],
+      "ownerCleanup": [
+        "0x7BA5570",
+        "0x70498C8",
+        "0x70498D0",
+        "0x70498DF",
+        "0x70499E8",
+        "0x7049C2B"
+      ],
+      "pending": [
+        "0x704A884",
+        "0x704A898",
+        "0x704A8B4",
+        "0x704A96C",
+        "0x704BDBC",
+        "0x704BE8C",
+        "0x704DE1B"
+      ],
+      "damage": [
+        "0x71A991F",
+        "0x71A9C46",
+        "0x71A99CD",
+        "0x71A9A04",
+        "0x71A9A0C",
+        "0x71A9AD2"
+      ]
+    },
+    "operations": [
+      {
+        "skillId": 10001,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 10002,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 10003,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 801330,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 80
+      },
+      {
+        "skillId": 801430,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 80
+      },
+      {
+        "skillId": 801440,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "TargetType": "FiredTargetGround",
+        "QueueDelayMs": [
+          1000
+        ],
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 802331,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          700
+        ],
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 802431,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          700
+        ],
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 802481,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 200
+      },
+      {
+        "skillId": 803242,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 803352,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 803440,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "FiredTargetPlatform",
+        "QueueDelayMs": [
+          900
+        ]
+      },
+      {
+        "skillId": 803462,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 803481,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          600
+        ]
+      },
+      {
+        "skillId": 804110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 804310,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          300
+        ]
+      },
+      {
+        "skillId": 804331,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          100
+        ]
+      },
+      {
+        "skillId": 804410,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 804431,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          100
+        ]
+      },
+      {
+        "skillId": 804480,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "FiredTargetGround",
+        "DelayMs": 1000
+      },
+      {
+        "skillId": 805110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 805220,
+        "operationNo": 2,
+        "Type": "GetDotR",
+        "TargetType": "Parent",
+        "TickTimeMs": 500,
+        "DurationMs": 10000,
+        "ParentOperationNo": 1,
+        "State": "ArchMagePoison_Support"
+      },
+      {
+        "skillId": 805320,
+        "operationNo": 2,
+        "Type": "GetDotR",
+        "TargetType": "Parent",
+        "TickTimeMs": 500,
+        "DurationMs": 10000,
+        "ParentOperationNo": 1,
+        "State": "ArchMagePoison_Support"
+      },
+      {
+        "skillId": 805430,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "FiredTargetGround",
+        "QueueDelayMs": [
+          1000
+        ]
+      },
+      {
+        "skillId": 805441,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 1000
+      },
+      {
+        "skillId": 805481,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 806110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 806360,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 806441,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          1000
+        ],
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 806470,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 807110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807220,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807240,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807320,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807331,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 807350,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807420,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 807431,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 807440,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 807460,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 808110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 808210,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 808220,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 808310,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 808320,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 808410,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 808420,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 808440,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 809210,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 809330,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 130
+      },
+      {
+        "skillId": 809420,
+        "operationNo": 2,
+        "Type": "GetDotR",
+        "TargetType": "Parent",
+        "TickTimeMs": 1000,
+        "DurationMs": 10000,
+        "ParentOperationNo": 1,
+        "State": "SuddenRaid_Dot"
+      },
+      {
+        "skillId": 809430,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 130
+      },
+      {
+        "skillId": 810410,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DelayMs": 200
+      },
+      {
+        "skillId": 810480,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          300
+        ]
+      },
+      {
+        "skillId": 811231,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DelayMs": 400
+      },
+      {
+        "skillId": 811341,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DelayMs": 400
+      },
+      {
+        "skillId": 811342,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 811430,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "TargetType": "Parent",
+        "DelayMs": 200,
+        "ParentOperationNo": 1,
+        "EnableCondition": "$CreatureIsBoss(TargetCreature) == 1"
+      },
+      {
+        "skillId": 811451,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DelayMs": 400
+      },
+      {
+        "skillId": 811452,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 811480,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          400
+        ],
+        "DelayMs": 500
+      },
+      {
+        "skillId": 812110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 80
+      },
+      {
+        "skillId": 812222,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 812322,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 812331,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 812332,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 812422,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DelayMs": 500
+      },
+      {
+        "skillId": 812431,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 812432,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          500
+        ]
+      },
+      {
+        "skillId": 812444,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          400
+        ],
+        "DistanceDelayMs": 80,
+        "Flag": "FiredFromProjectile"
+      },
+      {
+        "skillId": 813210,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 50
+      },
+      {
+        "skillId": 813220,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 813310,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 45
+      },
+      {
+        "skillId": 813320,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 813410,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 40
+      },
+      {
+        "skillId": 813420,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 814101,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814101,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814201,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814201,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814210,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 80
+      },
+      {
+        "skillId": 814220,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814301,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814301,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814320,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814330,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814330,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          600
+        ],
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814401,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814401,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 814420,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814430,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814430,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "QueueDelayMs": [
+          600
+        ],
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 814440,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 60
+      },
+      {
+        "skillId": 814480,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 150
+      },
+      {
+        "skillId": 815110,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 815210,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 815310,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 815410,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 70
+      },
+      {
+        "skillId": 815420,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          200
+        ],
+        "EnableCondition": "$CheckDungeonType(Campaign) == 0 || $CheckIsTrial() == 0",
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 815420,
+        "operationNo": 2,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "QueueDelayMs": [
+          200
+        ],
+        "EnableCondition": "$CheckDungeonType(Campaign) > 0 && $CheckIsTrial() > 0",
+        "Flag": "SyncQueueDelayBySkillSpeed"
+      },
+      {
+        "skillId": 816211,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 120
+      },
+      {
+        "skillId": 816311,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 100
+      },
+      {
+        "skillId": 816411,
+        "operationNo": 1,
+        "Type": "GetDamageR",
+        "TargetType": "Myself",
+        "DistanceDelayMs": 80
+      },
+      {
+        "skillId": 816440,
+        "operationNo": 4,
+        "Type": "GetDamageR",
+        "TargetType": "Parent",
+        "DelayMs": 5000,
+        "ParentOperationNo": 1,
+        "EnableCondition": "$CreatureStateCountByFiredCreature(TargetCreature;SupportSoulMaster_SoulPenetration) > 0"
+      }
+    ]
+  }
+}

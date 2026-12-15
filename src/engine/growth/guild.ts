@@ -81,7 +81,14 @@ export const orbText = (o: Orbs) => o.map(x => x ? '기절' : '동료').join(' �
  * 현상수배 한 단계: 첫 단계 방어·회피로 돌린 시뮬을 그 단계 값으로 환산. HP 50% 미만이면 방어 ×2.5 (levels에 미리 계산).
  * 동료 피해 = × (1 + 강화 구슬 수) × 약점 (×2, 50% 미만 ×3.5) — 독립 곱 (Codex 확인)
  */
-export function wolfRun(sim: SimResult, s: Stats, level: number, curve?: AvoidCurve, orbs: Orbs = [true, true, true]) {
+export function wolfRun(sim: SimResult, s: Stats, level: number, curve?: AvoidCurve, orbs: Orbs = [true, true, true]): { kill: number | null; done: number; orbs: Orbs } {
+  // 위상마다 따로 판정 (토벌전과 같은 이유). 모든 위상에서 잡아야 클리어 = 평균 처치 시간, 아니면 깎은 비율 평균 (잡은 위상은 1)
+  // ponytail: 위상 일부만 잡으면 실패로 봄 (보수적). 확률로 보여 주려면 rs에서 잡은 비율
+  const rs = (sim.phaseLogs ?? [sim.hitLog]).map(l => wolfRun1(l, s, level, curve, orbs)), n = rs.length
+  return rs.every(r => r.kill != null) ? { kill: rs.reduce((a, r) => a + r.kill!, 0) / n, done: 1, orbs }
+    : { kill: null, done: rs.reduce((a, r) => a + r.done, 0) / n, orbs }
+}
+function wolfRun1(log: SimResult['hitLog'], s: Stats, level: number, curve: AvoidCurve | undefined, orbs: Orbs) {
   const W = G.wolf, L = W.levels as [number, number, number, number][]
   const [hp, def, eva, defHalf] = L[level - 1]
   const base = factor(s, L[0][1], L[0][2], curve)
@@ -90,7 +97,7 @@ export function wolfRun(sim: SimResult, s: Stats, level: number, curve?: AvoidCu
   const down = downWindows('wolf').filter((_, i) => orbs[i])
   const boost = (at: number) => 1 + W.orbCompDamage / 1000 * W.orbMs.filter((t, i) => !orbs[i] && t <= at).length
   let left = hp
-  for (const [t, d, comp] of sim.hitLog) {
+  for (const [t, d, comp] of log) {
     if (t >= W.timeMs) break
     const half = left < hp / 2
     left -= d * (half ? f2 : f1) * (comp ? (half ? w2 : w1) * boost(comp - 1) : 1) * downMul(down, t, !comp, s.statusDamage)

@@ -20,10 +20,9 @@ import { DEFAULT_JOB, MOVE_ONLY, VERIFIED, jobData } from '../../engine/sim/jobD
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goStats?: () => void }
 
 // 콘텐츠별 시뮬. 지금은 챕터 보스만 (다른 콘텐츠는 제한시간·HP·대상만 바꿔 여기에 추가)
-// 길드 콘텐츠도 공유판에 (2026-12-15 사용자 결정: 바이퍼 외는 다른 화면처럼 '검증 전' 안내)
-// 현상수배는 개인판 전용: 공유판 빌드에선 목록에서 빠짐 (docs/combat-timing-handoff.md · inferno-supporter-timing.json scope)
+// 길드 콘텐츠도 공유판에 (2026-12-15 사용자 결정: 바이퍼 외는 다른 화면처럼 '검증 전' 안내). 현상수배도 공유판에 (같은 날 사용자 결정)
 const CONTENTS: { id: 'chapter' | 'guildBoss' | 'wolf' | 'dummy'; name: string }[] = [{ id: 'chapter', name: '챕터 보스' }, { id: 'guildBoss', name: '길드 토벌전' },
-  ...(import.meta.env.MODE === 'share' ? [] : [{ id: 'wolf' as const, name: '길드 현상수배' }]), { id: 'dummy', name: '허수아비' }]
+  { id: 'wolf', name: '길드 현상수배' }, { id: 'dummy', name: '허수아비' }]
 const slot = (i: number) => `${Math.floor(i / 6) + 1}-${i % 6 + 1}번`
 const moveTextOf = (name: (id: number) => string) => (m: Move) => m.kind === 'remove' ? `${name(m.a)} 빼기` : m.kind === 'add' ? `${name(m.a)} ${slot(m.to!)}에 넣기`
   : m.kind === 'replace' ? `${name(m.a)} → ${name(m.b!)}` : m.kind === 'swap' ? `${name(m.a)} ↔ ${name(m.b!)} 자리 바꾸기` : `${name(m.a)} ${slot(m.to!)}으로 옮기기`
