@@ -22,6 +22,8 @@ Windows 클라이언트 1.19.0 · 테이블 133 · 챕터 보스 및 허수아�
 |다른 채널|0x74AB2CE에서 GetAllGiveDamagePowerStatTypes를 순회하고 0x74AB3CE에서 채널값을 읽는다. 0x74AB54D의 StatUtil.MultStat 0x7601F80이 누적 피해에 (1000 + 채널 raw)/1000을 곱한다.|
 |최종뎀|0x74AE0EE~0x74AE11F는 별도 FinalDamage(80) 조회와 곱셈이다. 10285는 14020 op1의 최종뎀만 바꾼다. GiveDamagePower2·3을 스탯창 데미지나 최종뎀에 더하지 않는다.|
 
+**기공·스공 분류**: 작업의 IsBaseAttack || 피해를 내는 스킬 TriggerFlag의 ReplaceBaseAttack(0x2000)으로 DamageFlag.BaseAttack을 정한다 (GetDamageR.ProcessDamage 0x71A9A71~0x71A9AA9). 투사체 자식이 false로 발사돼도 자기 플래그로 기공이다. 부모 분류를 자식에 복사하지 않는다. 근거와 16직업 비율은 [combat-share-and-lifetime.md](combat-share-and-lifetime.md).
+
 썬콜은 대상 Ice, 불독은 시전자별 ArchMagePoison 수를 c로 둔다. 채널 2는 30c이며 40205 또는 50205 적용 시 50c로 **교체**한다. 채널 3은 일치하는 속성에만 40c다. 해당 두 채널에 다른 효과가 없고 c=5이면 일반 공격 중 속성 미일치는 ×1.15, 일치는 ×1.38, 교체 후 일치는 ×1.50이다. 불독 50295의 ArchMageBurn 추가분은 54061 op1의 채널 1이다. 복합 속성에서 두 항목이 동시에 매칭되는 경우는 미확인이다.
 
 ## 발동 횟수와 CC
@@ -49,6 +51,7 @@ Frozen.GetStateName 0x71A8D20과 StateController.IsImmuneToState 0x7610330의 CC
 ## 투사체·서번트·버프 계승
 
 - CreateProjectile.OnBegin 0x7060170 → CreateProjectileInternal 0x70604D0 → ProjectileContainer.CreateProjectile 0x7A58ED0은 생성이다. FireProjectile은 살아 있는 기존 투사체를 선택한다. 0x71A8757·0x71A876A·0x71A8789에서 횟수, resetNextFireTime, delayMs를 읽는다. 지연 예약은 0x7A5B020, 즉시 발사는 0x7A5AF10이다. 0x7A5AFDB~0x7A5AFE2에서 요청 수만큼 판정 후 참일 때만 0x7A5AFFB로 다음 시점을 다시 잡는다. 4회·100ms는 100ms 간격 4발이 아니다. 범위·생존·발사 제한에 따라 실제 적중 수가 달라진다.
+- 반사형(131040·132030·162030, 주기 없음·속도 12000)은 맞힌 대상을 제외 목록에 넣어 단일 보스에서 A→A 재타격이 없다. 무지연 첫 작업의 ProjectileFireCount는 0이고 성공 뒤 1 오른다. 133050 같은 파생 투사체는 별도 판정이다 ([combat-share-and-lifetime.md](combat-share-and-lifetime.md)).
 - 투사체 필드는 0x73105A0~0x7310609에서 비율 보정 후 고정량을 더한다. ResetNextTickTimeMs 0x7A5CCE0에서 구간 양 끝을 별도 보정하고 0x7A5CED2에서 추출한다. 0번과 1번을 각각 −200으로 바꿔도 고정 주기는 200ms만 줄어든다.
 
 ### 생성·발사·피해 시점별 판정
