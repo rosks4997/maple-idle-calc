@@ -46,7 +46,7 @@ function stripUnreleased(): Plugin {
   }
 }
 
-/** 배포 자동 새로고침: 빌드마다 version.txt에 빌드 번호를 쓰고, 앱은 같은 번호를 들고 있다가 다르면 새로고침 (src/main.tsx) */
+/** 배포 자동 새로고침: 빌드마다 version.txt에 빌드 번호를 쓰고, 앱은 같은 번호를 들고 있다가 다르면 새로고침 (src/app/main.tsx) */
 const BUILD = String(Date.now())
 const version: Plugin = { name: 'version', apply: 'build', generateBundle() { this.emitFile({ type: 'asset', fileName: 'version.txt', source: BUILD }) } }
 

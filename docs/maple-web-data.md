@@ -1,6 +1,6 @@
 # 바이퍼 계산기 연동 가이드
 
-[로컬 계산기와 이미지 찾기](viper/client/progression.html) · [TypeScript 계산 모듈](../src/engine/scrollJourney.ts) · [확률·비용 테스트](../src/engine/scrollJourney.test.ts)
+[로컬 계산기와 이미지 찾기](viper/client/progression.html) · [TypeScript 계산 모듈](../src/engine/growth/scrollJourney.ts) · [확률·비용 테스트](../src/engine/growth/scrollJourney.test.ts)
 
 Windows 클라이언트 **1.19.0**, 테이블 **133**을 2026-12-13에 확인했다. 추출할 때 설치 폴더의 게임 파일을 읽기만 했다. JSON의 `version.bundleSha256`으로 원본 버전을 비교할 수 있다. 예시 화면은 로컬 HTML로 열 수 있고, React 앱에는 새 탭이나 전역 상태를 추가하지 않았다.
 
@@ -120,7 +120,7 @@ const boost = treasureBoost(journey, 1, 90)
 ```powershell
 python scripts/export_maple_icons.py
 python scripts/build_progression.py
-npm test -- src/engine/scrollJourney.test.ts
+npm test -- src/engine/growth/scrollJourney.test.ts
 ```
 
 첫 번째 스크립트는 UnityPy로 아틀라스와 `docs/viper/client/progression-source.json`을 연결한다. 두 번째는 표와 저장된 가이드를 대조한 후 공개 폴더용 JSON을 만든다. 원본 데이터가 없는 환경에서도 계산 테스트는 작은 예제로 실행된다. 로컬 HTML 미리보기의 계산 코드와 JSON은 생성 시점의 복사본이다.

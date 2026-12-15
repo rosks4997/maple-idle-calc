@@ -20,8 +20,8 @@
 
 ## 직업 시뮬
 
-- [viper-combat.md](viper-combat.md), [viper-mp.md](viper-mp.md) — 바이퍼 (인게임 대조 완료, `src/engine/viper.ts`)
-- [job-sim-rules.md](job-sim-rules.md) — 바이퍼 외 직업 자료 해석 규칙 (`src/engine/jobSim.ts`)
+- [viper-combat.md](viper-combat.md), [viper-mp.md](viper-mp.md) — 바이퍼 (인게임 대조 완료, `src/engine/sim/jobs/viper.ts`)
+- [job-sim-rules.md](job-sim-rules.md) — 바이퍼 외 직업 자료 해석 규칙 (`src/engine/sim/jobSim.ts`)
 - 직업별 자료: [아크메이지(불,독)](archmage-fp-combat.md) · [아크메이지(썬,콜)](archmage-il-combat.md) · [비숍](bishop-combat.md) · [보우마스터](bowmaster-combat.md) · [신궁](marksman-combat.md) · [나이트로드](night-lord-combat.md) · [섀도어](shadower-combat.md) · [캡틴](captain-combat.md) · [히어로](hero-combat.md) · [팔라딘](paladin-combat.md) · [다크나이트](dark-knight-combat.md) · [소울마스터](soul-master-combat.md) · [플레임위자드](flame-wizard-combat.md) · [윈드브레이커](wind-breaker-combat.md) · [나이트워커](night-walker-combat.md)
 
 ## 성장

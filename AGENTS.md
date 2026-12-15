@@ -16,9 +16,9 @@ PR 전에 위 셋(test·tsc·lint)을 돌리고 결과를 그대로 보고하세
 
 ## 계산 구조
 
-- 흐름: 화면 입력(`src/store.ts` 프리셋) → `src/worth.ts`(시뮬 입력 만들기, 옵션 가치) → `src/engine/sim.ts`(시전 루프) → 상태별 타격 묶음(groups) × `src/engine/damage.ts` 1타 기대 피해.
-- 무거운 계산(추천·조합)은 워커: `src/calc.ts`, `src/calc.worker.ts`, `src/useCalc.ts`.
-- `sim.ts`는 16직업 공통. 직업 동작은 `Hooks` — 바이퍼는 `viper.ts`(인게임 대조로 손으로 맞춤), 나머지는 `jobSim.ts`(클라이언트 Operations 자료 해석). 직업별 손 보정은 `sim.ts`의 `HOOKS`에 등록.
+- 흐름: 화면 입력(`src/state/store.ts` 프리셋) → `src/calc/worth.ts`(시뮬 입력 만들기, 옵션 가치) → `src/engine/sim/sim.ts`(시전 루프) → 상태별 타격 묶음(groups) × `src/engine/sim/damage.ts` 1타 기대 피해.
+- 무거운 계산(추천·조합)은 워커: `src/calc/calc.ts`, `src/calc/calc.worker.ts`, `src/calc/useCalc.ts`.
+- `sim.ts`는 16직업 공통. 직업 동작은 `src/engine/sim/jobs/<직업>.ts` (자동 등록) — 바이퍼는 인게임 대조로 손으로 맞춘 것, 나머지는 `jobSim.ts`(클라이언트 Operations 자료 해석)를 그대로 부름. 직업별 손 보정은 그 직업 파일에서.
 - 버그는 공통 함수에서 고칩니다. 한 직업만 땜질하지 말고, 같은 함수를 부르는 곳을 모두 확인하세요. 공통 엔진을 고치면 16직업 결과가 바뀔 수 있으니 바뀐 직업·수치를 보고합니다.
 
 ## 꼭 지킬 것
@@ -27,7 +27,7 @@ PR 전에 위 셋(test·tsc·lint)을 돌리고 결과를 그대로 보고하세
 - **`src/data/*.json`은 클라이언트 추출 결과**(1.19.0, 테이블 133)입니다. 근거(테이블·행·함수 위치) 없이 숫자를 바꾸거나 지어내지 마세요. 모르는 값은 가정으로 두고 주석에 `(미확인 가정)`을 붙입니다.
 - 공유판(`--mode share`)에는 미출시 콘텐츠가 나오면 안 됩니다 (`src/data/unreleased.json`, `docs/unreleased.md`).
 - 게임 이미지·공식 글 원문을 저장소에 넣지 마세요. 클라이언트 복호화·키 추출 작업은 하지 않습니다.
-- 바이퍼 외 직업은 '검증 전'입니다. 인게임 대조 없이 `jobs.ts`의 `VERIFIED`에 넣지 마세요.
+- 바이퍼 외 직업은 '검증 전'입니다. 인게임 대조 없이 `jobData.ts`의 `VERIFIED`에 넣지 마세요.
 
 ## 코드 스타일
 

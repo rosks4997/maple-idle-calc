@@ -32,9 +32,13 @@ npm run build:share  # 공유판 빌드 (사이트와 같은 것, dist-share/)
 
 | 위치 | 내용 |
 |---|---|
-| `src/engine/` | 계산 (UI 없음). `sim.ts` 보스전 시뮬 공통 엔진, `viper.ts` 바이퍼 동작, `jobSim.ts` 그 밖의 직업 자료 해석, `damage.ts` 1타 피해 공식 |
-| `src/worth.ts` | 화면 입력(스탯·프리셋·보스) → 시뮬 입력, 옵션 한 줄 가치 |
-| `src/tabs/` | 화면 (탭별) |
+| `src/app/` | 화면 틀: 메뉴·도움말·단계별 입력·내 세팅, 공용 UI (`ui.tsx`) |
+| `src/state/` | 저장 자료 (`store.ts` 프리셋), NAS 동기화 |
+| `src/calc/` | 화면 입력 → 시뮬 입력·옵션 가치 (`worth.ts`), 무거운 계산 워커 (`calc.ts`·`useCalc.ts`) |
+| `src/engine/sim/` | 보스전 시뮬 (UI 없음). `sim.ts` 공통 엔진, `jobSim.ts` 직업 자료 해석, `damage.ts` 1타 피해 공식, `companionSim.ts` 동료 |
+| `src/engine/sim/jobs/` | 직업별 동작 (파일 이름 = 직업 id). `viper.ts`는 손으로 맞춘 것, 나머지는 자료 해석 그대로에서 시작 |
+| `src/engine/growth/` | 성장 계산: 장비·잠재·주문서·어빌리티·레벨업·유물·길드·전투력 |
+| `src/tabs/` | 화면 (boss·setup·gear·growth 묶음) |
 | `src/data/` | 클라이언트 추출 자료 (1.19.0, 테이블 133) |
 | `docs/` | 자료 근거·규칙 문서 → [docs/README.md](docs/README.md) |
 

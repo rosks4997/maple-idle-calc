@@ -19,7 +19,7 @@ npm test && npm run lint && npx tsc -b
 ```
 
 - 계산 로직을 바꿨으면 그 로직이 틀리면 실패하는 테스트를 하나 남겨 주세요 (`src/**/*.test.ts`, vitest).
-- 공통 엔진(`src/engine/sim.ts`, `jobSim.ts`, `damage.ts`)을 고치면 모든 직업 결과가 바뀔 수 있습니다. 어느 직업의 무엇이 얼마나 바뀌는지 PR에 적어 주세요.
+- 공통 엔진(`src/engine/sim/sim.ts`, `jobSim.ts`, `damage.ts`)을 고치면 모든 직업 결과가 바뀔 수 있습니다. 어느 직업의 무엇이 얼마나 바뀌는지 PR에 적어 주세요.
 - 화면 글·주석·커밋 메시지는 한국어로 씁니다.
 
 ## 근거 남기기
@@ -33,11 +33,11 @@ npm test && npm run lint && npx tsc -b
 
 ## 직업 시뮬 맞추기
 
-바이퍼 외 직업은 `src/engine/jobSim.ts`가 클라이언트 스킬 자료(`src/data/jobs/<직업>.json`, 규칙은 `docs/job-sim-rules.md`, 직업별 `docs/<직업>-combat.md`)를 그대로 해석합니다.
+바이퍼 외 직업은 `src/engine/sim/jobSim.ts`가 클라이언트 스킬 자료(`src/data/jobs/<직업>.json`, 규칙은 `docs/job-sim-rules.md`, 직업별 `docs/<직업>-combat.md`)를 그대로 해석합니다.
 
 - **자료 해석이 틀린 경우** (모든 직업에 해당하는 규칙): `jobSim.ts`나 `sim.ts`를 고칩니다.
-- **한 직업만 손으로 맞춰야 하는 경우**: `src/engine/<직업>.ts`에 `Hooks`를 만들고 `sim.ts`의 `HOOKS`에 한 줄 등록합니다. `src/engine/viper.ts`가 예시입니다.
-- 인게임 대조까지 끝났으면 `src/engine/jobs.ts`의 `VERIFIED`에 직업을 넣어 '검증 전' 안내를 끕니다.
+- **한 직업만 손으로 맞춰야 하는 경우**: `src/engine/sim/jobs/<직업>.ts`에서 `jobHooks(c)` 결과의 필요한 부분만 감쌉니다 (파일 이름 = 직업 id, 자동 등록). 완전히 손으로 짠 예시는 `viper.ts`.
+- 인게임 대조까지 끝났으면 `src/engine/sim/jobData.ts`의 `VERIFIED`에 직업을 넣어 '검증 전' 안내를 끕니다.
 
 ## 버그 제보
 

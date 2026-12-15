@@ -1,0 +1,27 @@
+// 장비 주·부 옵션 한 줄 수치. 공식: docs/gear-data.md '장비 한 줄의 실제 계산 순서' (클라이언트 확인)
+import gear from '../../data/gear-options.json'
+import sf from '../../data/starforce.json'
+
+interface Option { stat: string; minRaw: number; maxRaw: number; steps: number; factor: number }
+const options = gear.options as Record<string, Option>
+const factors = gear.factors as (number[] | null)[]
+/** 레벨 계수표에 있는 장비 레벨인지 */
+export const knownLevel = (level: number) => !!factors[level]
+const divisor = (stat: string) => (gear.stats as Record<string, { divisor: number }>)[stat]?.divisor ?? 1
+
+/** 원본 정수 수치. step: 1~steps (고정 옵션은 0) */
+export function optionRaw(optionId: number, level: number, step: number, star: number, slot: 'main' | 'sub', inscriptionRaw = 0): number {
+  const o = options[optionId]
+  const F = factors[level]?.[o.factor] ?? 1000
+  const base = Math.trunc(o.minRaw * F / 1000) + Math.trunc((o.maxRaw - o.minRaw) * Math.max(0, step) / Math.max(1, o.steps))
+  const bonus = sf.bonuses[star] ?? sf.bonuses[0]
+  const mult = 10 * (slot === 'main' ? bonus.mainPct : bonus.subPct)
+  return base + Math.trunc(base * mult / 1000) + inscriptionRaw
+}
+
+/** 이 레벨·성에서 나올 수 있는 표시값 (단계 1~N 순서). 화면 값이 몇 단계인지 맞춰 보는 용도 */
+export function optionValues(optionId: number, level: number, star: number, slot: 'main' | 'sub'): { stat: string; values: number[] } {
+  const o = options[optionId]
+  const steps = o.steps ? Array.from({ length: o.steps }, (_, i) => i + 1) : [0]
+  return { stat: o.stat, values: steps.map(k => optionRaw(optionId, level, k, star, slot) / divisor(o.stat)) }
+}

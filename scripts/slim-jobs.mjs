@@ -20,16 +20,19 @@ for (const f of readdirSync('src/data').filter(f => f.endsWith('-combat.json')))
     skills[id] = {
       // '○○ 연계 12031'의 번호는 화면에 안 보이게
       name: s.name?.replace(/ 연계 \d+$/, ' 연계') ?? null, step: s.heroSkill?.JobStep ?? null, req: s.heroSkill?.RequireLevel ?? null, type: s.heroSkill?.HeroSkillType ?? null,
-      trig: r.TriggerType ?? null, cond: r.TriggerCondition ?? null, chance: s.triggerChanceRaw ?? 1000, timer: r.TriggerTimeMs?.map(Number) ?? null,
-      cool: s.coolTimeMs, dur: s.durationMs, ticks: s.ticksMs, init: s.initialMinCoolTimeMs, flags: s.flags, src: s.levelSourceSkillId,
+      trig: r.TriggerType ?? null, cond: r.TriggerCondition ?? null, chance: s.triggerChanceRaw ?? 1000, timer: r.TriggerTimeMs?.map(x => isNaN(+x) ? x : +x) ?? null, // 식(#FastByAttackSpeed)은 문자열 그대로 (Number면 NaN → 발동 안 하던 것)
+      cool: s.coolTimeMs, dur: s.durationMs, ticks: s.ticksMs,
+      // 틱별 실행 작업 번호 (TickTimeMs '600[1:3]'). 목록 없는 틱 = null (전체 후보). docs/combat-timing-handoff.md 행동과 작업 선택
+      tickOps: s.tickOperations?.some(x => x.operationNos) ? s.tickOperations.map(x => x.operationNos ?? null) : undefined, init: s.initialMinCoolTimeMs, flags: s.flags, src: s.levelSourceSkillId,
       mp: mp.skills?.[id]?.mpBase ?? s.mp ?? 0, mpFixed: !!mp.skills?.[id]?.disableSkillLevel,
+      // 피해 큐 [q0, q1]은 합치지 않음 (q1은 거리 계수), dist = DistanceDelayMs
       dmg: s.damage.map(d => ({ op: d.operationNo, coef: d.coefficientRawLv1, dot: d.damageFlag === 'Dot', hits: d.hits, col: d.levelFactorColumn,
-        delay: d.delayMs, queue: d.queueDelayMs.reduce((a, b) => a + b, 0), ticks: d.castTicksMs ?? [], flags: d.flags, mastery: d.enabledByMasteryId,
+        delay: d.delayMs, queue: d.queueDelayMs.map(Number), dist: d.distanceDelayMs ?? 0, ticks: d.castTicksMs ?? [], flags: d.flags, mastery: d.enabledByMasteryId,
         boss: d.modStats.reduce((a, m) => a + (m.stat === 'AttackPowerToBoss' ? m.valueRaw : 0), 0) })),
       attr: r.AttrFlag ?? null, ops: r.Operations ?? [],
     }
   }
-  const projectiles = Object.fromEntries(Object.entries(c.projectiles ?? {}).map(([id, p]) => [id, { child: p.SkillIndex ?? [], tick: p.TickTimeMs?.[0] ?? null, tick2: p.TickTimeMs?.[1] ?? null, dur: p.DurationTimeMs ?? null, fires: p.MaxFireCount ?? null, cap: p.MaxProjectileCount ?? null }]))
+  const projectiles = Object.fromEntries(Object.entries(c.projectiles ?? {}).map(([id, p]) => [id, { child: p.SkillIndex ?? [], tick: p.TickTimeMs?.[0] ?? null, tick2: p.TickTimeMs?.[1] ?? null, dur: p.DurationTimeMs ?? null, fires: p.MaxFireCount ?? null, cap: p.MaxProjectileCount ?? null, speed: p.SpeedMms }]))
   const states = Object.fromEntries(Object.entries(c.states ?? {}).filter(([, s]) => (s.MaxStack ?? 1) > 1).map(([k, s]) => [k, s.MaxStack]))
   const out = {
     job, name, main: cfg.mainStat ?? 'Str', sub: cfg.subStat ?? 'Dex', base: cfg.baseAttackIds, actives: cfg.heroActiveIds,
