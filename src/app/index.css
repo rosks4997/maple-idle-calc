@@ -566,6 +566,7 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
   .pane { display: block; columns: 2; column-gap: var(--sp-4); }
   .pane > * { break-inside: avoid; margin-bottom: var(--sp-4); }
   /* 보스: 왼쪽 보스 시뮬·수치, 오른쪽 하위 탭 + 추천/분석 (흘리지 않고 단 고정) */
+  .pane > .one { column-span: all; max-width: 760px; } /* 홈: 카드 2~3장이라 한 단 */
   .pane > .split { column-span: all; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
 }
 

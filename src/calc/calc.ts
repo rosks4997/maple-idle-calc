@@ -6,7 +6,7 @@ import { simTotal } from '../engine/sim/sim'
 import { bestStage, bestSubDelays, bestSummon, recommendCompanions, recommendRelics, needMul, spread, verdict, type Combo } from './combo'
 import { optimizePlan } from './optimize'
 import { activeId, findPreset, type StatsData, type StoreData } from '../state/store'
-import { GROWTH_STEPS, bossWorth, mpInput, targetStage, type CustomTarget } from './worth'
+import { bossWorth, mpInput, targetStage, type CustomTarget } from './worth'
 
 /** 헤더: 깰 수 있는 최고 챕터 보스, 다음 보스 진행도 */
 export function summaryOf(s: StoreData) {
@@ -83,12 +83,15 @@ export function bossExtras({ store, stage, custom, relicId, summonPick, job }: B
 /** 홈: 목표 보스 판정(추천 소환 시점) + 지금 가장 효율 좋은 옵션 한 줄 3개 */
 function homeOf(store: StoreData) {
   const stage = targetStage(store)
-  const w = bestSummon(store, stage, undefined).w
+  const { w, at } = bestSummon(store, stage, undefined)
   if (!w.sim) return null
+  const sim = w.sim
+  // 도전 전 체크: 운 범위(보스 탭 판정 괄호와 같은 spread), 추천 소환 시각, 70초 경계 스킬
+  const luck = spread(store, stage, undefined, activeId(store, 'relic'), at ?? undefined, w)?.luck ?? null
+  const edge = (sim.edge ?? []).map(e => ({ name: sim.bySkill.find(b => b.sid === e.sid)?.name ?? String(e.sid), at: e.at, late: e.late }))
   const v = verdict(w)
   const mul = needMul(w)
-  const top = GROWTH_STEPS.map(([k, d, label]) => ({ label, value: w.gain(k, d) })).sort((a, b) => b.value - a.value).slice(0, 3)
-  return { stage, kill: v?.kill ?? null, done: v?.done ?? 0, need: v?.kill == null && mul != null && Number.isFinite(mul) ? mul - 1 : null, top }
+  return { stage, kill: v?.kill ?? null, done: v?.done ?? 0, need: v?.kill == null && mul != null && Number.isFinite(mul) ? mul - 1 : null, luck, at, edge, timeMs: w.timeMs }
 }
 
 export interface ComboArgs { kind: 'relic' | 'comp'; store: StoreData; stage: string; custom?: CustomTarget; relicId: string; summonAt?: number; auto?: boolean }

@@ -13,7 +13,7 @@ import { powerText } from '../../engine/growth/combatPower'
 import { bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
 import BossPattern from './BossPattern'
 import ComboCard from './ComboCard'
-import { DpsChart, Sequence, big, hpPct, pctOf } from './SimCharts'
+import { DpsChart, Sequence, big, hpPct, luckText, pctOf } from './SimCharts'
 import { activesOf } from '../setup/Skills'
 import { DEFAULT_JOB, MOVE_ONLY, VERIFIED, jobData } from '../../engine/sim/jobData'
 
@@ -129,10 +129,7 @@ export default function Boss({ store, update, goStats }: Props) {
   // 판정 옆 괄호: 확률 운 범위 (점수 → 초 / 남은 HP). 성공·실패가 섞이면 그렇게 표시
   const luckNote = (() => {
     if (!sp || (!bossHp && guild !== 'wolf')) return '' // 토벌전 점수·허수아비는 아래 오차 범위 줄만
-    const [lo, hi] = sp.luck
-    if (lo > 1) return ` (${Math.ceil((2 - hi) * 1000)}~${Math.ceil((2 - lo) * 1000)}초)`
-    if (hi > 1) return ' (운 따라 실패)'
-    return ` (${hpPct(1 - hi)}~${hpPct(1 - lo)})`
+    return luckText(sp.luck)
   })()
   // 전투력(스탯창 그대로) vs 실투력(보스 딜에 상관없는 항목 뺀 같은 식)
   const sd = findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data

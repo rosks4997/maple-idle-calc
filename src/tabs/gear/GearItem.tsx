@@ -55,7 +55,10 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
   const r = gear[part] ?? {}
   const e = items[part] ?? {}
   const it = e.item ? itemById.get(e.item) : undefined
-  const star = r.star ?? 0
+  // 끄는 동안은 이 화면만 갱신, 놓을 때 저장 (움직일 때마다 저장하면 앱 전체 재계산·워커 계산이 돌아 렉)
+  const [drag, setDrag] = useState<number | null>(null)
+  const star = drag ?? r.star ?? 0
+  const commitStar = () => { if (drag != null) { set(g => { g.star = drag }); setDrag(null) } }
   const bonus = sf.bonuses[star]
   // 등급·티어가 바뀌면 일반 장비 우선. 주 옵션 구성이 달라지면 입력값 버림
   // 장비 바꾸기 (등급·티어·출처 공통). 주 옵션 구성이 다르면 버리고, 부 옵션은 새 장비 칸에 맞는 것만 남김
@@ -157,7 +160,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
       <div className="row">
         <span className="hint" style={{ minWidth: '4.5em' }}>스타포스</span>
         <input type="range" className="grow" min={0} max={sf.maxStar} value={star} aria-label="스타포스"
-          onChange={e => set(g => { g.star = +e.target.value })} />
+          onChange={e => setDrag(+e.target.value)} onPointerUp={commitStar} onKeyUp={commitStar} onBlur={commitStar} />
         <b style={{ minWidth: '3em', textAlign: 'right' }}>★{star}</b>
       </div>
       {star > 0 && <small className="hint">
