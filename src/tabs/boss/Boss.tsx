@@ -122,6 +122,14 @@ export default function Boss({ store, update, goStats }: Props) {
     const [a, b] = lo > 1 ? [hi, lo] : [lo, hi] // 클리어 시간은 빠른 쪽부터
     return spText(a) === spText(b) ? spText(a) : `${spText(a)} ~ ${spText(b)}`
   }
+  // 판정 옆 괄호: 확률 운 범위 (점수 → 초 / 남은 HP). 성공·실패가 섞이면 그렇게 표시
+  const luckNote = (() => {
+    if (!sp || (!bossHp && guild !== 'wolf')) return '' // 토벌전 점수·허수아비는 아래 오차 범위 줄만
+    const [lo, hi] = sp.luck
+    if (lo > 1) return ` (${Math.ceil((2 - hi) * 1000)}~${Math.ceil((2 - lo) * 1000)}초)`
+    if (hi > 1) return ' (운 따라 실패)'
+    return ` (${pctOf(1 - hi)}~${pctOf(1 - lo)})`
+  })()
   // 전투력(스탯창 그대로) vs 실투력(보스 딜에 상관없는 항목 뺀 같은 식)
   const sd = findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data
   const { power, real, shown } = powerOf(store, sd)
@@ -155,7 +163,7 @@ export default function Boss({ store, update, goStats }: Props) {
             {/* 판정: 대표 숫자 하나를 크게, 나머지는 줄 맞춘 보조 정보 */}
             <div className="verdict" data-ok={clear || undefined}>
               <span>{clear ? '클리어 예상' : '실패 예상'}</span>
-              <b>{clear ? `약 ${kt}초` : `HP ${pctOf(1 - (vd?.done ?? 0))} 남음`}</b>
+              <b>{clear ? `약 ${kt}초` : `HP ${pctOf(1 - (vd?.done ?? 0))} 남음`}{luckNote && <small className="hint">{luckNote}</small>}</b>
               <div className="summary-bar"><i style={{ width: `${Math.min(100, (vd?.done ?? 0) * 100)}%` }} /></div>
               <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
               {clear ? <div className="kv"><span>딜 여유</span><b>{pctOf(sim.total / effHp - 1)}</b></div>

@@ -56,7 +56,13 @@ export function Sequence({ sim, name, base }: { sim: SimResult; name: (sid: numb
       {[...bySkill].map(([sid, ts]) => row(`${name(sid)} ×${ts.length}`, ts.map((t, i) => <rect key={i} x={t} width={T / 200} y={1} height={8} className="tick"><title>{`${(t / 1000).toFixed(1)}초`}</title></rect>), `s${sid}`))}
       {sim.bars.map(b => row(b.name, b.spans.map(([s, e], i) => <rect key={i} x={s} width={Math.max(e - s, T / 300)} y={2} height={6} className={b.debuff ? 'debuff' : 'buff'}><title>{`${(s / 1000).toFixed(1)}~${(e / 1000).toFixed(1)}초`}</title></rect>), `b${b.name}`))}
       <div className="sim-axis"><span>0초</span><span>{T / 2000}초</span><span>{T / 1000}초</span></div>
-      <small className="hint">점 = 시전, 주황 막대 = 내 버프, 빨간 막대 = 보스에게 건 디버프</small>
+      {/* 범례: 막대 색은 index.css .sim-row .tick/.buff/.debuff와 같게 */}
+      <div className="sim-legend">
+        <span><i className="lg-tick" />스킬 시전</span>
+        <span><i className="lg-buff" />내 버프 지속</span>
+        <span><i className="lg-debuff" />보스 디버프 지속</span>
+        <span>PC는 마우스를 올리면 시각</span>
+      </div>
     </div>
   )
 }

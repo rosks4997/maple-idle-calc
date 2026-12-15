@@ -52,8 +52,8 @@ export function viperHooks({ inp, T, tr, hits, casts, ready, coolLen, buff }: Ct
       const coef = Math.trunc(d.coefficientRawLv1 * F(d.levelFactorColumn, lvOf(sid)) / 1000) / 10
       const n = d.hits + (hitsAdd[`${sid}:${d.operationNo}`] ?? 0)
       const g = 1 + (give[sid] ?? 0) / 1000
-      const when = t + d.delayMs + d.queueDelayMs.reduce((a, b) => a + b, 0) // 두 지연 합산 (미확인 가정)
-      if (when >= T) continue
+      const when = t + d.delayMs + d.queueDelayMs.reduce((a, b) => a + b, 0) // 행동 틱(t) 뒤 큐 지연 (노틸러스: 700/배속 → 2000ms, docs/nautilus-timing.md Codex 확인). DelayMs와 큐가 둘 다 있을 때 합산은 미확인 가정
+      if (when >= T) continue // 제한시간 넘어 도착하는 큐 피해는 버림 (종료 틱 처리 순서는 미확인 가정)
       const dot = d.damageFlag === 'Dot'
       hits.push({ t: when, c, sid, pct: coef * n * g * (1 + (skillFd[sid] ?? 0) / 100), base, boss: (bossAdd[sid] ?? 0), dot })
       // 전함 노틸러스 파이널 어택: 공격(지속 피해 제외)마다 30%, 쿨 1초 → 기대 빈도로 누적

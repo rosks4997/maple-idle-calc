@@ -430,6 +430,9 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 .sim-row .tick { fill: var(--text); }
 .sim-row .buff { fill: var(--accent); opacity: .75; }
 .sim-row .debuff { fill: #e15759; opacity: .8; }
+.sim-legend .lg-tick { width: 3px; background: var(--text); }
+.sim-legend .lg-buff { width: 16px; background: var(--accent); opacity: .75; }
+.sim-legend .lg-debuff { width: 16px; background: #e15759; opacity: .8; }
 .boss-skill { display: grid; grid-template-columns: 5em 1fr; gap: 0 var(--sp-2); font-size: .88rem; }
 .boss-skill small { grid-column: 2; }
 
