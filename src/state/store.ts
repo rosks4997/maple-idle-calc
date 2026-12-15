@@ -25,6 +25,8 @@ export interface CompanionPreset { main: string | null; subs: (string | null)[];
 
 export const SUB_COMPANION_SLOTS = 6
 export const MAX_RELIC_SLOTS = 5
+/** 점프 한 번에 못 때리는 시간 기본값 (settings.bossJumpMs 설명 참고) */
+export const JUMP_MS = 400
 
 export interface Inventory {
   relics: Record<string, OwnedRelic>
@@ -54,7 +56,7 @@ export interface Settings {
   relicsOff?: boolean
   /** 보스가 나에게 거는 기절·빙결: 점프로 피함(기본, 수동 플레이) · 맞음 · 뺌 (B05) */
   bossCc?: 'jump' | 'hit' | 'off'
-  /** 점프로 피할 때 한 번에 못 때리는 시간 ms (기본 700, 추정) */
+  /** 점프로 피할 때 한 번에 못 때리는 시간 ms. 기본 400 = 바이퍼는 공중 공격 가능, 자동 예약은 상승 중(약 400ms)만 대기 (docs/jump-timing.md, Codex 확인 · 실제 재개 틱은 미확인 가정) */
   bossJumpMs?: number
   /** 회피 − 명중 차이(0~100)별 회피 확률(1000분율). 없으면 근사 곡선. */
   avoidChanceByGap?: number[]

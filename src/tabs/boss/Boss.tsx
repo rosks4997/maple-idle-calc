@@ -7,7 +7,7 @@ import { jobLevel } from '../../engine/sim/skillLevel'
 import { needMul, verdict } from '../../calc/combo'
 import { GUILD } from '../../engine/growth/guild'
 import GuildPanel from './GuildPanel'
-import { activeId, findPreset, selectStats, relicsOffOf, SKILL_SLOTS, type SkillPreset, type StatsData, type StoreData } from '../../state/store'
+import { activeId, findPreset, selectStats, relicsOffOf, SKILL_SLOTS, JUMP_MS, type SkillPreset, type StatsData, type StoreData } from '../../state/store'
 import { Bars, Button, Card, Check, Field, Fold, NumberInput, Select, Stat, ThumbRow, useIcons } from '../../app/ui'
 import { powerText } from '../../engine/growth/combatPower'
 import { bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
@@ -225,7 +225,7 @@ export default function Boss({ store, update, goStats }: Props) {
                 </Select>
               </Field>
               {(store.settings.bossCc ?? 'jump') === 'jump' && <Field label="점프 한 번에 못 때리는 시간 (ms)">
-                <NumberInput min={0} max={3000} value={store.settings.bossJumpMs ?? 700} onValue={v => update(d => { d.settings.bossJumpMs = Math.max(0, Math.min(3000, Math.round(v))) })} />
+                <NumberInput min={0} max={3000} value={store.settings.bossJumpMs ?? JUMP_MS} onValue={v => update(d => { d.settings.bossJumpMs = Math.max(0, Math.min(3000, Math.round(v))) })} />
               </Field>}
             </div>
           </Fold>

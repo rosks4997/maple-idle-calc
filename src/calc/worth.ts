@@ -12,7 +12,7 @@ import { mergeFx, relicModel, subOption, swapRelicStats, type RelicFx } from '..
 import { MP_POTION_COOL, MP_REGEN_BASE, clearCheck, potionAmount, simTotal, simulateAvg, type BossEvent, type SimInput } from '../engine/sim/sim'
 import { usesBossHp } from '../engine/sim/companionSim'
 import { GUILD, GUILD_SKILLS, NOBLESSE, downWindows, type GuildKind } from '../engine/growth/guild'
-import { activeId, findPreset, relicsOffOf, type CompanionPreset, type RelicPreset, type SkillPreset, type StatsData, type StoreData } from '../state/store'
+import { activeId, findPreset, JUMP_MS, relicsOffOf, type CompanionPreset, type RelicPreset, type SkillPreset, type StatsData, type StoreData } from '../state/store'
 
 /** 현재 챕터 보스 상대 제한시간 딜(스킬 프리셋 로테이션 시뮬) 증가율(%) — 캐릭터 탭 활성 스탯·연결된 스킬 프리셋 기준 */
 /** custom: 보스 대신 허수아비 같은 직접 설정한 대상 (방어력·시간·CC 면역·동료 소환 시점) */
@@ -167,7 +167,7 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
     bonus: bonus.slice(0, 4).map((b, i) => b + jobs[i]), allBonus: bonus[4] + all, masteries, slots: sl, durationMs: cb?.timeLimitMs ?? 60000, ccImmune: cb?.ccImmune, companion, relic, rng, mp: m ?? undefined, buffRaw,
     bossBuff: custom ? undefined : fight.buffs, openWeakAt: custom ? undefined : fight.openAt, // 허수아비·길드엔 챕터 보스 버프가 없음 (천도나무용 명약이 배경 스테이지 따라 켜지던 것, Codex 점검 ④)
     playerCc: custom || store.settings.bossCc === 'off' ? undefined
-      : bossCc(boss.stage, cb?.timeLimitMs ?? 60000, raw.power?.avoid ?? 0, curve, store.settings.bossCc === 'hit' ? undefined : store.settings.bossJumpMs ?? 700),
+      : bossCc(boss.stage, cb?.timeLimitMs ?? 60000, raw.power?.avoid ?? 0, curve, store.settings.bossCc === 'hit' ? undefined : store.settings.bossJumpMs ?? JUMP_MS),
   })
   const sim = hasStats ? run(stats) : null
   const lvs = baseLevels.map((b, i) => b + (bonus[i] ?? 0)) // 차수별 실제 스킬 레벨 (모든 스킬 레벨 추가분은 extra로 따로)
