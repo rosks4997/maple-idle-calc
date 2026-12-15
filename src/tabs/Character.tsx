@@ -51,7 +51,8 @@ const AI_FIELDS = [
 export default function Character({ store, update, goBoss }: Props) {
   // 고른 스탯 프리셋은 저장해서 동료·유물·장비·주문서 탭이 같은 세트로 열리게 함
   const presetId = activeId(store, 'stats')
-  const setPresetId = (id: string) => update(d => { d.settings.activeStats = id })
+  // 보스 탭에서 보던 콘텐츠의 프리셋으로도 기억 (보스 탭에서 고른 것과 같음)
+  const setPresetId = (id: string) => update(d => { d.settings.activeStats = id; const c = d.settings.bossContent ?? 'chapter'; (d.settings.contentStats ??= {})[c] = id })
   const { profile } = store
 
   const [aiOpen, setAiOpen] = useState(false)

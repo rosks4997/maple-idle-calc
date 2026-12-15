@@ -97,7 +97,18 @@ export default function Boss({ store, update, goStats }: Props) {
 
   const nameOf = (sid: number) => sid === -1 ? '동료 소환' : sid === 112030 ? '씨 서펜트 버스트' : sim?.bySkill.find(x => x.sid === sid)?.name ?? jobData(job).skills[sid]?.name ?? name(sid)
 
-  if (!sim) return <Card title="보스"><div className="stack"><p className="hint">스탯을 넣으면 챕터 보스를 깰 수 있는지 계산해요.</p>
+  // 콘텐츠·스탯 프리셋 고르기: 빈 프리셋을 골라 시뮬이 없을 때도 보여야 다시 바꿀 수 있음
+  const head = <>
+    <div className="seg" role="tablist">
+      {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
+    </div>
+    <Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
+      <Select value={activeId(store, 'stats')} onChange={e => pickStats(e.target.value)}>
+        {store.presets.stats.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+      </Select>
+    </Field>
+  </>
+  if (!sim) return <Card title="보스"><div className="stack">{head}<p className="hint">이 프리셋에 스탯을 넣으면 보스를 깰 수 있는지 계산해요.</p>
     {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
   const vd = verdict(bw)
   // score 단위 → 화면 (score: 클리어면 2 - 초/1000, 아니면 깎은 비율, 허수아비는 총 피해)
@@ -121,14 +132,7 @@ export default function Boss({ store, update, goStats }: Props) {
       {/* 보스 선택과 판정은 하위 화면과 상관없이 항상 위에 */}
       <Card title="보스 시뮬" sub="활성 스탯 + 연결 스킬 프리셋, 순서대로 쿨마다 사용 (자동 끈 칸·동료도 쓴다고 봄)">
         <div className="stack">
-          <div className="seg" role="tablist">
-            {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
-          </div>
-          <Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
-            <Select value={activeId(store, 'stats')} onChange={e => pickStats(e.target.value)}>
-              {store.presets.stats.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </Select>
-          </Field>
+          {head}
           {!VERIFIED.has(job) && <div className="notice">
             <b>{jobData(job).name}: 검증 전</b>
             <small> 클라이언트 스킬 자료를 그대로 해석한 결과라 게임과 다를 수 있어요 (바이퍼만 실측 대조).{sim.unsupported ? ` 아직 해석 못 하는 동작: ${sim.unsupported.join(', ')}` : ''}</small>
