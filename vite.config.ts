@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 
 /**
@@ -33,6 +33,7 @@ function stripUnreleased(): Plugin {
     closeBundle() {
       const edit = (f: string, fn: (j: Record<string, unknown>) => void) => {
         const p = `${outDir}/maple/${f}`
+        if (!existsSync(p)) return // 게임 이미지·자료(public/maple)가 없는 클론 (공개 저장소)
         const j = JSON.parse(readFileSync(p, 'utf8')); fn(j); writeFileSync(p, JSON.stringify(j))
       }
       edit('equipment.json', j => { j.gear = (j.gear as { id: number }[]).filter(x => !gone.has(String(x.id))) })

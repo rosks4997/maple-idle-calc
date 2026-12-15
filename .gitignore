@@ -4,7 +4,6 @@ dist/
 docs/now/raw/
 docs/viper/client/
 __pycache__/
-data/accuracy.json
 public/maple/
 docs/combat-stats.md
 data/my-*.json
