@@ -22,5 +22,36 @@ export function cubeOutlook(dist: W[], cur: number, top: number) {
   const desc = [...dist].sort((a, b) => b.w - a.w)
   let q = 0, sum = 0, t = desc[0]?.w ?? 0
   for (const d of desc) { q += d.p; sum += d.p * d.w; t = d.w; if (q >= top - eps) break }
-  return { pBetter, keepGain, atLeast, t, q, tries: q > 0 ? 1 / q : Infinity, gain: q > 0 ? sum / q - cur : 0 }
+  // 지금이 이미 기준(t) 이상이면 목표 달성 → 상승 0. 안 그러면 상위 10% 안(6.6%)인데도 '상위 10% 평균 - 지금'이 +로 나와
+  // 다시 돌리라고 했음 (기준~지금 사이로 떨어져 약해질 수 있는데, 위쪽 꼬리가 두꺼우면 평균만 높아서)
+  return { pBetter, keepGain, atLeast, t, q, tries: q > 0 ? 1 / q : Infinity, gain: q > 0 && cur < t - eps ? sum / q - cur : 0 }
+}
+
+/** 기억하기로 k번 돌렸을 때 기대값 E[max(cur, X1..Xk)] (나쁜 결과는 버리고 좋은 것만 남김) */
+export function keepValue(dist: W[], cur: number, k: number) {
+  let F = 0, prev = 0, e = 0
+  for (const d of [...dist].sort((a, b) => a.w - b.w)) { F += d.p; const Fk = F ** k; e += Math.max(d.w, cur) * (Fk - prev); prev = Fk }
+  return e + cur * (1 - prev) // 확률 합 오차 몫
+}
+
+export interface KeepCand { id: string; kind: 'pot' | 'add'; dist: W[]; cur: number }
+/**
+ * 가진 큐브·메모리얼 스크롤로 기억하기 돌리기 계획: 한 번씩, 다음 1회 기대 상승이 가장 큰 곳에 씀 (부위마다 기대 상승이 줄어들어서 이 순서가 최선).
+ * mode 'gain'이면 같음 (기억하기는 1회 = 큐브 1개라 효율 = 오르는 폭). 기억하기 1회 = 큐브 1 + 메모리얼 1 (gear-options.json keepCost)
+ * ponytail: 등급 업(확률·보장 횟수)은 안 셈, 메모리얼 없이 남는 큐브는 화면의 목표 방식 순서로. 5000회에서 끊음
+ */
+export function planKeep(cands: KeepCand[], cubes: Record<'pot' | 'add', number>, memorial: number) {
+  const n = new Map(cands.map(c => [c.id, 0])), ev = new Map(cands.map(c => [c.id, c.cur]))
+  const next = new Map(cands.map(c => [c.id, keepValue(c.dist, c.cur, 1)]))
+  const left = { ...cubes }
+  let mem = memorial
+  for (let it = 0; mem > 0 && it < 5000; it++) {
+    let best: KeepCand | null = null, bg = 1e-9
+    for (const c of cands) if (left[c.kind] > 0) { const g = next.get(c.id)! - ev.get(c.id)!; if (g > bg) { bg = g; best = c } }
+    if (!best) break
+    const k = n.get(best.id)! + 1
+    n.set(best.id, k); ev.set(best.id, next.get(best.id)!); next.set(best.id, keepValue(best.dist, best.cur, k + 1))
+    left[best.kind]--; mem--
+  }
+  return { rolls: n, gain: cands.reduce((t, c) => t + ev.get(c.id)! - c.cur, 0), gainOf: ev, left, memLeft: mem }
 }

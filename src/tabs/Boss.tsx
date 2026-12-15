@@ -7,8 +7,8 @@ import { jobLevel } from '../engine/skillLevel'
 import { needMul, verdict } from '../combo'
 import { GUILD } from '../engine/guild'
 import GuildPanel from './GuildPanel'
-import { activeId, findPreset, relicsOffOf, SKILL_SLOTS, type SkillPreset, type StatsData, type StoreData } from '../store'
-import { Bars, Button, Card, Check, Field, Fold, NumberInput, Select, Stat, Thumb, ThumbRow, useIcons } from '../ui'
+import { activeId, findPreset, selectStats, relicsOffOf, SKILL_SLOTS, type SkillPreset, type StatsData, type StoreData } from '../store'
+import { Bars, Button, Card, Check, Field, Fold, NumberInput, Select, Stat, ThumbRow, useIcons } from '../ui'
 import { powerText } from '../engine/combatPower'
 import { bossWorth, powerOf, targetStage, type CustomTarget } from '../worth'
 import BossPattern from './BossPattern'
@@ -35,7 +35,6 @@ export default function Boss({ store, update, goStats }: Props) {
     const p = d.settings.contentStats?.[c]
     if (p && d.presets.stats.some(x => x.id === p)) d.settings.activeStats = p
   })
-  const pickStats = (id: string) => update(d => { d.settings.activeStats = id; (d.settings.contentStats ??= {})[content] = id })
   // 목표 보스는 앱 공통 (홈·성장 추천·효율 계산이 같은 보스를 봄)
   const stage = targetStage(store)
   const setStage = (v: string) => update(d => { d.settings.target = v })
@@ -89,7 +88,9 @@ export default function Boss({ store, update, goStats }: Props) {
   // 추천 세팅은 워커에서 (계산 중에도 화면이 안 멈춤). 계산 내용은 src/optimize.ts
   const optimize = (from?: number[]) => calc('optimize', { store, stage, custom: runCustom, relicId, bestAt, summonAt, pool, job, from }, true)
 
-  const skillRow = (sl: (number | null)[]) => sl.map(id => id == null ? { label: '' } : { src: icons?.skills[id], pixel: true, label: name(id) })
+  // 추천 칸 중 지금 프리셋의 같은 칸과 다른 것 표시 (off = 페이지 시작 칸)
+  const curSlots = findPreset<SkillPreset>(store, 'skill', activeId(store, 'skill')).data.slots ?? []
+  const skillRow = (sl: (number | null)[], off = 0) => sl.map((id, i) => ({ ...(id == null ? { label: '' } : { src: icons?.skills[id], pixel: true, label: name(id) }), mark: id != null && id !== curSlots[off + i]?.id }))
 
   const apply = (slots: (number | null)[]) => update(d => {
     const p = findPreset<SkillPreset>(d, 'skill', activeId(d, 'skill'))
@@ -104,11 +105,11 @@ export default function Boss({ store, update, goStats }: Props) {
     <div className="seg" role="tablist">
       {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
     </div>
-    <Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
-      <Select value={activeId(store, 'stats')} onChange={e => pickStats(e.target.value)}>
+    <div className="pc-hide"><Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
+      <Select value={activeId(store, 'stats')} onChange={e => update(d => selectStats(d, e.target.value))}>
         {store.presets.stats.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
       </Select>
-    </Field>
+    </Field></div>{/* PC는 왼쪽 내 세팅에 있음 */}
   </>
   if (!sim) return <Card title="보스"><div className="stack">{head}<p className="hint">이 프리셋에 스탯을 넣으면 보스를 깰 수 있는지 계산해요.</p>
     {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
@@ -234,12 +235,12 @@ export default function Boss({ store, update, goStats }: Props) {
       </div>
       <div className="stack">
       {/* 판정·수치·조건은 늘 보이고, 아래만 추천 세팅 / 상세 분석으로 나눔 */}
-      <div className="seg sub-tabs" role="tablist">
+      <div className="seg" role="tablist">
         {(['추천', '분석'] as const).map(v => <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>{v === '추천' ? '추천 세팅' : '상세 분석'}</button>)}
       </div>
       <div className="stack" style={view === '추천' ? { minHeight: '100vh' } : { display: 'none' }}>
       {/* 계산 버튼과 결과(합계)를 먼저, 스킬별 제외 효과는 아래 따로 */}
-      <Card title="스킬 세팅 추천" sub="스킬 순서·구성을 바꿔 보며 보스전 딜이 가장 큰 세팅을 찾아요">
+      <Card title="스킬 세팅 추천" sub="이 보스에서 딜이 가장 큰 순서·구성">
         <div className={exStale ? 'stack stale' : 'stack'} aria-busy={exStale}>
           <Button variant={plan && plan !== 'busy' ? undefined : 'primary'} disabled={plan === 'busy'} onClick={() => {
             const prev = plan && plan !== 'busy' ? plan : null
@@ -255,9 +256,10 @@ export default function Boss({ store, update, goStats }: Props) {
               <b>+{(plan.total / plan.base * 100 - 100).toFixed(2)}%</b>
               {plan.at != null && plan.at !== summonAt && <small className="hint">동료 소환 {plan.at / 1000}초 기준 (적용하면 소환 시점은 다시 추천)</small>}
             </div>
+            <small className="hint">테두리 = 지금과 달라지는 칸</small>
             {[0, 1].map(pg => <div key={pg} className="skill-page">
               <small className="hint">{pg + 1}페이지</small>
-              <ThumbRow items={skillRow(plan.full.slice(pg * 6, pg * 6 + 6))} size={36} />
+              <ThumbRow items={skillRow(plan.full.slice(pg * 6, pg * 6 + 6), pg * 6)} size={36} />
             </div>)}
             <div className="stack" style={{ gap: 4 }}>
               {plan.moves.map((m, i) => <div key={i} className="kv"><span>{moveText(m)}</span><b>+{m.gain.toFixed(2)}%</b></div>)}
@@ -274,22 +276,29 @@ export default function Boss({ store, update, goStats }: Props) {
             </div>
             <Button variant="primary" onClick={() => { apply(plan.full); setPlan(null); setSummonPick(null) }}>'{findPreset(store, 'skill', activeId(store, 'skill')).name}' 스킬 프리셋에 적용 (12칸 교체)</Button>
           </> : <small className="hint">지금 세팅이 가장 좋아요 (0.1% 넘게 오르는 변화 없음).</small>)}
-          <small className="hint">{job === DEFAULT_JOB ? '아직 안 넣은 것: 보스 공격(생존). 가정: 데미지 지연 합산, 파이널 어택 30% 기대값, 럭키 다이스 평균, 챕터 보스는 CC 면역이라 기절·상태이상 데미지 없음.'
-            : '아직 안 넣은 것: 보스 공격(생존), 버프 지속시간 증가. 가정: 발동 확률은 기대값(무작위로 하나 고르는 작업은 비율대로 돌아가며), 스탯창은 전투 밖 상태(타이머·발동 버프 꺼짐), HP·MP 가득, 챕터 보스는 CC 면역.'}</small>
         </div>
       </Card>
 
-      <Card title="지금 스킬별 제외 효과" sub="빼면 딜이 얼마나 변하나 · +면 빼는 게 이득">
-        <div className={exStale ? 'stack stale' : 'stack'} style={{ gap: 6 }} aria-busy={exStale}>
-          {drops.map(x => (
-            <div key={x.id} className="kv" style={{ alignItems: 'center' }}>
-              <span className="row" style={{ gap: 8, flexWrap: 'nowrap', minWidth: 0 }}><Thumb src={icons?.skills[x.id]} pixel size={28} />{name(x.id)}</span><b style={{ color: x.d > 0 ? 'var(--accent-text)' : undefined }}>{x.d > 0 ? '+' : ''}{x.d.toFixed(2)}%</b>
-            </div>
-          ))}
+      {/* 한 줄에 하나씩이면 12줄이라 아이콘 격자로 (값은 아이콘 아래). 빼는 게 이득이면 테두리 */}
+      <Card title="지금 스킬별 제외 효과" sub="빼면 딜 변화 · 테두리 = 빼는 게 이득">
+        <div className={exStale ? 'stale' : undefined} aria-busy={exStale}>
+          <ThumbRow size={36} items={drops.map(x => ({ src: icons?.skills[x.id], pixel: true, label: name(x.id), sub: `${x.d > 0 ? '+' : ''}${x.d.toFixed(1)}%`, mark: x.d > 0 }))} />
         </div>
       </Card>
 
-      <ComboCard store={store} update={update} stage={stage} custom={runCustom} relicId={relicId} summonAt={summonAt} auto={summonPick == null && bestAt != null} bw={bw} />
+      {(['relic', 'comp'] as const).map(k => <ComboCard key={k} kind={k} store={store} update={update} stage={stage} custom={runCustom} relicId={relicId} summonAt={summonAt} auto={summonPick == null && bestAt != null} bw={bw} />)}
+      {/* 카드마다 길던 설명은 여기 한 곳에 접어 둠 */}
+      <Fold title="계산 방법 · 가정">
+        <div className="stack hint">
+          <p>모두 위에서 고른 보스·동료 소환 시점 그대로 시뮬해요. 소환 시점이 자동 추천이면 조합마다 다시 찾아요.</p>
+          <p>스킬: 지금 순서와 같은 스킬을 다르게 늘어놓은 순서에서 출발해 한 수씩 바꿔 가며 찾아요. 누를 때마다 이어서 더 찾아요.</p>
+          <p>유물: 지금 세트에서 한 개씩 넣기·바꾸기로 오르는 동안 반복 (조합이 적으면 전부 비교). 콘텐츠 전용 유물은 잠재만.</p>
+          <p>동료: 서브는 하나씩 붙여 가며, 메인은 보유 동료마다 소환까지 시뮬, 마지막에 서브 한 칸씩 바꿔 봐요. 서브 칸 수 = 동료 탭의 개방 서브 칸.</p>
+          <p>적용해도 적어 둔 스탯은 그대로 두고 낀 유물·동료 몫만 바꿔 계산해요. 게임에서 바꾼 뒤 스탯창을 다시 적으면 더 정확해요.</p>
+          <p>{job === DEFAULT_JOB ? '아직 안 넣은 것: 보스 공격(생존), 성배·낡은 오르골. 가정: 데미지 지연 합산, 파이널 어택 30% 기대값, 럭키 다이스 평균, 확률 받는 피해 증가는 평균 중첩, 챕터 보스는 CC 면역이라 기절·상태이상 데미지 없음.'
+            : '아직 안 넣은 것: 보스 공격(생존), 버프 지속시간 증가, 성배·낡은 오르골. 가정: 발동 확률은 기대값(무작위로 하나 고르는 작업은 비율대로 돌아가며), 스탯창은 전투 밖 상태(타이머·발동 버프 꺼짐), HP·MP 가득, 확률 받는 피해 증가는 평균 중첩, 챕터 보스는 CC 면역.'}</p>
+        </div>
+      </Fold>
 
       </div>
       <div className="stack" style={view === '분석' ? { minHeight: '100vh' } : { display: 'none' }}>

@@ -122,7 +122,7 @@ function Loaded({ data, store, update }: Props & { data: ScrollData }) {
         <div className="stack">
           {!m.hasStats && <div className="notice">캐릭터 탭 첫 번째 스탯 프리셋이 비어 있어 대략 가중치(공격력 1000 ≈ 증폭 1%)로 계산했어요.</div>}
           <div className="grid">
-            <Field label={`목표 피해 증가 % (${short(m.ref)} ${(goalPct / m.value(m.ref)).toFixed(1)}번분)`}>
+            <Field label="목표 피해 증가 %">
               <TextInput type="text" inputMode="decimal" defaultValue={+goalPct.toFixed(2)}
                 onChange={e => { const v = parseFloat(e.target.value); if (v > 0) setOpt(o => { o.goalPct = v }) }} />
             </Field>
@@ -132,7 +132,10 @@ function Loaded({ data, store, update }: Props & { data: ScrollData }) {
               </Select>
             </Field>
           </div>
+          <small className="hint">목표 = {short(m.ref)} {(goalPct / m.value(m.ref)).toFixed(1)}번 성공분</small>
           <Check checked={plan.membership} onChange={v => setPlan(p => { p.membership = v })}>멤버십 (+2%p)</Check>
+          {/* 보관함은 맨 위에 (전략 탭 맨 아래에 있어서 보려면 탭을 옮겨 스크롤해야 했음) */}
+          <OwnedSpecials m={m} opt={opt} setOpt={setOpt} />
           <div className="seg" role="tablist">
             {([['run', '진행 중'], ['plan', '전략'], ['manual', '직접 비교']] as const).map(([id, label]) =>
               <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)}>{label}</button>)}
@@ -419,7 +422,7 @@ function PartRanking({ data, m, opt, T, best, part, onPick }: {
 }
 
 /* ── 전략: 처음부터 최적 순서 ─────────────────────────────── */
-function PlanView({ data, m, opt, T, best, setOpt }: ViewProps) {
+function PlanView({ data, m, T, best }: ViewProps) {
   const n = data.rules.slotBonus.length
   const c15 = m.candidates.findIndex(c => c.scroll === m.ofRate(0.15))
   const { common, table } = useMemo(() => {
@@ -537,7 +540,6 @@ function PlanView({ data, m, opt, T, best, setOpt }: ViewProps) {
               })}
             </div>
           </Fold>
-          <OwnedSpecials m={m} opt={opt} setOpt={setOpt} />
         </div>
       </Card>
     </>
@@ -559,9 +561,11 @@ function OwnedSpecials({ m, opt, setOpt }: { m: Model; opt: ScrollOpt; setOpt: (
     </button>
   )
   const editS = owned.find(s => s.id === edit), addS = m.specials.find(s => s.id === add?.id)
+  // 맨 위 카드에 있어서 늘 펼쳐 두면 길어짐 → 접어 두고 제목에 장수만
   return (
+    <Fold title={`주문서 보관함 · 특수 주문서 ${owned.reduce((t, s) => t + opt.owned[s.id], 0)}장`}>
     <div className="stack">
-      <b>보유 특수 주문서 <small className="hint">({owned.reduce((t, s) => t + opt.owned[s.id], 0)}장 · '진행 중'의 남은 칸 비교에 들어가요)</small></b>
+      <small className="hint">'진행 중'의 남은 칸 비교에 들어가요.</small>
       <div className="tiles">
         {owned.map(s => tile(s, edit === s.id, () => { setEdit(edit === s.id ? 0 : s.id); setAdd(null) }, `×${opt.owned[s.id]}`))}
         <button className="tile" aria-pressed={!!add} onClick={() => { setAdd(add ? null : { id: 0, n: 1 }); setEdit(0) }}>
@@ -574,21 +578,26 @@ function OwnedSpecials({ m, opt, setOpt }: { m: Model; opt: ScrollOpt; setOpt: (
         <NumberInput min={0} style={{ width: 72 }} value={opt.owned[editS.id] ?? 0} aria-label="개수" onValue={v => setN(editS.id, Math.max(0, Math.round(v || 0)))} />
         <Button size="sm" variant="ghost" onClick={() => { setN(editS.id, 0); setEdit(0) }}>삭제</Button>
       </div>}
-      {add && <div className="notice stack">
-        {KIND_NAME.map(([k, name]) => {
-          const list = m.specials.filter(s => s.kind === k)
-          return list.length > 0 && <div key={k} className="stack" style={{ gap: 4 }}>
-            <small><b>{name}</b></small>
-            <div className="tiles">{list.map(s => tile(s, add.id === s.id, () => setAdd({ ...add, id: s.id })))}</div>
-          </div>
-        })}
-        {addS && <div className="row">
-          <small><b>{addS.name}</b></small>
-          <NumberInput min={1} style={{ width: 64 }} value={add.n} aria-label="개수" onValue={v => setAdd({ ...add, n: Math.max(1, Math.round(v || 0)) })} />
-          <Button size="sm" onClick={() => { setN(addS.id, (opt.owned[addS.id] ?? 0) + add.n); setAdd({ id: 0, n: 1 }) }}>추가</Button>
+      {/* 추가는 창으로 (펼쳐 넣으면 보관함 아래가 길게 밀림). 고르면 위에 개수·추가 줄 */}
+      <Sheet open={!!add} onClose={() => setAdd(null)} title="주문서 추가">
+        {add && <div className="stack">
+          {addS ? <div className="row">
+            <Thumb src={addS.icon} grade={POT_NAME[addS.grade]} pixel size={36} />
+            <b className="grow">{addS.name}</b>
+            <NumberInput min={1} style={{ width: 64 }} value={add.n} aria-label="개수" onValue={v => setAdd({ ...add, n: Math.max(1, Math.round(v || 0)) })} />
+            <Button size="sm" variant="primary" onClick={() => { setN(addS.id, (opt.owned[addS.id] ?? 0) + add.n); setAdd(null) }}>추가</Button>
+          </div> : <small className="hint">넣을 주문서를 고르세요.</small>}
+          {KIND_NAME.map(([k, name]) => {
+            const list = m.specials.filter(s => s.kind === k)
+            return list.length > 0 && <div key={k} className="stack" style={{ gap: 4 }}>
+              <small><b>{name}</b></small>
+              <div className="tiles">{list.map(s => tile(s, add.id === s.id, () => setAdd({ ...add, id: s.id })))}</div>
+            </div>
+          })}
         </div>}
-      </div>}
+      </Sheet>
     </div>
+    </Fold>
   )
 }
 

@@ -5,8 +5,12 @@ import Character from './tabs/Character'
 import Companions from './tabs/Companions'
 import Relics from './tabs/Relics'
 import Scrolls from './tabs/Scrolls'
-import { Button, FileButton, Fold, Icon, Sheet, Tabs, type IconName } from './ui'
+import { Button, FileButton, Fold, Icon, Sheet } from './ui'
+import { DesktopNav, MobileNav } from './NavMenu'
+import { TABS, TAB_LABELS, groupOf, type Tab } from './navigation'
 import Help from './Help'
+import MySetup from './MySetup'
+import Guide from './Guide'
 import Home from './tabs/Home'
 import Growth from './tabs/Growth'
 import { bossWorth, setupJob } from './worth'
@@ -18,17 +22,6 @@ const Skills = lazy(() => import('./tabs/Skills'))
 const Boss = lazy(() => import('./tabs/Boss'))
 const Leveling = lazy(() => import('./tabs/Leveling'))
 
-const TABS = ['홈', '보스', '성장 추천', '캐릭터', '스킬', '장비', '주문서', '어빌리티', '동료', '유물', '레벨업'] as const
-type Tab = (typeof TABS)[number]
-// 하단 메뉴 5개 = 묻는 것별: 지금 상태 / 깰 수 있나 / 이 장비 써도 되나 / 뭘 올릴까 / 입력. 묶음 안은 위쪽 작은 탭
-const GROUPS = [
-  { id: '홈', icon: 'home', tabs: ['홈'] },
-  { id: '보스', icon: 'flag', tabs: ['보스'] },
-  { id: '장비', icon: 'gem', tabs: ['장비', '주문서'] },
-  { id: '성장', icon: 'spark', tabs: ['성장 추천', '어빌리티', '레벨업'] },
-  { id: '내 정보', icon: 'user', tabs: ['캐릭터', '스킬', '동료', '유물'] },
-] as const satisfies readonly { id: string; icon: IconName; tabs: readonly Tab[] }[]
-const groupOf = (t: Tab) => GROUPS.find(g => (g.tabs as readonly Tab[]).includes(t))!
 const TAB_KEY = 'maple-idle-calc:tab'
 // 공유판 (npm run build:share): NAS 동기화·개인 백업 없이 이 기기 저장소만 씀
 const SHARE = import.meta.env.MODE === 'share'
@@ -47,18 +40,17 @@ export default function App() {
   // 한 번 연 탭은 숨겨 두기만 해서 하위 탭·선택·스크롤이 유지됨
   const [opened, setOpened] = useState<Tab[]>([tab])
   const [scrollY] = useState(() => new Map<Tab, number>())
+  // 단계별 입력 (Guide): 열려 있으면 본문 자리에 탭 대신. 메뉴로 다른 화면에 가면 닫힘
+  const [guide, setGuideState] = useState<number | null>(null)
+  const setGuide = (n: number | null) => { setGuideState(n); window.scrollTo(0, 0) }
   const setTab = (t: Tab) => {
+    setGuideState(null)
     scrollY.set(tab, window.scrollY)
     setTabState(t)
     setOpened(o => o.includes(t) ? o : [...o, t])
     try { localStorage.setItem(TAB_KEY, t) } catch { /* 저장소 막힘 */ }
     requestAnimationFrame(() => window.scrollTo(0, scrollY.get(t) ?? 0))
   }
-  // 묶음마다 마지막으로 본 작은 탭
-  const [lastIn] = useState(() => new Map<string, Tab>())
-  const openGroup = (id: string) => { const g = GROUPS.find(x => x.id === id)!; setTab(lastIn.get(id) ?? g.tabs[0]) }
-  const group = groupOf(tab)
-  lastIn.set(group.id, tab)
   // 불러오기 후 탭 내부 상태(선택 프리셋 등) 초기화용
   const [generation, setGeneration] = useState(0)
   const [help, setHelp] = useState(false)
@@ -80,6 +72,16 @@ export default function App() {
   const sync = useSync(store, replaceAll)
   // 사용자가 직접 고쳤는지: 첫 방문 개인 백업이 늦게 와도 입력을 덮지 않게 (A19)
   const edited = useRef(false)
+  // 왼쪽 내 세팅(PC): 스크롤 따라옴. 화면보다 길면 sticky top을 음수로 → 아래 끝까지 내려본 뒤 붙음 (패널 높이 바뀔 때마다 다시)
+  const side = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = side.current
+    if (!el) return
+    const fit = () => el.style.setProperty('--side-top', `${Math.min(12, innerHeight - el.offsetHeight - 12)}px`)
+    fit()
+    const ro = new ResizeObserver(fit); ro.observe(el); addEventListener('resize', fit)
+    return () => { ro.disconnect(); removeEventListener('resize', fit) }
+  }, [])
   const [revs, setRevs] = useState<Rev[] | null>(null)
 
   // NAS 배포본에만 있는 개인 데이터(private/). 없으면 공개 데이터만 사용.
@@ -143,73 +145,37 @@ export default function App() {
   const key = `${generation}-${store.settings.activeStats ?? ''}-${JSON.stringify(findPreset(store, 'stats', store.settings.activeStats ?? '').links ?? {})}`
   const pane = (id: Tab, node: ReactNode) => opened.includes(id) &&
     <div key={id} className="stack pane" style={tab === id ? undefined : { display: 'none' }}><Pane on={tab === id} node={node} /></div>
-  // 화면 맨 아래 백업 칸을 열고 거기로 (긴 화면에서 찾기 어려워서)
-  const openBackup = () => {
-    const el = document.getElementById('backup') as HTMLDetailsElement | null
-    if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
-  }
+  // 백업·동기화는 헤더 버튼에서 바로 시트로 (예전엔 맨 아래 접힌 칸으로 스크롤해서 열었음)
+  const [backup, setBackup] = useState(false)
+  const openBackup = () => setBackup(true)
+  const syncText = sync.state.status === 'off' ? '동기화 꺼짐 (NAS 저장 서버에 연결 안 됨)' : sync.state.status === 'saving' ? '저장 중…'
+    : sync.state.status === 'conflict' ? '동기화: 고르기 기다리는 중' : `동기화 켜짐${sync.state.at ? ` · ${new Date(sync.state.at).toLocaleTimeString()} 확인` : ''}`
   const tryRun = (fn: () => void) => { try { fn() } catch (err) { alert((err as Error).message) } }
 
   return (
     <div className="app">
-      <header className="app-header">
-        <span className="logo"><Icon name="leaf" size={20} /></span>
-        <div><h1>계산기</h1><small>메이플 키우기</small></div>
-        <Button size="sm" variant="ghost" style={{ marginLeft: 'auto' }} onClick={openBackup}>백업</Button>
-        <Button size="sm" variant="ghost" onClick={() => setHelp(true)}>도움말</Button>
-      </header>
+      {/* PC: 세 열 = 메뉴(화면 높이 고정: 제목·메뉴·백업) | 본문 | 내 세팅(스크롤 따라옴). 폰: 위 제목 줄(따라오지 않음) + 하단 메뉴, 내 세팅은 홈 카드. 부제 자리에 동기화 상태 */}
+      <div className="rail">
+        <header className="app-header">
+          <span className="logo" title={SHARE ? undefined : syncText}><Icon name="leaf" size={20} /></span>
+          <div><h1>메이플 키우기 계산기</h1><small>{SHARE ? '비공식 팬 계산기' : syncText}</small></div>
+        </header>
+        <DesktopNav tab={tab} go={setTab} />
+        <div className="head-actions">
+          <Button size="sm" variant="ghost" onClick={openBackup}>백업</Button>
+          <Button size="sm" variant="ghost" onClick={() => setHelp(true)}>도움말</Button>
+        </div>
+      </div>
+      <main className="main">
       {undo && <div className="toast" role="status">{undo.label}
         <Button size="sm" variant="ghost" onClick={() => { replaceAll(undo.prev); sync.touch() }}>되돌리기</Button></div>}
-      <Sheet open={help} onClose={() => setHelp(false)} title="도움말"><Help /></Sheet>
-      <Tabs tabs={GROUPS} value={group.id} onChange={openGroup} />
-      {group.tabs.length > 1 && <div className="seg sub-tabs" role="tablist">
-        {group.tabs.map(t => <button key={t} role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>{t}</button>)}
-      </div>}
-      {saveFail && <div className="notice sticky" role="alert">이 브라우저에 저장이 안 되고 있어요 (저장소가 막혔거나 꽉 참). 창을 닫으면 입력이 사라지니 파일로 받아 두세요.
-        <div className="row"><Button size="sm" onClick={() => download(JSON.stringify(store), `maple-idle-calc-백업-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`)}>지금 백업 받기</Button>
-          <Button size="sm" variant="ghost" onClick={() => setSaveFail(!save(store))}>다시 저장</Button></div></div>}
-      {broken && <div className="notice stack">
-        <span>저장된 데이터를 읽지 못해 새로 시작했어요. 원래 데이터는 따로 보관해 뒀어요.</span>
-        <div className="row">
-          <Button size="sm" onClick={() => download(broken, `maple-idle-calc-원본-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`)}>원래 데이터 내려받기</Button>
-          <Button size="sm" variant="ghost" onClick={() => { if (confirm('보관해 둔 원래 데이터를 지울까요? 되돌릴 수 없어요.')) { setBroken(dropBroken()); setSaveFail(!save(store)) } }}>지우기</Button>
-        </div>
-      </div>}
-      {sync.state.status === 'conflict' && (
-        <div className="notice stack">
-          <b>다른 기기에서도 바뀌었어요</b>
-          <small>이 기기에서 고친 것과 다른 기기(NAS에 저장된 것) 중 하나를 고르세요. 고르지 않은 쪽은 사라져요.</small>
-          <div className="row">
-            <Button onClick={sync.takeRemote}>다른 기기 것 받기</Button>
-            <Button variant="ghost" onClick={sync.keepLocal}>이 기기 것 올리기</Button>
-          </div>
-        </div>
-      )}
-
-      <div className="stack">
-        {pane('홈', <Home store={store} go={setTab} openBackup={openBackup} />)}
-        {pane('성장 추천', <Growth {...props} go={setTab} />)}
-        {pane('캐릭터', <Character key={generation} {...props} goBoss={() => setTab('보스')} />)}
-        {pane('동료', <Companions key={key} {...props} />)}
-        {pane('유물', <Relics key={key} {...props} />)}
-        {pane('주문서', <Scrolls key={key} {...props} />)}
-        {pane('장비', <Suspense fallback={<p className="hint">장비 자료 불러오는 중…</p>}><Gear key={key} {...props} toScrolls={() => setTab('주문서')} /></Suspense>)}
-        {pane('어빌리티', <Suspense fallback={<p className="hint">어빌리티 자료 불러오는 중…</p>}><Ability key={key} {...props} /></Suspense>)}
-        {pane('레벨업', <Suspense fallback={<p className="hint">불러오는 중…</p>}><Leveling key={key} {...props} /></Suspense>)}
-        {pane('보스', <Suspense fallback={<p className="hint">보스 시뮬 불러오는 중…</p>}><Boss key={key} {...props} goStats={() => setTab('캐릭터')} /></Suspense>)}
-        {pane('스킬', <Suspense fallback={<p className="hint">스킬 자료 불러오는 중…</p>}><Skills key={key} {...props} /></Suspense>)}
-
-        {SHARE && <Fold title="자료 출처 · 안내">
-          <div className="stack hint">
-            <p>비공식 팬 계산기예요. 게임사가 운영하거나 보증하지 않아요. 게임 명칭·이미지·상표 등의 권리는 각 권리자(넥슨)에게 있어요.</p>
-            <p>수치와 이미지는 현재 서비스 중인 라이브 클라이언트(1.19.0)를 분석해 정리했어요. 서버 데이터는 다루지 않고, 아직 공개되지 않은 콘텐츠는 넣지 않았어요.</p>
-            <p>계산은 참고용이에요. 실제 게임 결과와 다를 수 있어요. 바이퍼는 게임과 대조했고, 다른 직업은 스킬 자료를 그대로 해석한 검증 전 결과예요.</p>
-            <p>입력한 값은 이 기기(브라우저)에만 저장돼요. 다른 기기로 옮기려면 아래 백업의 내보내기·불러오기를 쓰세요.</p>
-          </div>
-        </Fold>}
-        <Fold id="backup" title="백업 (기기 간 옮기기)">
-          {!SHARE && <p className="hint">기기 동기화: {sync.state.status === 'off' ? '꺼짐 (NAS 저장 서버에 연결 안 됨)' : sync.state.status === 'saving' ? '저장 중…'
-            : sync.state.status === 'conflict' ? '고르기 기다리는 중' : `켜짐${sync.state.at ? ` · ${new Date(sync.state.at).toLocaleTimeString()} 확인` : ''}`}</p>}
+      <Sheet open={help} onClose={() => setHelp(false)} title="도움말">
+        {/* 스탯을 넣은 뒤엔 홈에 단계별 입력 버튼이 없어서 여기서 다시 */}
+        <div className="stack"><Button onClick={() => { setHelp(false); setGuide(0) }}>단계별로 다시 입력하기</Button><Help /></div>
+      </Sheet>
+      <Sheet open={backup} onClose={() => setBackup(false)} title="백업 (기기 간 옮기기)">
+        <div className="stack">
+          {!SHARE && <p className="hint">{syncText}</p>}
           <div className="row">
             <Button onClick={() => download(JSON.stringify(store, null, 1), 'maple-idle-calc.json')}>내보내기</Button>
             <FileButton onFile={text => tryRun(() => {
@@ -231,8 +197,58 @@ export default function App() {
               </div>
             ))}
           </div>}
-        </Fold>
+        </div>
+      </Sheet>
+      {guide != null && <Guide {...props} step={guide} setStep={setGuide} done={to => { setGuide(null); if (to) setTab(to) }} />}
+      <div className="page-head" hidden={guide != null}><small>{groupOf(tab).label}</small><h2>{TAB_LABELS[tab]}</h2></div>
+      {saveFail && <div className="notice sticky" role="alert">이 브라우저에 저장이 안 되고 있어요 (저장소가 막혔거나 꽉 참). 창을 닫으면 입력이 사라지니 파일로 받아 두세요.
+        <div className="row"><Button size="sm" onClick={() => download(JSON.stringify(store), `maple-idle-calc-백업-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`)}>지금 백업 받기</Button>
+          <Button size="sm" variant="ghost" onClick={() => setSaveFail(!save(store))}>다시 저장</Button></div></div>}
+      {broken && <div className="notice stack">
+        <span>저장된 데이터를 읽지 못해 새로 시작했어요. 원래 데이터는 따로 보관해 뒀어요.</span>
+        <div className="row">
+          <Button size="sm" onClick={() => download(broken, `maple-idle-calc-원본-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`)}>원래 데이터 내려받기</Button>
+          <Button size="sm" variant="ghost" onClick={() => { if (confirm('보관해 둔 원래 데이터를 지울까요? 되돌릴 수 없어요.')) { setBroken(dropBroken()); setSaveFail(!save(store)) } }}>지우기</Button>
+        </div>
+      </div>}
+      {sync.state.status === 'conflict' && (
+        <div className="notice stack">
+          <b>다른 기기에서도 바뀌었어요</b>
+          <small>이 기기에서 고친 것과 다른 기기(NAS에 저장된 것) 중 하나를 고르세요. 고르지 않은 쪽은 사라져요.</small>
+          <div className="row">
+            <Button onClick={sync.takeRemote}>다른 기기 것 받기</Button>
+            <Button variant="ghost" onClick={sync.keepLocal}>이 기기 것 올리기</Button>
+          </div>
+        </div>
+      )}
+
+      <div className="stack" hidden={guide != null}>
+        {pane('홈', <Home {...props} go={setTab} openBackup={openBackup} startGuide={() => setGuide(0)} />)}
+        {pane('성장 추천', <Growth {...props} go={setTab} />)}
+        {pane('캐릭터', <Character key={generation} {...props} goBoss={() => setTab('보스')} />)}
+        {pane('동료', <Companions key={key} {...props} />)}
+        {pane('유물', <Relics key={key} {...props} />)}
+        {pane('주문서', <Scrolls key={key} {...props} />)}
+        {pane('장비', <Suspense fallback={<p className="hint">장비 자료 불러오는 중…</p>}><Gear key={key} {...props} toScrolls={() => setTab('주문서')} /></Suspense>)}
+        {pane('어빌리티', <Suspense fallback={<p className="hint">어빌리티 자료 불러오는 중…</p>}><Ability key={key} {...props} /></Suspense>)}
+        {pane('레벨업', <Suspense fallback={<p className="hint">불러오는 중…</p>}><Leveling key={key} {...props} /></Suspense>)}
+        {pane('보스', <Suspense fallback={<p className="hint">보스 시뮬 불러오는 중…</p>}><Boss key={key} {...props} goStats={() => setTab('캐릭터')} /></Suspense>)}
+        {pane('스킬', <Suspense fallback={<p className="hint">스킬 자료 불러오는 중…</p>}><Skills key={key} {...props} /></Suspense>)}
+
+        {SHARE && <Fold title="자료 출처 · 안내">
+          <div className="stack hint">
+            <p>비공식 팬 계산기예요. 게임사가 운영하거나 보증하지 않아요. 게임 명칭·이미지·상표 등의 권리는 각 권리자(넥슨)에게 있어요.</p>
+            <p>수치와 이미지는 현재 서비스 중인 라이브 클라이언트(1.19.0)를 분석해 정리했어요. 서버 데이터는 다루지 않고, 아직 공개되지 않은 콘텐츠는 넣지 않았어요.</p>
+            <p>계산은 참고용이에요. 실제 게임 결과와 다를 수 있어요. 바이퍼는 게임과 대조했고, 다른 직업은 스킬 자료를 그대로 해석한 검증 전 결과예요.</p>
+            <p>입력한 값은 이 기기(브라우저)에만 저장돼요. 다른 기기로 옮기려면 맨 위 백업 버튼의 내보내기·불러오기를 쓰세요.</p>
+          </div>
+        </Fold>}
       </div>
+      </main>
+      <div ref={side} className="side">
+        <aside aria-label="내 세팅"><MySetup {...props} go={setTab} /></aside>
+      </div>
+      <MobileNav tab={tab} go={setTab} />
     </div>
   )
 }

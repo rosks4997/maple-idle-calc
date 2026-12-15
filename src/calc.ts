@@ -91,11 +91,12 @@ function homeOf(store: StoreData) {
   return { stage, kill: v?.kill ?? null, done: v?.done ?? 0, need: v?.kill == null && mul != null && Number.isFinite(mul) ? mul - 1 : null, top }
 }
 
-export interface ComboArgs { store: StoreData; stage: string; custom?: CustomTarget; relicId: string; summonAt?: number; auto?: boolean }
-/** 유물·동료 조합 추천 (보스 탭 ComboCard). 화면엔 조합·판정 숫자만 넘김 (시뮬 결과 객체는 함수가 있어 못 넘김) */
-function comboOf({ store, stage, custom, relicId, summonAt, auto }: ComboArgs) {
-  const out = (c: Combo) => { const v = verdict(c.w); return { ov: c.ov, at: c.at, total: c.w.sim?.total ?? 0, kill: v?.kill ?? null, done: v ? v.done : null } }
-  return { relic: out(recommendRelics(store, stage, custom, relicId, summonAt, auto)), comp: out(recommendCompanions(store, stage, custom, relicId, summonAt, auto)) }
+export interface ComboArgs { kind: 'relic' | 'comp'; store: StoreData; stage: string; custom?: CustomTarget; relicId: string; summonAt?: number; auto?: boolean }
+/** 유물 또는 동료 조합 추천 (보스 탭 ComboCard, 따로 계산: 하나만 궁금하면 그것만 기다리게). 화면엔 조합·판정 숫자만 넘김 (시뮬 결과 객체는 함수가 있어 못 넘김) */
+function comboOf({ kind, store, stage, custom, relicId, summonAt, auto }: ComboArgs) {
+  const c: Combo = (kind === 'relic' ? recommendRelics : recommendCompanions)(store, stage, custom, relicId, summonAt, auto)
+  const v = verdict(c.w)
+  return { ov: c.ov, at: c.at, total: c.w.sim?.total ?? 0, kill: v?.kill ?? null, done: v ? v.done : null }
 }
 
 export const CALC = { summary: summaryOf, boss: bossExtras, optimize: optimizePlan, combo: comboOf, home: homeOf }

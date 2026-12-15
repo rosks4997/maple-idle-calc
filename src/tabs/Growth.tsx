@@ -7,7 +7,7 @@ import { jobData, statName } from '../engine/jobs'
 import { activeId, findPreset, type StatsData, type StoreData } from '../store'
 import { Bars, Button, Card, Field, Select } from '../ui'
 import { GROWTH_STEPS as STEPS, bossWorth, targetStage } from '../worth'
-import type { Go } from './Home'
+import type { Go } from '../navigation'
 import { pctOf } from './SimCharts'
 
 

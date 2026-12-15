@@ -65,3 +65,28 @@ test('옵션 빼기: 최종 데미지는 나누기, 공속·방관은 상한 누
   expect((1 + fd.finalDamage / 100) / 1.1).toBeCloseTo(1.2 / 1.1, 9)
   for (const k of ['attackSpeed', 'piercePower'] as const) expect(applyOption(applyOption(s, k, 20), k, -20)[k]).toBeCloseTo(s[k], 9)
 })
+
+test('기억하기 계획: k번 기대값, 줄어드는 상승을 큰 곳부터', async () => {
+  const { keepValue, planKeep } = await import('./potential')
+  const coin = [{ w: 0, p: 0.5 }, { w: 1, p: 0.5 }]
+  expect(keepValue(coin, 0, 1)).toBeCloseTo(0.5)
+  expect(keepValue(coin, 0, 2)).toBeCloseTo(0.75)
+  expect(keepValue(coin, 1, 3)).toBeCloseTo(1) // 이미 최고면 그대로
+  // 큰 동전(0/4)이 먼저, 큐브가 없는 종류는 안 씀
+  const p = planKeep([
+    { id: 'a', kind: 'pot', dist: coin, cur: 0 },
+    { id: 'b', kind: 'pot', dist: [{ w: 0, p: 0.5 }, { w: 4, p: 0.5 }], cur: 0 },
+    { id: 'c', kind: 'add', dist: [{ w: 0, p: 0.5 }, { w: 9, p: 0.5 }], cur: 0 },
+  ], { pot: 3, add: 0 }, 3)
+  expect(p.rolls.get('c')).toBe(0)
+  expect(p.rolls.get('b')).toBeGreaterThanOrEqual(2) // 4×(1/2, 1/4) > 동전 0.5 (세 번째는 0.5끼리 같음)
+  expect(p.gain).toBeCloseTo(3.5)
+  expect(p.left.pot).toBe(0)
+})
+
+test('큐브 목표: 지금이 이미 상위 기준 안이면 상승 0 (위쪽 꼬리가 두꺼워도)', () => {
+  // 상위 10% = {5: 7%, 100: 3%}, 기준 5. 지금 6은 상위 3%~10% 사이 → 목표 달성
+  const d = [{ w: 0, p: 0.9 }, { w: 5, p: 0.07 }, { w: 100, p: 0.03 }]
+  expect(cubeOutlook(d, 6, 0.1).gain).toBe(0)
+  expect(cubeOutlook(d, 4, 0.1).gain).toBeGreaterThan(0)
+})

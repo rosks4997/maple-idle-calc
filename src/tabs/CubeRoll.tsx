@@ -32,6 +32,10 @@ export default function CubeRoll({ r, setRoll, cur, lw, top, setTop, set }: Prop
       <div className="compare stack" style={{ gap: 4 }}>
         <div className="kv"><span>지금 {potName(cur.grade)} · 상위 {pct(o.atLeast)}</span><b>{gainText(curW)}</b></div>
         <small className="hint">{cur.lines.filter(Boolean).map(l => `${label(l!.stat)} ${show(l!.stat, l!.value)}`).join(' · ')}</small>
+        {/* 추천 목록 줄에서 옮겨 옴 */}
+        {(() => { const u = G.potential.upgrade[r.kind === 'pot' ? 'normal' : 'additional'][r.part]?.[cur.grade]; return (
+          <small className="hint">기억하기 1회 기대 {gainText(o.keepGain)} · 더 좋을 확률 {pct(o.pBetter)}{u?.next ? ` · 등급 업 ${pct(u.p)} (${u.count}회 보장)` : ''}</small>
+        ) })()}
       </div>
       <Fold title={`좋은 옵션 보기 (${potName(cur.grade)} ${r.name}, 내 스탯 기준)`}>
         <div className="bars">

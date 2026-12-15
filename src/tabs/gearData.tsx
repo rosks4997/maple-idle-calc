@@ -58,9 +58,11 @@ export const TOPS = [0.01, 0.05, 0.1, 0.2]
 export type LineWorth = (stat: string, v: number) => number
 export const potSum = (lw: LineWorth, p?: GearPot) => p?.lines.reduce((t, l) => t + (l ? lw(l.stat, l.value) : 0), 0) ?? 0
 /** 부위·등급별 한 번 돌린 결과 분포 → 현재 대비 전망. 효율 = 목표 상승 ÷ 평균 개수 */
+/** 이 부위·등급 잠재 한 번 돌린 결과의 가치 분포 (세 줄 합) */
+export const distOf = (lw: LineWorth, part: string, p: GearPot) =>
+  sumDist((G.potential.byPart[part]?.[p.grade] ?? []).map(r => r.map(o => ({ w: lw(o.stat, disp(o.stat, o.raw)), p: o.p }))))
 export function look(lw: LineWorth, part: string, p: GearPot, tp: number, w = potSum(lw, p)) {
-  const rows = G.potential.byPart[part]?.[p.grade] ?? []
-  return cubeOutlook(sumDist(rows.map(r => r.map(o => ({ w: lw(o.stat, disp(o.stat, o.raw)), p: o.p })))), w, tp)
+  return cubeOutlook(distOf(lw, part, p), w, tp)
 }
 
 export function PotEditor({ title, part, pot, locked, onChange }: { title: string; part: string; pot?: GearPot; locked: string; onChange: (p: GearPot | undefined) => void }) {

@@ -73,12 +73,17 @@ export interface Settings {
   leveling?: LevelPlan
   /** 마법 부여·옵션 변환 추천에서 일반 몬스터 사냥 비중 (0~1, 기본 0.5) */
   huntShare?: number
+  /** 큐브 추천: 가진 재료 (넣으면 그만큼 쓰는 계획, 비우면 순서만) · 순서 기준 (eff = 큐브 1개당, gain = 오르는 폭, low = 지금 잠재 가치 낮은 순) */
+  cubeInv?: { pot?: number; add?: number; memorial?: number }
+  cubeSort?: 'eff' | 'gain' | 'low'
 }
 
 /** 레벨업 계산기 입력. stage = '챕터-스테이지' 사냥터, 보너스는 % */
 export interface LevelPlan {
   pct?: number; target?: number; stage?: string; kpm?: number; huntH?: number
-  special?: boolean; premium?: boolean; noAd?: boolean; guild?: number; arena?: number; gwar?: number; gtrain?: number; extra?: number
+  /** exp = 추가 경험치 % 합계 하나 (사용자 지정: 항목별로 나눠 넣는 게 더 불편). special은 오프라인 시간에만.
+   * premium~extra는 예전 항목별 입력 — exp가 없을 때 그 합을 처음 값으로만 씀 */
+  exp?: number; special?: boolean; premium?: boolean; noAd?: boolean; guild?: number; arena?: number; gwar?: number; gtrain?: number; extra?: number
   offline?: boolean; boosters?: number; dun?: number; keys?: number
 }
 
@@ -252,6 +257,11 @@ export function parse(text: string): StoreData {
     data.gear[k] = old ? { star: g.star, memo: g.memo } : { star: g.star, pot: g.pot, add: g.add, memo: g.memo }
   }
   return data
+}
+
+/** 활성 스탯 프리셋 바꾸기 + 보스 탭에서 보던 콘텐츠의 프리셋으로 기억 (캐릭터·보스·내 세팅 공용) */
+export function selectStats(d: StoreData, id: string) {
+  d.settings.activeStats = id; (d.settings.contentStats ??= {})[d.settings.bossContent ?? 'chapter'] = id
 }
 
 /** 지금 쓰는 프리셋 id: 활성 스탯 프리셋, 또는 그 스탯 프리셋에 연결된 kind 프리셋 (없으면 첫 프리셋) */

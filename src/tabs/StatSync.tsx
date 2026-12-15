@@ -79,7 +79,7 @@ export function applyDiff(s: Stats, diff: [string, number][], level: number): St
   return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 1000) / 1000 : v])) as unknown as Stats
 }
 
-/** onlyPending: 장비 탭처럼 다른 화면에 붙일 때 — 기준이 있고 바뀐 게 있을 때만 보임 */
+/** 바뀐 게 없으면 안 보임 (캐릭터 탭 위에 둬서, 보일 때 = 할 일이 있을 때). onlyPending: 장비 탭처럼 다른 화면에 붙일 때 — 기준 없음 안내도 숨김 */
 export default function StatSync({ store, update, presetId, onlyPending }: { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; presetId: string; onlyPending?: boolean }) {
   // 예전 동료 자료는 % 효과가 10배 작았음 → 그때 저장한 기준의 동료 % 값을 한 번만 10배로 (안 하면 차이로 잡혀 스탯이 잘못 바뀜)
   useEffect(() => {
@@ -107,13 +107,13 @@ export default function StatSync({ store, update, presetId, onlyPending }: { sto
   const diff = base ? [...new Set([...Object.keys(cur), ...Object.keys(base)])]
     .map(k => [k, (cur[k] ?? 0) - (base[k] ?? 0)] as [string, number]).filter(([, d]) => Math.abs(d) > 1e-9) : []
 
-  if (onlyPending && (!base || !diff.length)) return null
+  if (base ? !diff.length : onlyPending) return null
   return (
     <Card title={onlyPending ? '스탯에 아직 반영 안 한 변경' : '세팅 변경 반영'} sub="스탯을 적은 뒤 장비·잠재 등이 바뀌면 그 차이만큼 스탯을 고쳐요">
       {!base ? <div className="stack">
         <p className="hint">아직 기준이 없어요. 지금 스탯이 지금 장비·어빌리티·동료·유물 기록과 맞으면 기준으로 저장하세요.</p>
         <Button onClick={() => save(false)}>지금 기록을 이 스탯의 기준으로 저장</Button>
-      </div> : !diff.length ? <p className="hint">기준 이후 바뀐 세팅이 없어요.</p> : <div className="stack">
+      </div> : <div className="stack">
         <div className="bars">
           {diff.map(([k, d]) => {
             const [src, stat] = k.split('|')

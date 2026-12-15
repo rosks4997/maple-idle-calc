@@ -159,10 +159,10 @@ export function Thumb({ src, grade, pixel, size = 40 }: { src?: string; grade?: 
     : <span className="thumb" style={style} />
 }
 
-/** 아이콘 줄 (스킬·유물·동료 세트). sub = 아이콘 아래 작은 글씨 */
-export function ThumbRow({ items, size = 40 }: { items: { src?: string; grade?: string; pixel?: boolean; label: string; sub?: ReactNode }[]; size?: number }) {
+/** 아이콘 줄 (스킬·유물·동료 세트). sub = 아이콘 아래 작은 글씨, mark = 바뀐 것 (추천에서 새로 들어감) */
+export function ThumbRow({ items, size = 40 }: { items: { src?: string; grade?: string; pixel?: boolean; label: string; sub?: ReactNode; mark?: boolean }[]; size?: number }) {
   return <div className="thumb-row">{items.map((x, i) => (
-    <figure key={i} title={x.label} style={{ width: size + 16 }}><Thumb src={x.src} grade={x.grade} pixel={x.pixel} size={size} /><figcaption>{x.label}{x.sub != null && <small>{x.sub}</small>}</figcaption></figure>
+    <figure key={i} title={x.label} data-mark={x.mark || undefined} style={{ width: size + 16 }}><Thumb src={x.src} grade={x.grade} pixel={x.pixel} size={size} /><figcaption>{x.label}{x.sub != null && <small>{x.sub}</small>}</figcaption></figure>
   ))}</div>
 }
 
@@ -199,6 +199,7 @@ const ICONS = {
   flag: <path d="M5 22V3h12l-2 4.5L17 12H5" />,
   home: <path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" />,
   star: <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" />,
+  up: <path d="M12 20V5M5 12l7-7 7 7" />,
   lock: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
 }
 export type IconName = keyof typeof ICONS
@@ -210,14 +211,3 @@ export function Icon({ name, size = 20, fill }: { name: IconName; size?: number;
   )
 }
 
-export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readonly { id: T; icon: IconName }[]; value: T; onChange: (t: T) => void }) {
-  return (
-    <nav className="tabs" role="tablist">
-      {tabs.map(t => (
-        <button key={t.id} role="tab" className="tab" aria-selected={t.id === value} onClick={() => onChange(t.id)}>
-          <Icon name={t.icon} size={22} />{t.id}
-        </button>
-      ))}
-    </nav>
-  )
-}

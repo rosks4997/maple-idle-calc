@@ -1,5 +1,5 @@
 import { jobData } from './engine/jobs'
-import { DEFAULT_PRESET_DATA, newId, type Preset, type PresetKind, type StoreData } from './store'
+import { activeId, DEFAULT_PRESET_DATA, findPreset, newId, type Preset, type PresetKind, type StoreData } from './store'
 import { useState } from 'react'
 import { Button, Select } from './ui'
 
@@ -25,8 +25,20 @@ export default function PresetBar({ kind, store, selected, onSelect, update }: P
   const otherJobs = Object.entries(boxOf(store) ?? {}).filter(([, m]) => m[selected.id]).map(([j]) => jobData(j).name)
   // 복사·새로·이름 변경·삭제는 가끔 쓰는 것이라 '관리'를 눌러야 보임 (폰에서 입력 칸 자리 확보)
   const [manage, setManage] = useState(false)
+  // 스탯 외: 계산은 활성 스탯 프리셋에 연결된 것으로 함. 보고 있는 게 그것과 다르면 알리고 바로 연결할 수 있게
+  const used = kind === 'stats' ? selected.id : activeId(store, kind)
+  const statsName = findPreset(store, 'stats', store.settings.activeStats ?? '').name
   return (
     <div className="stack" style={{ gap: 'var(--sp-2)' }}>
+      {kind !== 'stats' && (used === selected.id
+        ? <p className="hint">계산에 사용 중 (스탯 '{statsName}'에 연결)</p>
+        : <div className="row">
+          <p className="hint" style={{ flex: 1 }}>편집 중 · 계산엔 '{findPreset(store, kind, used).name}' 사용</p>
+          <Button size="sm" onClick={() => update(d => {
+            const p = findPreset(d, 'stats', d.settings.activeStats ?? '')
+            p.links = { ...p.links, [kind]: selected.id }
+          }, `'${selected.name}'(으)로 계산해요`)}>이 세팅으로 계산</Button>
+        </div>)}
       <div className="row" style={{ flexWrap: 'nowrap' }}>
         <Select value={selected.id} onChange={e => onSelect(e.target.value)} aria-label="프리셋">
           {list.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}

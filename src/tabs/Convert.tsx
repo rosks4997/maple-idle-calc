@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react'
 import { optionValues } from '../engine/gear'
 import { PARTS, gearOf, gearSlot, type GearLine, type StoreData } from '../store'
-import { Button, Card, NumberInput, Select, Thumb } from '../ui'
+import { Button, Card, Field, Fold, NumberInput, Select, Sheet, Thumb, useIcons } from '../ui'
 import type { bossWorth } from '../worth'
 import { G, withHunt, gainText, itemById, label, optStat, show, type Item } from './gearData'
 
@@ -57,7 +57,9 @@ export default function Convert({ store, update, presetId, bw, hunt }: Props) {
     return { ...r, e, better }
   }).sort((a, b) => b.e - a.e)
 
-  const [doing, setDoing] = useState('')
+  const icons = useIcons()
+  // 줄을 누르면 상세 창 (비용·후보·변환 횟수·결과 넣기). 목록엔 판단에 필요한 것만
+  const [open, setOpen] = useState('')
   const [pick, setPick] = useState({ stat: '', v: 0 })
   const setConv = (part: string, i: number, n: number) => update(d => {
     const g = gearSlot(d, presetId, part)
@@ -72,48 +74,52 @@ export default function Convert({ store, update, presetId, bw, hunt }: Props) {
   })
 
   if (!judged.length) return <Card title="옵션 변환"><p className="hint">장비 편집 창에 부 옵션을 넣으면 줄별로 계산해요 (변환 불가·고정 줄 제외)</p></Card>
+  const idOf = (r: (typeof judged)[number]) => `${r.part}${r.i}`
+  const good = judged.filter(r => r.e > 0), keep = judged.filter(r => r.e <= 0)
+  const cur = judged.find(r => idOf(r) === open), opts = cur?.outs.find(o => o.stat === pick.stat)
+  const row = (r: (typeof judged)[number]) => (
+    <button key={idOf(r)} type="button" className="conv-row" data-best={r === good[0] || undefined} onClick={() => { setOpen(idOf(r)); setPick({ stat: '', v: 0 }) }}>
+      <Thumb src={icons?.gear[r.it.id] || icons?.parts[r.part]} pixel size={36} />
+      <span className="conv-main">
+        <b>{r.name} · {label(r.l.stat)} {show(r.l.stat, r.l.value)}</b>
+        <small>좋아질 확률 {Math.round(r.better * 100)}% · {r.n + 1}회차{r.l.ench ? ' · 부여 사라짐' : ''}</small>
+      </span>
+      <b className="conv-gain" data-pos={r.e > 0 || undefined}>{r.e > 0 ? gainText(r.e) : `${r.e.toFixed(2)}%`}</b>
+    </button>
+  )
   return (
-    <Card title="옵션 변환" sub="부 옵션 한 줄 다시 뽑기 · 후보 평균이 지금보다 높을수록 이득">
-      <div className="stack">
-        {judged.map((r, k) => {
-          const id = `${r.part}${r.i}`, opts = r.outs.find(o => o.stat === pick.stat)
-          return (
-            <div key={id} className={k === 0 && r.e > 0 ? 'notice ok stack' : 'notice stack'}>
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <span><b>{r.name} {label(r.l.stat)} {show(r.l.stat, r.l.value)}</b>{r.l.ench ? <small className="hint"> (부여 +{show(r.l.stat, r.l.ench)} 사라짐)</small> : null}</span>
-                <small>기대 {r.e > 0 ? gainText(r.e) : `${r.e.toFixed(2)}%`} · 좋아질 확률 {Math.round(r.better * 100)}%</small>
-              </div>
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <small className="hint">
-                  {r.cost ? <><Thumb src="/maple/items/GEAR_STONE.png" pixel size={16} /> {r.cost.stones} · 메소 {r.cost.meso.toLocaleString()} ({r.n + 1}회차)</> : '비용 자료 없음'}
-                  {' · '}후보 {r.outs.length}종{r.e <= 0 ? ' · 지금 줄이 평균보다 좋아요, 두세요' : ''}
-                </small>
-                <label className="row" style={{ gap: 4 }}><small className="hint">변환 횟수</small>
-                  <NumberInput value={r.n} min={0} style={{ width: 56 }} aria-label={`${r.name} 변환 횟수`} onValue={v => setConv(r.part, r.i, Math.max(0, Math.round(v)))} />
-                </label>
-              </div>
-              {doing !== id ? <Button size="sm" variant="ghost" onClick={() => { setDoing(id); setPick({ stat: '', v: 0 }) }}>변환 결과 넣기</Button>
-                : <div className="row">
-                    <Select value={pick.stat} aria-label="나온 능력치" onChange={e => setPick({ stat: e.target.value, v: 0 })}>
-                      <option value="">나온 능력치</option>
-                      {[...new Set(r.outs.map(o => o.stat))].map(s => <option key={s} value={s}>{label(s)}</option>)}
-                    </Select>
-                    <Select value={pick.v || ''} aria-label="나온 값" disabled={!opts} onChange={e => setPick(p => ({ ...p, v: +e.target.value }))}>
-                      <option value="">값</option>
-                      {opts?.values.map(v => <option key={v} value={v}>{show(opts.stat, v)}</option>)}
-                    </Select>
-                    <Button size="sm" disabled={!pick.v} onClick={() => { putResult(r); setDoing('') }}>넣기</Button>
-                    <Button size="sm" variant="ghost" onClick={() => setDoing('')}>취소</Button>
-                  </div>}
-            </div>
-          )
-        })}
-        <small className="hint">
-          처음 변환한 줄만 계속 변환할 수 있어서, 한 번 변환한 장비는 그 줄만 보여요 (변환 횟수를 넣으면 그 줄로 정해져요).
-          변환하면 그 줄의 마법 부여가 사라지니, 변환할 줄엔 주문서를 아끼세요.
-          가정: 후보 옵션·단계는 같은 확률 (게임 내 개별 가중치 미확인), 결과는 무조건 바뀜.
-        </small>
+    <Card title="옵션 변환" sub="부 옵션 한 줄 다시 뽑기 · 오른쪽 = 평균 기대 딜 변화, 눌러서 비용·결과 넣기">
+      <div className="stack" style={{ gap: 'var(--sp-2)' }}>
+        {good.length ? good.map(row) : <p className="hint">지금은 변환해서 평균적으로 이득인 줄이 없어요.</p>}
+        {keep.length > 0 && <Fold title={`두는 게 나은 줄 ${keep.length}개 (후보 평균보다 지금이 좋음)`}><div className="stack" style={{ gap: 'var(--sp-2)' }}>{keep.map(row)}</div></Fold>}
+        <small className="hint">처음 변환한 줄만 계속 변환할 수 있고, 변환하면 그 줄 마법 부여가 사라져요. 후보 옵션·단계는 같은 확률로 봐요 (미확인 가정).</small>
       </div>
+      <Sheet open={!!cur} onClose={() => setOpen('')} title={cur && `${cur.name} · ${label(cur.l.stat)} ${show(cur.l.stat, cur.l.value)}`}>
+        {cur && <div className="stack">
+          <div className="stack" style={{ gap: 4 }}>
+            <div className="kv"><span>평균 기대 딜 변화</span><b>{cur.e > 0 ? gainText(cur.e) : `${cur.e.toFixed(2)}%`}</b></div>
+            <div className="kv"><span>지금보다 좋아질 확률</span><b>{Math.round(cur.better * 100)}%</b></div>
+            <div className="kv"><span>비용 ({cur.n + 1}회차)</span>{cur.cost ? <span className="row" style={{ gap: 4 }}><Thumb src="/maple/items/GEAR_STONE.png" pixel size={16} />{cur.cost.stones} · 메소 {cur.cost.meso.toLocaleString()}</span> : <span className="hint">자료 없음</span>}</div>
+            {cur.l.ench ? <div className="kv"><span>사라지는 마법 부여</span><span>+{show(cur.l.stat, cur.l.ench)}</span></div> : null}
+            <div className="kv"><span>후보</span><span>{cur.outs.length}종</span></div>
+          </div>
+          <Field label="변환 횟수 (처음 변환하면 이 줄로 정해져요)">
+            <NumberInput value={cur.n} min={0} onValue={v => setConv(cur.part, cur.i, Math.max(0, Math.round(v)))} />
+          </Field>
+          <b style={{ fontSize: '.9rem' }}>변환 결과 넣기</b>
+          <div className="grid">
+            <Select value={pick.stat} aria-label="나온 능력치" onChange={e => setPick({ stat: e.target.value, v: 0 })}>
+              <option value="">나온 능력치</option>
+              {[...new Set(cur.outs.map(o => o.stat))].map(st => <option key={st} value={st}>{label(st)}</option>)}
+            </Select>
+            <Select value={pick.v || ''} aria-label="나온 값" disabled={!opts} onChange={e => setPick(p => ({ ...p, v: +e.target.value }))}>
+              <option value="">값</option>
+              {opts?.values.map(v => <option key={v} value={v}>{show(opts.stat, v)}</option>)}
+            </Select>
+          </div>
+          <Button variant="primary" disabled={!pick.v} onClick={() => { putResult(cur); setOpen('') }}>넣기 (변환 횟수 +1)</Button>
+        </div>}
+      </Sheet>
     </Card>
   )
 }

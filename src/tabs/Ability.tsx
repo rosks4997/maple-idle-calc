@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import heroAbility from '../data/hero-ability.json'
 import { analyzeAbility, thresholdPlans, type Outcome } from '../engine/ability'
+import { AB_GRADES, abGradeOpts, abilityGrade } from '../grades'
 import PresetBar from '../PresetBar'
 import { ABILITY_LINES, activeId, findPreset, type AbilityLine, type AbilityPreset, type StoreData } from '../store'
 import { Card, Field, NumberInput, Select, gradeStyle, ko } from '../ui'
@@ -18,12 +19,11 @@ const H = heroAbility as unknown as {
 }
 const label = (key: string) => H.statMetadata[key]?.name ?? key
 const unitOf = (key: string) => H.statMetadata[key]?.suffix ?? ''
-const GRADES = Object.keys(H.gradeNames)
-const disp = (key: string, raw: number) => raw / (H.statMetadata[key]?.divisor ?? 1)
+const GRADES = AB_GRADES
 /** 등급에서 나오는 옵션별 수치 (오름차순) */
-const gradeOpts = (g: string) => (H.optionsByGrade[g] ?? []).map(o => ({ key: o.stat, values: o.valuesRaw.map(r => disp(o.stat, r)) }))
+const gradeOpts = abGradeOpts
 /** 예전 기록(등급 없음)은 수치로 등급 추정 */
-const gradeOf = (l: AbilityLine) => l.grade ?? GRADES.find(g => gradeOpts(g).some(o => o.key === l.key && o.values.includes(l.value))) ?? ''
+const gradeOf = abilityGrade
 /** 레벨별 한 줄 결과 분포: 등급 확률 × 등급 안 옵션 확률 × 수치 균등 */
 const dist = (level: number): Outcome[] => Object.entries(H.levels[level - 1]?.gradeP ?? {}).flatMap(([g, pg]) =>
   (H.optionsByGrade[g] ?? []).flatMap(o => o.valuesRaw.map(raw =>

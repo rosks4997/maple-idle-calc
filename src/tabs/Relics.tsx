@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import relicData from '../data/relics.json'
-import potential from '../data/relic-potential.json'
+import { RELIC_POT_GRADES as POT_GRADES, relicPotGrade as potGrade, relicPotSlots as potSlots } from '../grades'
 import PresetBar from '../PresetBar'
 import { MAX_RELIC_SLOTS, activeId, findPreset, type OwnedRelic, type PotentialLine, type RelicPreset, type StoreData } from '../store'
 import { Badge, Button, Card, Check, Field, Icon, NumberInput, Select, Sheet, Stars, Thumb, byGrade, gradeStyle, useIcons } from '../ui'
@@ -8,20 +8,7 @@ import { Badge, Button, Card, Check, Field, Icon, NumberInput, Select, Sheet, St
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void }
 
 const relics = byGrade([...relicData].reverse()) // 같은 등급 안에선 데이터 역순
-// 잠재 수치 6단계 = 레어·에픽·유니크·레전드리·미스틱(2단계). 클라이언트 ArtifactHiddenForceOptionTable Grade2~6 기준
-const POT_GRADES = ['레어', '에픽', '유니크', '레전드리', '미스틱', '미스틱']
 const POT_GRADE_LIST = [...new Set(POT_GRADES)]
-/** 슬롯별 옵션 → { unit, 오름차순 수치 } */
-const potSlots = potential.slots.map(opts => {
-  const m = new Map<string, { unit: string; values: number[] }>()
-  for (const o of opts) {
-    const e = m.get(o.stat) ?? m.set(o.stat, { unit: o.unit, values: [] }).get(o.stat)!
-    e.values.push(o.value)
-  }
-  for (const e of m.values()) e.values.sort((a, b) => a - b)
-  return m
-})
-const potGrade = (slot: number, l: PotentialLine) => POT_GRADES[potSlots[slot].get(l.stat)?.values.indexOf(l.value) ?? -1]
 const potValues = (slot: number, stat: string, grade: string) =>
   potSlots[slot].get(stat)?.values.filter((_, i) => POT_GRADES[i] === grade) ?? []
 const potLine = (slot: number, stat: string, grade: string): PotentialLine | null => {

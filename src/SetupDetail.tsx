@@ -1,0 +1,55 @@
+// 내 세팅 팝오버 내용: 장비 한 부위·유물 하나 상세 (장비 자료가 커서 처음 누를 때 불러옴, MySetup.tsx)
+// 머리(아이콘·이름) 아래 묶음마다 제목 + '이름 | 값' 줄 (줄글로 늘어놓아 읽기 힘들던 것)
+import type { ReactNode } from 'react'
+import relicData from './data/relics.json'
+import { activeId, gearOf, type GearPot, type StoreData } from './store'
+import { gearText } from './tabs/GearCompare'
+import { colorOf, itemById, label, optStat, potName, show } from './tabs/gearData'
+import { relicPotGrade } from './grades'
+import { Thumb, gradeStyle } from './ui'
+
+export type Pick = { kind: 'gear'; part: string; name: string } | { kind: 'relic'; id: string }
+const RELICS = relicData as { id: string; name: string; grade: string; awakenings: { owned: string; equip: string }[] }[]
+
+/** 묶음: 제목(등급이면 등급 색) + 내용 */
+const Sec = ({ title, grade, children }: { title: string; grade?: string; children: ReactNode }) =>
+  <section className="sd-sec" style={grade ? gradeStyle(grade) : undefined} data-grade={grade ? '' : undefined}><h4>{title}</h4>{children}</section>
+
+function Pot({ title, pot }: { title: string; pot?: GearPot }) {
+  const lines = pot?.lines.filter(l => l) ?? []
+  if (!pot || !lines.length) return null
+  const g = potName(pot.grade)
+  return <Sec title={`${title} · ${g}`} grade={g}>{lines.map((l, i) => <div key={i} className="kv"><span>{label(l!.stat)}</span><b>{show(l!.stat, l!.value)}</b></div>)}</Sec>
+}
+
+export default function SetupDetail({ store, pick, img }: { store: StoreData; pick: Pick; img?: string }) {
+  if (pick.kind === 'gear') {
+    const g = gearOf(store, activeId(store, 'gear'))[pick.part] ?? {}
+    const it = g.item ? itemById.get(g.item) : undefined
+    const slot = store.gear?.[pick.part] ?? {}
+    const sub = (g.sub ?? []).filter(l => l)
+    return <div className="sd">
+      <div className="sd-head"><Thumb src={img} pixel size={44} />
+        <div><b style={colorOf(it?.grade)}>{gearText(g)}</b><small>{pick.name}{slot.star ? ` · ★${slot.star}` : ''}</small></div></div>
+      {!!it?.main.length && <Sec title="기본 옵션">{it.main.map((oid, i) => <div key={oid} className="kv"><span>{label(optStat(oid))}</span><b>{show(optStat(oid), g.main?.[i] ?? 0)}</b></div>)}</Sec>}
+      {sub.length > 0 && <Sec title="부 옵션">{sub.map((l, i) => <div key={i} className="kv">
+        <span>{label(l!.stat)}{l!.ench ? <small className="sd-ench">부여 +{show(l!.stat, l!.ench)}</small> : null}</span><b>{show(l!.stat, l!.value)}</b></div>)}</Sec>}
+      <Pot title="잠재" pot={slot.pot} />
+      <Pot title="에디셔널" pot={slot.add} />
+      {slot.memo && <Sec title="메모"><small>{slot.memo}</small></Sec>}
+    </div>
+  }
+  const r = RELICS.find(x => x.id === pick.id)
+  const own = store.inventory.relics[pick.id]
+  if (!r) return <small>{pick.id}</small>
+  const aw = r.awakenings[Math.min(own?.awakening ?? 0, r.awakenings.length - 1)]
+  const pots = (own?.potentials ?? []).flatMap((l, slot) => l ? [{ l, g: relicPotGrade(slot, l) }] : [])
+  return <div className="sd">
+    <div className="sd-head"><Thumb src={img} grade={r.grade} pixel size={44} />
+      <div><b style={{ ...gradeStyle(r.grade), color: 'var(--c)' }}>{r.name}</b><small>{r.grade} · 각성 ★{own?.awakening ?? 0}</small></div></div>
+    <Sec title="장착 효과"><small>{aw.equip}</small></Sec>
+    <Sec title="보유 효과"><small>{aw.owned}</small></Sec>
+    {pots.length > 0 && <Sec title="잠재">{pots.map(({ l, g }, i) => <div key={i} className="kv">
+      <span><i className="setup-grade" style={g ? gradeStyle(g) : undefined} aria-hidden="true" />{l.stat}{g && <small className="setup-grade-name">{g}</small>}</span><b>{l.value}{l.unit}</b></div>)}</Sec>}
+  </div>
+}

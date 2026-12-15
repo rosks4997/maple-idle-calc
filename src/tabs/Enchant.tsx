@@ -2,7 +2,7 @@
 // 성공하면 기존 부여를 무조건 바꿈(낮아질 수도), 실패면 그대로 → 지금 부여가 그 주문서 평균보다 낮을 때만 쓰는 게 이득
 import { useMemo, useState } from 'react'
 import { PARTS, gearOf, gearSlot, type StoreData } from '../store'
-import { Button, Card, Field, NumberInput, Select, Thumb, useIcons } from '../ui'
+import { Button, Card, Field, Fold, NumberInput, Select, Sheet, Thumb, useIcons } from '../ui'
 import type { bossWorth } from '../worth'
 import { G, withHunt, disp, gainText, itemById, label, potName, show } from './gearData'
 
@@ -136,7 +136,14 @@ export default function Enchant({ store, update, presetId, bw, hunt }: Props) {
             <NumberInput value={inv[editIns.id] ?? 0} min={0} style={{ width: 72 }} aria-label="개수" onValue={v => setInv(editIns.id, Math.max(0, Math.round(v)))} />
             <Button size="sm" variant="ghost" onClick={() => { setInv(editIns.id, 0); setEdit(0) }}>삭제</Button>
           </div>}
-          {add && <div className="notice stack">
+          {/* 추가는 창으로 (펼쳐 넣으면 사용 순서가 아래로 길게 밀림). 고르면 위에 개수·추가 줄 */}
+          <Sheet open={!!add} onClose={() => setAdd(null)} title="마법 부여 주문서 추가">
+          {add && <div className="stack">
+            {addIns ? <div className="row">
+              <small className="grow"><b>{insName(addIns)} {label(addIns.stat)}</b> · 평균 {show(addIns.stat, avg(addIns))}</small>
+              <NumberInput value={add.n} min={1} style={{ width: 64 }} aria-label="개수" onValue={v => setAdd({ ...add, n: Math.max(1, Math.round(v)) })} />
+              <Button size="sm" variant="primary" onClick={() => { setInv(addIns.id, (inv[addIns.id] ?? 0) + add.n); setAdd(null) }}>추가</Button>
+            </div> : <small className="hint">등급과 옵션을 고르세요.</small>}
             <small className="hint">1. 주문서 등급</small>
             <div className="tiles">
               {grades.map(g => (
@@ -164,14 +171,10 @@ export default function Enchant({ store, update, presetId, bw, hunt }: Props) {
                 )
               })}
             </>}
-            {addIns && <div className="row">
-              <small><b>{insName(addIns)} {label(addIns.stat)}</b> · 평균 {show(addIns.stat, avg(addIns))}</small>
-              <NumberInput value={add.n} min={1} style={{ width: 64 }} aria-label="개수" onValue={v => setAdd({ ...add, n: Math.max(1, Math.round(v)) })} />
-              <Button size="sm" onClick={() => { setInv(addIns.id, (inv[addIns.id] ?? 0) + add.n); setAdd({ ...add, stat: '', n: 1 }) }}>추가</Button>
-            </div>}
           </div>}
+          </Sheet>
           {plan.steps.length === 0 && <small className="hint">{owned.length ? '지금 가진 주문서로 이득인 줄이 없어요. 아래 보관 목록을 보세요.' : '"주문서 추가"로 가진 주문서를 넣으면 순서를 짜요.'}</small>}
-          {plan.steps.slice(0, 10).map((p, k) => {
+          {plan.steps.slice(0, 5).map((p, k) => {
             const l = useful[p.line], vals = p.ins.valuesRaw.map(r => disp(p.ins.stat, r))
             const pk = `${p.ins.id}:${l.part}:${l.i}`, pickV = picked?.k === pk ? picked.v : null
             return (
@@ -186,20 +189,17 @@ export default function Enchant({ store, update, presetId, bw, hunt }: Props) {
                   <Button size="sm" disabled={pickV == null} onClick={() => { applyScroll(p.ins, l, pickV); setPicked(null) }}>성공 결과 넣기</Button>
                   {p.ins.success < 1 && <Button size="sm" variant="ghost" onClick={() => { applyScroll(p.ins, l, null); setPicked(null) }}>실패</Button>}
                 </div>}
-                {k === 0 && <small className="hint">
-                  성공하면 기존 부여가 이 값으로 바뀌어요 (줄 값이 오른 만큼이 아니라 새 부여값 자체).
-                  {!l.known && ' 이 줄의 지금 부여가 미입력이라, 원래 부여가 있었다면 장비 편집 창에서 부여·줄 값을 확인하세요.'}
-                </small>}
+                {k === 0 && !l.known && <small className="hint">이 줄 지금 부여가 미입력이에요 (장비 편집 창에서 확인).</small>}
               </div>
             )
           })}
-          {plan.steps.length > 10 && <small className="hint">… 외 {plan.steps.length - 10}장</small>}
+          {plan.steps.length > 5 && <small className="hint">… 외 {plan.steps.length - 5}장</small>}
           {plan.keep.length > 0 && <small className="hint">보관 (지금 쓸 곳이 이득 없음): {plan.keep.map(([s, n]) => `${insName(s)} ${label(s.stat)} ×${n}`).join(' · ')}</small>}
-          <small className="hint">2번부터는 앞 결과를 평균으로 본 예상이에요.</small>
+          <small className="hint">성공하면 그 줄 부여가 새 값으로 바뀌어요. 2번부터는 앞 결과를 평균으로 본 예상.</small>
         </div>
       </Card>
 
-      <Card title="주문서가 생기면" sub="성공하면 기존 부여를 덮어써서, 지금 부여가 평균보다 낮을 때만 이득">
+      <Card title="주문서가 생기면" sub="지금 부여가 주문서 평균보다 낮은 줄에만 이득 (덮어써서)">
         <div className="stack">
           <div className="grid">
             <Field label="주문서 능력치">
@@ -213,19 +213,22 @@ export default function Enchant({ store, update, presetId, bw, hunt }: Props) {
               </Select>
             </Field>
           </div>
+          {/* 줄마다 한 줄: 장비·지금 부여 | 장당 기대 (가장 좋은 곳 강조) */}
           {ins && useful.filter(l => l.stat === st).map(l => ({ l, j: judge(ins, l) })).sort((a, b) => b.j.e - a.j.e).map(({ l, j }, k) => (
-            <div key={`${l.part}${l.i}`} className={j.e > 0 && k === 0 ? 'notice ok' : 'notice'}>
-              <b>{l.name} {label(l.stat)}</b> <small>지금 부여 {now(l)}</small>
-              <small className="hint" style={{ display: 'block' }}>
-                {j.why || (j.e > 0 ? `쓰면 기대 ${gainText(j.e)} / 장${k === 0 ? ' · 여기에 쓰세요' : ''}` : `쓰지 마세요 — 평균(${show(l.stat, avg(ins))})보다 이미 높아서 기대 ${j.e.toFixed(3)}%`)}
-              </small>
+            <div key={`${l.part}${l.i}`} className="kv">
+              <span>{l.name} <small className="hint">지금 {now(l)}</small></span>
+              {j.why ? <small className="hint">{j.why}</small> : j.e > 0
+                ? <b style={{ color: k === 0 ? 'var(--accent-text)' : undefined }}>{gainText(j.e)} / 장{k === 0 ? ' · 여기' : ''}</b>
+                : <small className="hint">쓰지 않기 (이미 평균 {show(l.stat, avg(ins))} 이상)</small>}
             </div>
           ))}
         </div>
       </Card>
 
-      <Card title="줄별 기준" sub="미스틱 주문서 한 장(평균)이 딜에 얼마나 되는 줄인지 순서. '레전드리 <5' = 지금 부여가 5보다 낮으면 레전드리 주문서를 써도 이득">
-        <div className="stack">
+      {/* 자주 안 보는 참고 표라 접어 둠 */}
+      <Card title="줄별 기준" sub="'레전드리 <5' = 지금 부여가 5 미만이면 레전드리도 이득">
+        <Fold title={`미스틱 한 장 가치 순 (${useful.length}줄)`}>
+        <div className="stack" style={{ gap: 4 }}>
           {[...useful].sort((a, b) => mysticWorth(b) - mysticWorth(a)).map(l => {
             const ss = INS.filter(s => s.stat === l.stat && s.success < 1).sort((a, b) => avg(a) - avg(b)).slice(-2) // 레전드리·미스틱
             return (
@@ -235,11 +238,9 @@ export default function Enchant({ store, update, presetId, bw, hunt }: Props) {
               </div>
             )
           })}
-          <small className="hint">
-            팁: 낮은 등급 주문서는 이미 높은 등급 부여가 된 줄엔 쓰지 마세요. 미스틱은 유니크 하급 이상 장비에만 돼요. 부 옵션을 변환하면 그 줄의 부여가 사라지니 바꿀 줄엔 아끼세요.
-            지금 부여 값은 장비 편집 창의 '마법 부여' 칸에서 넣어요 (안 넣으면 없음으로 봐요).
-          </small>
+          <small className="hint">미스틱은 유니크 하급 이상 장비만. 변환할 줄엔 아끼세요 (부여가 사라짐). 부여 값은 장비 편집 창에서 (안 넣으면 없음).</small>
         </div>
+        </Fold>
       </Card>
     </>
   )

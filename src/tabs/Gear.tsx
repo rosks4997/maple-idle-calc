@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import PresetBar from '../PresetBar'
 import { PARTS, activeId, findPreset, gearOf, isBaseGear, type GearItem, type GearPot, type GearPreset, type GearSlot, type StoreData } from '../store'
-import { Button, Card, Field, Select, Sheet, Thumb, gradeStyle, ko, useIcons } from '../ui'
+import { Button, Card, Field, Fold, NumberInput, Select, Sheet, Thumb, gradeStyle, ko, useIcons } from '../ui'
+import { planKeep } from '../engine/potential'
 import { bossWorth } from '../worth'
 import CubeRoll, { type Roll } from './CubeRoll'
 import { diffLines } from './GearCompare'
@@ -9,7 +10,7 @@ import Convert from './Convert'
 import Enchant from './Enchant'
 import ItemDetail from './GearItem'
 import StatSync from './StatSync'
-import { G, TOPS, colorOf, gainText, itemById, label, look, pct, potName, potSum, show, type Item } from './gearData'
+import { G, TOPS, colorOf, distOf, gainText, itemById, label, look, pct, potName, potSum, show, type Item } from './gearData'
 
 interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; toScrolls?: () => void }
 
@@ -17,6 +18,7 @@ export default function Gear({ store, update, toScrolls }: Props) {
   const [open, setOpen] = useState<string | null>(null)
   const [presetId, setPresetId] = useState(() => activeId(store, 'gear'))
   const [top, setTop] = useState(0.1)
+  const sortBy = store.settings.cubeSort ?? 'eff'
   const [view, setView] = useState<'sum' | 'cube' | 'ench' | 'conv'>('cube')
   const [all, setAll] = useState(false)
   const [roll, setRoll] = useState<Roll | null>(null)
@@ -68,8 +70,18 @@ export default function Gear({ store, update, toScrolls }: Props) {
     const toUp = u?.next ? (u.count ? (1 - (1 - u.p) ** u.count) / u.p : 1 / u.p) : Infinity
     const upRoute = nx && nx.gain > 0 ? { next: u!.next!, gain: nx.gain, tries: toUp + nx.tries } : undefined
     const eff = Math.max(o.gain > 0 ? o.gain / o.tries : 0, upRoute ? upRoute.gain / upRoute.tries : 0)
-    return { part, name, kind, grade: p.grade, cur, o, up: u?.next ? u : undefined, upRoute, eff }
-  }).sort((a, b) => b.eff - a.eff).map((c, rank) => ({ ...c, rank }))
+    const gain = Math.max(o.gain, upRoute?.gain ?? 0) // 순서 기준 'gain': 큐브 수와 상관없이 오르는 폭
+    return { part, name, kind, grade: p.grade, cur, o, up: u?.next ? u : undefined, upRoute, eff, gain, dist: distOf(plw, part, p) }
+  }).sort((a, b) => sortBy === 'low' ? a.cur - b.cur : sortBy === 'gain' ? b.gain - a.gain : b.eff - a.eff).map((c, rank) => ({ ...c, rank }))
+  // 가진 재료로 기억하기 계획 (메모리얼 1 + 큐브 1 = 1회). 재료를 안 넣으면 안 함
+  const inv = store.settings.cubeInv ?? {}
+  const setInv = (k: 'pot' | 'add' | 'memorial', v: number) => update(d => { (d.settings.cubeInv ??= {})[k] = Math.max(0, Math.round(v)) || undefined })
+  const plan = useMemo(() => {
+    if (!inv.memorial || !(inv.pot || inv.add) || !bw.hasStats) return null
+    const cs = (['pot', 'add'] as const).flatMap(kind => cubes(kind).map(c => ({ id: `${c.part}|${kind}`, kind, dist: c.dist, cur: c.cur, name: c.name })))
+    const r = planKeep(cs, { pot: inv.pot ?? 0, add: inv.add ?? 0 }, inv.memorial)
+    return { ...r, rows: cs.filter(c => r.rolls.get(c.id)).map(c => ({ ...c, n: r.rolls.get(c.id)!, g: r.gainOf.get(c.id)! - c.cur })).sort((a, b) => b.g - a.g) }
+  }, [store.gear, store.settings.cubeInv, bw]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -137,33 +149,45 @@ export default function Gear({ store, update, toScrolls }: Props) {
         : view === 'ench' ? <Enchant store={store} update={update} presetId={preset.id} bw={bw} hunt={hunt} />
         : <Convert store={store} update={update} presetId={preset.id} bw={bw} hunt={hunt} />)}
       {withPot.length > 0 && view === 'sum' && <>
-        <Card title="잠재 합계" sub={`잠재 + 에디셔널 전 부위 합. 오른쪽 = 이 합이 빠지면 줄어드는 ${bw.boss.stage} 보스전 딜`}>
-          <div className="bars">
-            {totals.map(t => (
-              <div key={t.stat} className="bar" data-off={!t.worth || undefined}><span>{label(t.stat)} {show(t.stat, t.value)}</span><b>{gainText(t.worth)}</b></div>
-            ))}
+        {/* 딜에 드는 것만 두 단으로, 무관한 옵션은 접어 둠 (한 줄씩 다 늘어놓아 길던 것) */}
+        <Card title="잠재 합계" sub={`전 부위 합 · 오른쪽 = 빠지면 줄어드는 ${bw.boss.stage} 보스전 딜`}>
+          <div className="stack" style={{ gap: 'var(--sp-2)' }}>
+            <div className="sum-grid">
+              {totals.filter(t => t.worth).map(t => <div key={t.stat} className="kv"><span>{label(t.stat)} {show(t.stat, t.value)}</span><b>{gainText(t.worth)}</b></div>)}
+            </div>
+            {totals.some(t => !t.worth) && <Fold title={`딜과 무관한 옵션 ${totals.filter(t => !t.worth).length}개`}>
+              <small className="hint">{totals.filter(t => !t.worth).map(t => `${label(t.stat)} ${show(t.stat, t.value)}`).join(' · ')}</small>
+            </Fold>}
           </div>
         </Card>
 
-        <Card title="부위별 잠재" sub="줄 옆 숫자 = 그 줄의 보스전 딜 증가. 흐린 줄은 딜과 무관">
+        {/* 부위마다 한 줄(등급·합), 눌러야 줄별 옵션 */}
+        <Card title="부위별 잠재" sub="오른쪽 = 그 잠재의 보스전 딜 증가 · 눌러서 줄별 옵션">
           <div className="potsum">
             {withPot.map(([k, name]) => (
-              <div key={k} className="potsum-row">
-                <b className="potsum-part">{name}</b>
+              <details key={k} className="potsum-row">
+                <summary className="potsum-head">
+                  <b>{name}</b>
+                  {(['pot', 'add'] as const).map(kind => {
+                    const p = gear[k][kind]
+                    return <span key={kind} className="potsum-grade" style={p ? gradeStyle(potName(p.grade)) : undefined}>{kind === 'pot' ? '잠재' : '에디'} {p ? potName(p.grade) : '—'}
+                      {p && <em>{gainText(p.lines.reduce((t, l) => t + (l ? lw(l.stat, l.value) : 0), 0))}</em>}</span>
+                  })}
+                </summary>
+                <div className="potsum-cells">
                 {(['pot', 'add'] as const).map(kind => {
                   const p = gear[k][kind]
                   const ws = p?.lines.map(l => l ? lw(l.stat, l.value) : 0) ?? []
                   return (
                     <div key={kind} className="potsum-cell" style={p ? gradeStyle(potName(p.grade)) : undefined}>
-                      <span className="potsum-grade">{kind === 'pot' ? '잠재' : '에디'} {p ? potName(p.grade) : '—'}
-                        {p && <em>{gainText(ws.reduce((a, b) => a + b, 0))}</em>}</span>
                       {p?.lines.map((l, j) => l && (
                         <small key={j} data-off={!ws[j] || undefined}>{label(l.stat)} {show(l.stat, l.value)}<em>{ws[j] ? gainText(ws[j]) : ''}</em></small>
                       ))}
                     </div>
                   )
                 })}
-              </div>
+                </div>
+              </details>
             ))}
           </div>
         </Card>
@@ -173,28 +197,63 @@ export default function Gear({ store, update, toScrolls }: Props) {
         {bw.hasStats ? (
           <Card title="큐브 추천" sub="큐브 1개당 기대 상승이 큰 부위부터. 세 줄은 서로 독립이라고 가정">
             <div className="stack">
-              <Field label="목표 (이 등급에서 나오는 결과 중)">
-                <Select value={top} onChange={e => setTop(+e.target.value)}>
-                  {TOPS.map(t => <option key={t} value={t}>상위 {pct(t)} 이상 나올 때까지</option>)}
-                </Select>
-              </Field>
+              <div className="grid">
+                <Field label="목표 (이 등급에서 나오는 결과 중)">
+                  <Select value={top} onChange={e => setTop(+e.target.value)}>
+                    {TOPS.map(t => <option key={t} value={t}>상위 {pct(t)} 이상 나올 때까지</option>)}
+                  </Select>
+                </Field>
+                <Field label="순서">
+                  <Select value={sortBy} onChange={e => update(d => { const v = e.target.value; d.settings.cubeSort = v === 'gain' || v === 'low' ? v : undefined })}>
+                    <option value="eff">큐브 1개당 효율</option>
+                    <option value="gain">오르는 폭 (큐브 수 무관)</option>
+                    <option value="low">지금 잠재가 약한 부위부터</option>
+                  </Select>
+                </Field>
+              </div>
+              {/* 가진 재료: 안 넣어도 위 순서만으로 쓸 수 있게 접어 둠 */}
+              <Fold title={inv.memorial && (inv.pot || inv.add) ? `가진 재료로 계획 · 미라클 ${inv.pot ?? 0} · 에디 ${inv.add ?? 0} · 메모리얼 ${inv.memorial}` : '가진 재료로 계획 (선택)'}>
+                <div className="stack">
+                  <div className="grid g3">
+                    {([['pot', '미라클 큐브', 'MIRACLE_CUBE'], ['add', '에디셔널 큐브', 'ADDITIONAL_CUBE'], ['memorial', '메모리얼 스크롤', 'MEMORIAL_SCROLL']] as const).map(([k, name, png]) => (
+                      <Field key={k} label={name}>
+                        {/* 아이콘은 입력칸 옆에 크게 (이름 줄 16px는 알아보기 힘듦) */}
+                        <div className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
+                          <Thumb src={`/maple/items/${png}.png`} pixel size={36} />
+                          <NumberInput min={0} value={inv[k] ?? 0} aria-label={name} onValue={v => setInv(k, v)} />
+                        </div>
+                      </Field>
+                    ))}
+                  </div>
+                  {plan ? <div className="stack" style={{ gap: 4 }}>
+                    <div className="kv"><span>기억하기로 돌리면 (메모리얼 {(inv.memorial ?? 0) - plan.memLeft}장)</span><b>기대 {gainText(plan.gain)}</b></div>
+                    {plan.rows.map(r => <div key={r.id} className="kv"><span>{r.name} {r.kind === 'pot' ? '잠재' : '에디'} · {r.n}개</span><span>{gainText(r.g)}</span></div>)}
+                    {(plan.left.pot > 0 || plan.left.add > 0) && <small className="hint">남는 큐브 미라클 {plan.left.pot} · 에디 {plan.left.add}{plan.memLeft ? '' : ' (메모리얼 없음)'} → 아래 순서대로 목표까지 돌리기</small>}
+                  </div> : <small className="hint">큐브와 메모리얼 스크롤을 넣으면, 기억하기(나쁘면 이전 유지)로 한 번씩 기대 상승이 가장 큰 부위에 쓰는 계획을 짜요. 등급 업은 안 셈.</small>}
+                </div>
+              </Fold>
               {(['pot', 'add'] as const).map(kind => (
                 <div key={kind} className="stack" style={{ gap: 'var(--sp-1)' }}>
                   <b>{kind === 'pot' ? '미라클 큐브 (잠재)' : '에디셔널 큐브'}</b>
                   {cubes(kind).filter(c => all || c.rank < 5).map(c => (
                     <button key={c.part} className="cube-row" data-good={c.rank === 0 || undefined}
                       onClick={() => setRoll({ part: c.part, kind, name: c.name, draft: gear[c.part][kind], used: 0 })}>
+                      {/* 줄엔 판단에 필요한 것만: 지금 · 효율 좋은 경로 하나 · 큐브당. 기억하기·확률·등급 업 확률은 눌러서 여는 창에 */}
                       <div><b>{c.name}</b> <span className="potsum-grade" style={gradeStyle(potName(c.grade))}>{potName(c.grade)}</span>
                         <small>현재 {gainText(c.cur)} · 상위 {pct(c.o.atLeast)}</small></div>
-                      <div><b>{c.o.gain > 0 ? `${gainText(c.o.gain)} · ${c.o.tries < 1e4 ? `평균 ${ko(Math.round(c.o.tries))}개` : '너무 많음'}` : '이미 목표 이상'}</b>
-                        <small>기억하기 1회 기대 {gainText(c.o.keepGain)} · 더 좋을 확률 {pct(c.o.pBetter)}{c.up ? ` · 등급 업 ${pct(c.up.p)} (${c.up.count}회 보장)` : ''}</small>
-                        {c.upRoute && c.upRoute.gain / c.upRoute.tries > (c.o.gain > 0 ? c.o.gain / c.o.tries : 0) && <small>등급 업 노리면 {potName(c.upRoute.next)} 목표까지 {gainText(c.upRoute.gain)} · 평균 {ko(Math.round(c.upRoute.tries))}개 (이쪽이 효율 좋음)</small>}</div>
+                      {(() => {
+                        const viaUp = !!c.upRoute && c.upRoute.gain / c.upRoute.tries > (c.o.gain > 0 ? c.o.gain / c.o.tries : 0)
+                        const g = viaUp ? c.upRoute!.gain : c.o.gain, n = viaUp ? c.upRoute!.tries : c.o.tries
+                        return g > 0 ? <div><b>{gainText(g)} · {n < 1e4 ? `평균 ${ko(Math.round(n))}개` : '너무 많음'}</b>
+                          <small>{viaUp ? `${potName(c.upRoute!.next)} 등급 업 경로 · ` : ''}큐브당 +{c.eff.toFixed(c.eff < 0.01 ? 4 : 3)}%</small></div>
+                          : <div><b>이미 목표 이상</b></div>
+                      })()}
                     </button>
                   ))}
                 </div>
               ))}
               {withPot.length > 5 && <Button size="sm" variant="ghost" onClick={() => setAll(!all)}>{all ? '위 5개만' : '모든 부위 보기'}</Button>}
-              <p className="hint">부위를 누르면 나온 결과를 넣고 멈출지 봐요. 목표 = 그 기준 이상이 나오면 멈춤 (기억하기 없이). 순서는 큐브 1개당 효율, 등급 업까지 노리는 쪽이 낫으면 그 경로로 (업 확률·보장 횟수 반영).</p>
+              <p className="hint">부위를 누르면 나온 결과를 넣고 멈출지 봐요. 목표 = 그 기준 이상이 나오면 멈춤 (기억하기 없이). 등급 업까지 노리는 쪽이 낫으면 그 경로로 (업 확률·보장 횟수 반영).</p>
             </div>
           </Card>
         ) : <p className="hint">캐릭터 탭에 스탯을 넣으면 줄별 가치와 큐브 추천을 계산해요.</p>}

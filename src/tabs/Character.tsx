@@ -1,14 +1,15 @@
 import { Suspense, lazy, useState } from 'react'
 import { DEFAULT_STATS, type Stats } from '../engine/damage'
 import PresetBar from '../PresetBar'
-import { activeId, findPreset, switchJob, type CompanionPreset, type PresetKind, type StatsData, type StoreData } from '../store'
+import { activeId, findPreset, selectStats, switchJob, type CompanionPreset, type PresetKind, type StatsData, type StoreData } from '../store'
 import { Button, Card, Check, Field, Fold, NumberInput, Select, Sheet } from '../ui'
 import { MP_REGEN_BASE, potionAmount } from '../engine/sim'
 import { GUILD_OFF, autoSkillBonus, equippedRelics, powerOf } from '../worth'
 import { powerText, type PowerExtra } from '../engine/combatPower'
 import { DEFAULT_JOB, JOB_LIST, VERIFIED, jobData, ownerOf, statName } from '../engine/jobs'
 
-interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goBoss?: () => void }
+/** part: 단계별 입력(Guide)에서 '내 정보'만 / 스탯 프리셋만 따로 보여 줄 때 */
+interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void; goBoss?: () => void; part?: 'profile' | 'stats' }
 
 const AiImport = lazy(() => import('./AiImport'))
 const StatSync = lazy(() => import('./StatSync')) // 장비·어빌리티 자료가 커서 따로 불러옴
@@ -48,11 +49,10 @@ const AI_FIELDS = [
 ]
 
 
-export default function Character({ store, update, goBoss }: Props) {
+export default function Character({ store, update, goBoss, part }: Props) {
   // 고른 스탯 프리셋은 저장해서 동료·유물·장비·주문서 탭이 같은 세트로 열리게 함
   const presetId = activeId(store, 'stats')
-  // 보스 탭에서 보던 콘텐츠의 프리셋으로도 기억 (보스 탭에서 고른 것과 같음)
-  const setPresetId = (id: string) => update(d => { d.settings.activeStats = id; const c = d.settings.bossContent ?? 'chapter'; (d.settings.contentStats ??= {})[c] = id })
+  const setPresetId = (id: string) => update(d => selectStats(d, id)) // 보스 탭에서 보던 콘텐츠의 프리셋으로도 기억
   const { profile } = store
 
   const [aiOpen, setAiOpen] = useState(false)
@@ -86,7 +86,7 @@ export default function Character({ store, update, goBoss }: Props) {
 
   return (
     <>
-      <Card title="내 정보" sub="직업·레벨·진행 스테이지. 주문서·여정·보스 기본값에 사용">
+      {part !== 'stats' && <Card title="내 정보" sub="직업·레벨·진행 스테이지. 주문서·여정·보스 기본값에 사용">
         <div className="stack">
           <Field label="직업">
             <Select value={profile.job ?? DEFAULT_JOB} onChange={e => update(d => switchJob(d, e.target.value, ownerOf, d.profile.job ?? DEFAULT_JOB))}>
@@ -99,8 +99,11 @@ export default function Character({ store, update, goBoss }: Props) {
             <Field label="스테이지"><NumberInput min={1} value={profile.stage} onValue={v => setProfile('stage', v)} /></Field>
           </div>
         </div>
-      </Card>
+      </Card>}
 
+      {part !== 'profile' && <>
+      {/* 맨 아래에 있으면 안 보여서 스탯 위에. 바뀐 세팅이 있을 때만 나옴 */}
+      <Suspense fallback={null}><StatSync store={store} update={update} presetId={preset.id} /></Suspense>
       <Card title="스탯 프리셋" sub={L('스탯창 값 그대로. 공격력·STR은 ⓘ 상세의 + / % 값도 넣어야 정확해요. 위 묶음만 넣어도 보스 결과가 나와요.')}
         actions={<div className="row">
           <Button size="sm" onClick={() => setAiOpen(true)}>AI로 입력</Button>
@@ -108,7 +111,7 @@ export default function Character({ store, update, goBoss }: Props) {
         </div>}>
         <div className="stack">
           <PresetBar kind="stats" store={store} selected={preset} onSelect={setPresetId} update={update} />
-          <Fold title={`연결된 세팅 · ${LINKS.map(([k, label]) => `${label} ${findPreset(store, k, preset.links?.[k] ?? '').name}`).join(' · ')}`}>
+          {!part && <Fold title={`연결된 세팅 · ${LINKS.map(([k, label]) => `${label} ${findPreset(store, k, preset.links?.[k] ?? '').name}`).join(' · ')}`}>
           <div className="grid">
             {LINKS.map(([k, label]) => (
               <Field key={k} label={`${label} 프리셋`}>
@@ -123,7 +126,7 @@ export default function Character({ store, update, goBoss }: Props) {
             ))}
           </div>
           <p className="hint">이 스탯을 낼 때 끼운 세트. 각 탭이 이 프리셋으로 열려요.{(stats as StatsData).relicsAt && <> 스탯을 적을 때 낀 유물: {(stats as StatsData).relicsAt!.join(' · ') || '없음'} (스탯을 고치면 지금 연결 유물로 바뀜)</>}</p>
-          </Fold>
+          </Fold>}
           {GROUPS.map(([title, fields], gi) => (
             <Fold key={title} title={title} open={gi === 0}>
               <div className="grid">
@@ -214,7 +217,7 @@ export default function Character({ store, update, goBoss }: Props) {
             </Suspense>
         </div>
       </Sheet>
-      <Suspense fallback={null}><StatSync store={store} update={update} presetId={preset.id} /></Suspense>
+      </>}
     </>
   )
 }
