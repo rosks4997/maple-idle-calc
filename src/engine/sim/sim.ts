@@ -313,6 +313,7 @@ function groupHits(inp: SimInput, T: number, { tr, hits, comps, stonePer, rateAt
     const fdS = myFd(s), pS = sumOf(tr.pierce, s), atkS = sumOf(tr.dice, s), hexaS = relic.hexaAt(s - 1e-3), tmS = tmAt(s - 1e-3), cyS = relic.cycleOn(s - 1e-3) ? cyc : undefined
     const perm = Object.entries(r.stats).flatMap(([k, v]) => { const o = k !== 'AttackR' && opt(k, v); return o ? [o] : [] }) // 공격력 %는 계승 비율에 (ratio)
     for (const h of r.hits) {
+      if (h.t >= T) continue // 동료 지속이 전투 끝을 넘으면 그 뒤 타격은 안 들어감 (40.1초 소환 30초 → 70.08초 타격이 더해지던 것)
       const mods = [...tmS, ...perm, ...h.mods.flatMap(([k, v]) => { const o = opt(k, v); return o ? [o] : [] })]
       // 손목시계: 동료마다 따로 중첩. 첫 중첩 = 최초 평가 F + 3000 − 100, 이후 3000마다 (DLL 0x7469087, Codex 확인). F = 소환 틱 (미확인 가정, 다음 틱이면 +100)
       const own = (1 + (rf?.horn?.comp ?? 0) / 100) * (rf?.watch ? 1 + rf.watch.per / 100 * Math.min(rf.watch.max, Math.floor((h.t - s + 100) / rf.watch.every)) : 1)

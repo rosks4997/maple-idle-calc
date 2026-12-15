@@ -66,3 +66,9 @@ test('경계 스킬: 제한시간 넘어 도착하는 노틸러스는 버려지�
   expect(e?.late).toBe(true)
   expect(e!.at).toBeGreaterThanOrEqual(34500)
 })
+
+test('동료 지속이 전투 끝을 넘으면 그 뒤 타격은 안 들어감 (타임라인 71초가 되던 것)', () => {
+  const r = simulate({ ...base, durationMs: 30000, companion: { id: 'viper:legendary', level: 2, at: 20000 } })
+  expect(Math.max(...r.hitLog.map(h => h[0]))).toBeLessThan(30000)
+  expect(r.timeline.length).toBe(30)
+})
