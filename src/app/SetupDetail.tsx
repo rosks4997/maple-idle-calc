@@ -6,6 +6,7 @@ import { activeId, gearOf, type GearPot, type StoreData } from '../state/store'
 import { gearText } from '../tabs/gear/GearCompare'
 import { colorOf, itemById, label, optStat, potName, show } from '../tabs/gear/gearData'
 import { relicPotGrade } from '../state/grades'
+import { code, dealStat } from '../engine/sim/statCode'
 import { Thumb, gradeStyle } from './ui'
 
 export type Pick = { kind: 'gear'; part: string; name: string } | { kind: 'relic'; id: string }
@@ -29,10 +30,12 @@ export function PotSums({ store, relics }: { store: StoreData; relics: (string |
   for (const s of Object.values(store.gear ?? {})) for (const p of [s.pot, s.add]) for (const l of p?.lines ?? []) if (l) sum(gear, l.stat, l.value)
   const unit = new Map<string, string>()
   for (const id of relics) for (const l of (id && store.inventory.relics[id]?.potentials) || []) if (l) { sum(rel, l.stat, l.value); unit.set(l.stat, l.unit) }
-  const rows = (m: Map<string, number>, f: (k: string, v: number) => [string, string]) => [...m].map(([k, v]) => [k, ...f(k, v)]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n, t]) => <span key={k} className="pot-tag">{n}<b>{t}</b></span>) // 줄마다 늘어놓으면 혼자 길어져서 태그로
+  // 줄마다 늘어놓으면 혼자 길어져서 태그로. 보스 딜에 드는 옵션 먼저, 나머지(HP·방어·다른 직업 스탯 등)는 뒤에 흐리게
+  const rows = (m: Map<string, number>, f: (k: string, v: number) => [string, string, boolean]) => [...m].map(([k, v]) => [k, ...f(k, v)] as const)
+    .sort((a, b) => +b[3] - +a[3] || a[1].localeCompare(b[1])).map(([k, n, t, d]) => <span key={k} className={d ? 'pot-tag' : 'pot-tag off'}>{n}<b>{t}</b></span>)
   return <>
-    {gear.size > 0 && <><h4>장비 잠재·에디셔널 합</h4><div className="pot-tags">{rows(gear, (k, v) => [label(k), show(k, v)])}</div></>}
-    {rel.size > 0 && <><h4>장착 유물 잠재 합</h4><div className="pot-tags">{rows(rel, (k, v) => [k, `${+v.toFixed(2)}${unit.get(k) ?? ''}`])}</div></>}
+    {gear.size > 0 && <><h4>장비 잠재·에디셔널 합</h4><div className="pot-tags">{rows(gear, (k, v) => [label(k), show(k, v), dealStat(k)])}</div></>}
+    {rel.size > 0 && <><h4>장착 유물 잠재 합</h4><div className="pot-tags">{rows(rel, (k, v) => [k, `${+v.toFixed(2)}${unit.get(k) ?? ''}`, dealStat(code(k, unit.get(k) ?? ''))])}</div></>}
   </>
 }
 

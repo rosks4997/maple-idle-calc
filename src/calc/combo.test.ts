@@ -137,7 +137,7 @@ test('동료 소환 추천: 2초 격자에서 100ms 늦춘 시점 (같은 틱 �
   expect(at! % 1000).toBe(SUMMON_LAG)
 }, 120000)
 
-test('추천 점수(무한 도전): 시작 위상 중 고점 = 위상별 결과의 최대', async () => {
+test('추천 점수는 시작 위상 평균 (고점 기준은 평균이 크게 나쁜 경계 의존 세팅을 골라서 되돌림, 2026-12-16 평균 6.6→10.9%)', async () => {
   const { bossWorth } = await import('./worth')
   const { spread, score } = await import('./combo')
   const s = emptyStore()
@@ -145,6 +145,6 @@ test('추천 점수(무한 도전): 시작 위상 중 고점 = 위상별 결과�
   ;(s.presets.skill[0].data as { slots: unknown[] }).slots = [{ id: 114010, auto: true }]
   const w = bossWorth(s, '32-15')
   const p = spread(s, '32-15', undefined, s.presets.relic[0].id, undefined, w, 4)!.phase!
-  expect(score(w, true)).toBeCloseTo(p[1], 9)
-  expect(score(w, true)).toBeGreaterThan(score(w))
+  expect(score(w)).toBeLessThan(p[1])
+  expect(score(w)).toBeGreaterThan(p[0])
 }, 60000)

@@ -524,6 +524,7 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 .pot-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .pot-tag { display: inline-flex; gap: 4px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); font-size: .78rem; white-space: nowrap; }
 .pot-tag > b { color: var(--text); }
+.pot-tag.off { opacity: .5; } /* 보스 딜 무관 */
 .sd { display: grid; gap: 10px; font-size: .85rem; }
 .sd-head { display: flex; align-items: center; gap: 10px; }
 .sd-head > div { display: grid; gap: 2px; min-width: 0; }

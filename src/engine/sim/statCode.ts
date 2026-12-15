@@ -39,6 +39,9 @@ export function optionOf(stat: string, v: number, level: number, subStat: number
   }
 }
 
+/** 보스 딜에 드는 스탯 코드인지 (화면 정렬용): 피해 공식 옵션 + 스킬 레벨(시뮬 계수). 일반 몬스터 데미지는 보스엔 무관 */
+export const dealStat = (stat: string) => /SkillLevel$/.test(stat) || (stat !== 'AttackPowerExcludeBoss' && optionOf(stat, 1, 1, 1) != null)
+
 /** 동료·유물 자료는 한글 스탯 이름 → 게임 코드 (없는 건 이름 그대로 = 계산 무관) */
 const KO: Record<string, string> = {
   '데미지': 'AttackPower', '보스 몬스터 데미지': 'AttackPowerToBoss', '일반 몬스터 데미지': 'AttackPowerExcludeBoss',
