@@ -1,5 +1,5 @@
 import { Suspense, lazy, memo, useEffect, useRef, useState, type ReactNode } from 'react'
-import { brokenData, dropBroken, findPreset, hasSaved, load, parse, save, type GearPreset, type Preset, type StatsData, type StoreData } from './store'
+import { brokenData, dropBroken, emptyStore, findPreset, hasSaved, load, parse, save, type GearPreset, type Preset, type StatsData, type StoreData } from './store'
 import { listRevs, useSync, type Rev } from './sync'
 import Character from './tabs/Character'
 import Companions from './tabs/Companions'
@@ -186,6 +186,12 @@ export default function App() {
             })}>불러오기</FileButton>
             {sync.state.status !== 'off' && <Button variant="ghost" onClick={() => listRevs().then(setRevs)}>이전 판</Button>}
           </div>
+          {/* 입력 초기화: 지우기 전 지금 데이터를 파일로 받아 둠 (NAS는 이전 판으로도 되돌릴 수 있음) */}
+          <div><Button size="sm" variant="danger" onClick={() => {
+            if (!confirm(`입력한 내용을 모두 지우고 처음 상태로 돌릴까요?\n지우기 전에 지금 데이터를 파일로 받아 둘게요.${sync.state.status !== 'off' ? '\n다른 기기(NAS)에도 반영돼요. 이전 판에서 되돌릴 수 있어요.' : ''}`)) return
+            download(JSON.stringify(store, null, 1), `maple-idle-calc-초기화전-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.json`)
+            edited.current = true; sync.touch(); replaceAll(emptyStore()); setBackup(false)
+          }}>입력 초기화</Button></div>
           {revs && <div className="stack">
             {revs.length === 0 && <small className="hint">저장된 판이 없어요.</small>}
             {revs.slice(0, 30).map((r, i) => (
