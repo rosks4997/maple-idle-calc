@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import heroAbility from '../../data/hero-ability.json'
 import { analyzeAbility, thresholdPlans, type Outcome } from '../../engine/growth/ability'
 import { AB_GRADES, abGradeOpts, abilityGrade } from '../../state/grades'
@@ -41,11 +41,12 @@ export default function Ability({ store, update }: Props) {
   const { level, slots, honor } = { level: 1, slots: ABILITY_LINES, ...store.ability }
   const lines = preset.data.lines.slice(0, slots)
 
-  const m = (() => {
+  // 모달 열고 닫기(로컬 상태)마다 보스 시뮬을 다시 돌려 폰에서 1~2초 걸리던 것 → 저장 데이터가 바뀔 때만
+  const m = useMemo(() => {
     const { boss, hasStats, gainCode: worth } = bossWorth(store, undefined, undefined, undefined, undefined, { noMp: true })
     const outs = dist(level)
     return { boss, hasStats, worth, outs, a: analyzeAbility(outs, worth, lines) }
-  })()
+  }, [store, presetId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setLine = (i: number, l: AbilityLine | null) =>
     update(d => { findPreset<AbilityPreset>(d, 'ability', preset.id).data.lines[i] = l })

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import sf from '../../data/starforce.json'
-import { knownLevel, optionValues } from '../../engine/growth/gear'
+import { knownLevel, optionValues, restarValue } from '../../engine/growth/gear'
 import { boardsOf, findPreset, gearOf, gearSlot, isBaseGear, stash, type GearItem, type GearLine, type GearPreset, type GearSlot, type StoreData } from '../../state/store'
 import { Button, NumberInput, Select, TextInput, Thumb } from '../../app/ui'
 import GearCompare, { GearBox, GearCard } from './GearCompare'
@@ -58,8 +58,29 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
   // 끄는 동안은 이 화면만 갱신, 놓을 때 저장 (움직일 때마다 저장하면 앱 전체 재계산·워커 계산이 돌아 렉)
   const [drag, setDrag] = useState<number | null>(null)
   const star = drag ?? r.star ?? 0
-  const commitStar = () => { if (drag != null) { set(g => { g.star = drag }); setDrag(null) } }
+  // 주·부 옵션 값도 새 성에 맞춰 바꿈 (성 올릴 때마다 값을 다 다시 넣던 것). 성은 칸 공통이라 이 부위를 가진 모든 프리셋 장비에
+  const commitStar = () => {
+    if (drag == null) return
+    const from = r.star ?? 0, to = drag
+    update(d => {
+      ;(d.gear ??= {})[part] ??= {}
+      d.gear[part].star = to
+      for (const p of d.presets.gear) {
+        const g = (p.data as GearPreset)[part], gi = g?.item ? itemById.get(g.item) : undefined
+        if (!g?.level || !gi || from === to) continue
+        g.main = g.main?.map((v, i) => gi.main[i] ? restarValue(gi.main[i], g.level!, from, to, 'main', v) : v)
+        g.sub = g.sub?.map(l => {
+          const oid = l && [...gi.fixedSub, ...gi.randomSub].find(o => optStat(o) === l.stat)
+          return l && oid ? { ...l, value: restarValue(oid, g.level!, from, to, 'sub', l.value, l.ench) } : l
+        })
+      }
+    })
+    setDrag(null)
+  }
   const bonus = sf.bonuses[star]
+  // 끄는 동안 값도 새 성 기준으로 미리 보여줌 (성만 바뀌고 값은 옛 값이라 '밖' 경고가 떴다 사라지던 것)
+  const pv = (oid: number | undefined, slot: 'main' | 'sub', v: number, extra?: number) =>
+    drag != null && oid && e.level ? restarValue(oid, e.level, r.star ?? 0, drag, slot, v, extra) : v
   // 등급·티어가 바뀌면 일반 장비 우선. 주 옵션 구성이 달라지면 입력값 버림
   // 장비 바꾸기 (등급·티어·출처 공통). 주 옵션 구성이 다르면 버리고, 부 옵션은 새 장비 칸에 맞는 것만 남김
   const retarget = (next: Item | undefined) => setOwn(g => {
@@ -170,12 +191,12 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
       {it && <>
         <h3 className="sec-title">주 옵션 <small className="hint">게임 표시값</small></h3>
         {it.main.map((oid, i) => {
-          const stat = optStat(oid), s = step(oid, e.level, star, 'main', e.main?.[i] ?? 0)
+          const stat = optStat(oid), mv = pv(oid, 'main', e.main?.[i] ?? 0), s = step(oid, e.level, star, 'main', mv)
           return (
             <div key={stat}>
               <div className="opt-row">
                 <span>{label(stat)}</span>
-                <NumberInput value={e.main?.[i] ?? 0} min={0} aria-label={label(stat)}
+                <NumberInput value={mv} min={0} aria-label={label(stat)}
                   onValue={v => setItem(g => { const m = [...(g.main ?? [])]; m[i] = v; g.main = m })} />
                 {s.tag ?? <span />}
               </div>
@@ -190,7 +211,8 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
             const l = sub[i] ?? (fixed[i] ? { stat: fixed[i], value: 0 } : null)
             const ev = l ? ench(l.stat) : []
             const oid = l ? [...(it.fixedSub ?? []), ...it.randomSub].find(o => optStat(o) === l.stat) : undefined
-            const s = l ? step(oid, e.level, star, 'sub', l.value, l.ench) : {}
+            const sv = l ? pv(oid, 'sub', l.value, l.ench) : 0
+            const s = l ? step(oid, e.level, star, 'sub', sv, l.ench) : {}
             return (
               <div key={i}>
                 <div className="opt-row sub">
@@ -200,7 +222,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
                       {randomStats.map(k => <option key={k} value={k}>{label(k)}</option>)}
                     </Select>
                   )}
-                  <NumberInput value={l?.value ?? 0} min={0} step="any" disabled={!l} aria-label="수치"
+                  <NumberInput value={sv} min={0} step="any" disabled={!l} aria-label="수치"
                     onValue={v => l && setSub(i, { ...l, value: v })} />
                   <Select value={l?.ench ?? ''} disabled={!ev.length} aria-label="마법 부여"
                     onChange={e => l && setSub(i, { ...l, ench: e.target.value ? +e.target.value : undefined })}>

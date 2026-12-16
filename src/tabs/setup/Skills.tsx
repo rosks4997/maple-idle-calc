@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { DEFAULT_JOB, jobData } from '../../engine/sim/jobData'
 import { jobLevel } from '../../engine/sim/skillLevel'
 import PresetBar from '../../app/PresetBar'
@@ -66,7 +66,8 @@ export default function Skills({ store, update }: Props) {
     else s[i] = id == null ? null : { id, auto: s[i]?.auto ?? true }
   })
   const cur = slot != null ? slots[slot] : null
-  const bw = bossWorth(store)
+  // 모달 열고 닫기(로컬 상태)마다 보스 시뮬을 다시 돌려 폰에서 1~2초 걸리던 것 → 저장 데이터가 바뀔 때만
+  const bw = useMemo(() => bossWorth(store), [store])
 
   return (
     <>

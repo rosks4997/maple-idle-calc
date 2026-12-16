@@ -33,7 +33,8 @@ export default function Gear({ store, update, toScrolls }: Props) {
 
   const sel = PARTS.find(([k]) => k === open)
   const withPot = PARTS.filter(([k]) => gear[k]?.pot || gear[k]?.add)
-  const bw = bossWorth(store, undefined, undefined, undefined, undefined, { noMp: true }) // 재화 쓰는 화면: MP 부족 안 봄
+  // 모달 열고 닫기(로컬 상태)마다 보스 시뮬을 다시 돌려 폰에서 1~2초 걸리던 것 → 저장 데이터가 바뀔 때만
+  const bw = useMemo(() => bossWorth(store, undefined, undefined, undefined, undefined, { noMp: true }), [store]) // 재화 쓰는 화면: MP 부족 안 봄
   const hunt = store.settings.huntShare ?? 0.5 // 마법 부여·옵션 변환에서 일반 사냥 비중
   const lw = bw.gainCode
   // 큐브: 지금 잠재를 뺀 스탯에서 지금·새 잠재를 같은 기준으로 잼 (A04)
@@ -58,7 +59,7 @@ export default function Gear({ store, update, toScrolls }: Props) {
   const itemText = (e?: { item?: number; level?: number }) => { const i = e?.item ? itemById.get(e.item) : undefined; return i ? `${G.grades[i.grade]} ${G.tiers[i.tier - 1]} Lv${e?.level ?? '?'}` : '없음' }
   const verdict = (g: number) => g > 0.05 ? `+${g.toFixed(2)}% 이 장비가 좋아요` : g < -0.05 ? `${g.toFixed(2)}% 기본 장비가 좋아요` : '거의 차이 없음'
 
-  const cubes = (kind: 'pot' | 'add') => withPot.filter(([k]) => gear[k][kind]).map(([part, name]) => {
+  const cubesOf = (kind: 'pot' | 'add') => withPot.filter(([k]) => gear[k][kind]).map(([part, name]) => {
     const p = gear[part][kind]!
     const plw = potLw(p) // 지금 잠재를 뺀 기준 (A04)
     const cur = potSum(plw, p)
@@ -73,6 +74,9 @@ export default function Gear({ store, update, toScrolls }: Props) {
     const gain = Math.max(o.gain, upRoute?.gain ?? 0) // 순서 기준 'gain': 큐브 수와 상관없이 오르는 폭
     return { part, name, kind, grade: p.grade, cur, o, up: u?.next ? u : undefined, upRoute, eff, gain, dist: distOf(plw, part, p) }
   }).sort((a, b) => sortBy === 'low' ? a.cur - b.cur : sortBy === 'gain' ? b.gain - a.gain : b.eff - a.eff).map((c, rank) => ({ ...c, rank }))
+  // 큐브 전망도 무거워서 같은 이유로 메모 (부위 칸·큐브 결과 창을 열고 닫을 때 다시 안 셈)
+  const cubeMemo = useMemo(() => ({ pot: cubesOf('pot'), add: cubesOf('add') }), [store.gear, top, sortBy, bw]) // eslint-disable-line react-hooks/exhaustive-deps
+  const cubes = (kind: 'pot' | 'add') => cubeMemo[kind]
   // 가진 재료로 기억하기 계획 (메모리얼 1 + 큐브 1 = 1회). 재료를 안 넣으면 안 함
   const inv = store.settings.cubeInv ?? {}
   const setInv = (k: 'pot' | 'add' | 'memorial', v: number) => update(d => { (d.settings.cubeInv ??= {})[k] = Math.max(0, Math.round(v)) || undefined })

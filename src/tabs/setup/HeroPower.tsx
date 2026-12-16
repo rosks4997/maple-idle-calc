@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import heroPower from '../../data/hero-power.json'
 import { type StoreData } from '../../state/store'
 import { Card, NumberInput, ko } from '../../app/ui'
@@ -18,7 +19,8 @@ const gainText = (v: number) => v > 0.0005 ? `+${v.toFixed(v < 0.1 ? 3 : 2)}%` :
 export default function HeroPower({ store, update }: { store: StoreData; update: (fn: (d: StoreData) => void, label?: string) => void }) {
   const st = stageOf(store)
   const lv = store.ability?.hero ?? {}
-  const { gainCode, hasStats } = bossWorth(store, undefined, undefined, undefined, undefined, { noMp: true })
+  // 모달 열고 닫기(로컬 상태)마다 보스 시뮬을 다시 돌려 폰에서 1~2초 걸리던 것 → 저장 데이터가 바뀔 때만
+  const { gainCode, hasStats } = useMemo(() => bossWorth(store, undefined, undefined, undefined, undefined, { noMp: true }), [store])
   const worth = (stat: string, raw: number) => gainCode(stat, disp(stat, raw))
   const rows = st.slots.map(s => {
     const l = Math.min(lv[s.stat] ?? 0, s.maxLevel)

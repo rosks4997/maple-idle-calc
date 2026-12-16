@@ -19,6 +19,15 @@ export function optionRaw(optionId: number, level: number, step: number, star: n
   return base + Math.trunc(base * mult / 1000) + inscriptionRaw
 }
 
+/**
+ * 스타포스를 바꾸면 화면 값(성 보너스 포함)도 바뀜 → 이전 성에서 몇 단계였는지 찾아 새 성의 같은 단계 값으로.
+ * extra = 마법 부여처럼 성과 무관하게 더해진 값. 단계를 못 찾으면(잘못 넣은 값) 그대로 둠
+ */
+export function restarValue(optionId: number, level: number, from: number, to: number, slot: 'main' | 'sub', value: number, extra = 0): number {
+  const k = optionValues(optionId, level, from, slot).values.findIndex(v => Math.abs(v - (value - extra)) < 1e-6)
+  return k < 0 ? value : optionValues(optionId, level, to, slot).values[k] + extra
+}
+
 /** 이 레벨·성에서 나올 수 있는 표시값 (단계 1~N 순서). 화면 값이 몇 단계인지 맞춰 보는 용도 */
 export function optionValues(optionId: number, level: number, star: number, slot: 'main' | 'sub'): { stat: string; values: number[] } {
   const o = options[optionId]
