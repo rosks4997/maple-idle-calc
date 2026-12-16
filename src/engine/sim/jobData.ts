@@ -4,7 +4,7 @@ import buffDur from '../../data/buff-duration.json'
 
 export type Op = { Type: string; TargetType?: string; Values?: string[]; ValueLevelFactors?: number[]; DelayMs?: number; QueueDelayMs?: (string | number)[]; DistanceDelayMs?: number; DurationMs?: number; TickTimeMs?: number
   State?: string; AddStateCount?: string; Flag?: string; EnableCondition?: string; ParentOperationNo?: number; WatchOperationNo?: number; FireRatio?: string } | null
-export interface JDmg { op: number; coef: number | string; dot: boolean; hits: number; col: number | null; delay: number; queue: number[]; dist: number; ticks: number[]; flags: string[]; mastery: number | null; boss: number }
+export interface JDmg { op: number; coef: number | string; dot: boolean; hits: number; col: number | null; delay: number; queue: number[]; dist: number; ticks: number[]; flags: string[]; mastery: number | null; boss: number; toBoss?: boolean }
 export interface JSkill { name: string | null; step: number | null; req: number | null; type: string | null; trig: string | null; cond: string | null; chance: number | string; timer: (number | string)[] | null
   cool: number | null; dur: number | null; ticks: number[]; tickOps?: (number[] | null)[]; init: number | null; flags: string[]; src: number; mp: number; mpFixed: boolean; dmg: JDmg[]; attr: string | null; ops: Op[] }
 export interface JobData {
@@ -43,7 +43,7 @@ export const curve = (col: number | null, lv: number) => col == null ? 1000 : CU
 
 /** 연구한 마스터리 작업들 → 스킬 수정값. 키: 스킬 id 또는 `스킬:작업` */
 export function masteryMods(list: Op[][]) {
-  const m = { give: {} as Record<number, number>, giveOp: {} as Record<string, number>, hitsAdd: {} as Record<string, number>, bossAdd: {} as Record<number, number>, coolAdd: {} as Record<number, number>,
+  const m = { give: {} as Record<number, number>, giveOp: {} as Record<string, number>, hitsAdd: {} as Record<string, number>, bossAdd: {} as Record<number, number>, bossAddOp: {} as Record<string, number>, coolAdd: {} as Record<number, number>,
     coolMul: {} as Record<number, number>, durAdd: {} as Record<number, number>, durMul: {} as Record<number, number>, valAdd: {} as Record<string, number>,
     chanceAdd: {} as Record<number, number>, enabled: new Set<string>() }
   const add = <K extends string | number>(o: Record<K, number>, k: K, n: number) => { o[k] = (o[k] ?? 0) + n }
@@ -53,7 +53,8 @@ export function masteryMods(list: Op[][]) {
     if (o.Type === 'ModSkillStat' && key === 'GiveDamagePower1') { add(m.give, s, n); add(m.giveOp, `${s}:${op}`, n) } // give = 스킬 전체 합(바이퍼), giveOp = 작업별(0 = 전체)
     else if (o.Type === 'ModSkill' && key === 'Value' && idx === '2') add(m.hitsAdd, `${s}:${op}`, n)
     else if (o.Type === 'ModSkill' && key === 'Value') add(m.valAdd, `${s}:${op}:${idx}`, n)
-    else if (o.Type === 'ModSkill' && key === 'ModStatAddValue') add(m.bossAdd, s, n / 10)
+    // ModStatAddValue = 그 작업 ModStats에 더함 (0 = 전체 작업). bossAdd(스킬 합)는 바이퍼·지속 피해용, 작업별은 bossAddOp
+    else if (o.Type === 'ModSkill' && key === 'ModStatAddValue') { add(m.bossAdd, s, n / 10); add(m.bossAddOp, `${s}:${op}`, n / 10) }
     else if (o.Type === 'ModSkill' && key === 'SkillCoolTimeMs') add(m.coolAdd, s, n)
     else if (o.Type === 'ModSkillR' && key === 'SkillCoolTimeMs') m.coolMul[s] = (m.coolMul[s] ?? 1) * (1 + n / 1000)
     else if (o.Type === 'ModSkill' && key === 'DurationMs') add(m.durAdd, s, n)

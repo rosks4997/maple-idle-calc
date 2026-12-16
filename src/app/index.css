@@ -525,6 +525,13 @@ details[open] > .fold::after { transform: rotate(-135deg) translateY(-2px); }
 .pot-tag { display: inline-flex; gap: 4px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); font-size: .78rem; white-space: nowrap; }
 .pot-tag > b { color: var(--text); }
 .pot-tag.off { opacity: .5; } /* 보스 딜 무관 */
+.sync-acts { display: flex; gap: var(--sp-2); }
+.sync-acts > * { flex: 1; white-space: nowrap; }
+/* 장비 스타포스 별 (5개 묶음 3개씩 2줄, 게임처럼) */
+.stars { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 10px; }
+.stars > span { display: flex; }
+.stars button { padding: 0 1px; border: 0; background: none; font-size: 1.2rem; line-height: 1.1; color: var(--text-dim); opacity: .3; cursor: pointer; }
+.stars button.on { color: #f5b400; opacity: 1; }
 .sd { display: grid; gap: 10px; font-size: .85rem; }
 .sd-head { display: flex; align-items: center; gap: 10px; }
 .sd-head > div { display: grid; gap: 2px; min-width: 0; }

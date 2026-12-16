@@ -85,7 +85,7 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
   const has = (m: number) => inp.masteries.has(m)
   const learned = (id: number) => { const s = SK(id); return !!s && (s.req ?? 0) <= inp.charLevel }
   // 마스터리 + 배운 시작 패시브의 스킬 수정(ModSkill·ModSkillEnabled 등)
-  const { giveOp, hitsAdd, bossAdd, coolAdd, coolMul, durAdd, durMul, valAdd, chanceAdd, enabled } = masteryMods([
+  const { giveOp, hitsAdd, bossAdd, bossAddOp, coolAdd, coolMul, durAdd, durMul, valAdd, chanceAdd, enabled } = masteryMods([
     ...D.masteries.filter(m => has(m.id)).map(m => m.ops),
     ...Object.entries(D.skills).filter(([id, s]) => s.trig === 'OnStart' && s.type === 'PassiveSkill' && learned(+id)).map(([, s]) => s.ops)])
   const lvBuf: Iv[][] = [[], [], [], [], []] // 차수별 스킬 레벨 버프 (컴뱃 오더스)
@@ -358,12 +358,14 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
         if (when >= T) { if (!base && !dot) (tr.late ??= []).push([sid, when]); continue }
         // MaxHitCount(블러디 파킷 개수 × 3 등)는 대상 수 상한 → 단일 보스 타수엔 안 곱함 (B01, docs/job-sim-rules.md 3)
         const n = d.hits + (hitsAdd[`${sid}:${op}`] ?? 0)
+        // 마스터리 보뎀 추가는 이 작업의 보스 몬스터 데미지에만 (일반 몬스터 전용 작업 = 프리져 83021 등은 보스에 안 들어감, 작업별로 — Codex 1.19.0 0x74A5535·0x80064E0)
+        const bossOp = d.toBoss ? (bossAddOp[`${sid}:${op}`] ?? 0) + (bossAddOp[`${sid}:0`] ?? 0) : 0
         const raw = num(d.coef) ?? calc(String(d.coef), c) // 계수 식(#FlashSlash 등)은 그때 상태로
         const coef = Math.trunc(raw * F(d.col, lvOf(sid, c)) / 1000) / 10
         const ch = channels(sid, op, when)
         const g = (gv(sid, op) + (ch.GiveDamagePower1 ?? 0) / 1000) * (1 + (ch.GiveDamagePower2 ?? 0) / 1000) * (1 + (ch.GiveDamagePower3 ?? 0) / 1000) * (1 + (ch.FinalDamage ?? 0) / 1000)
         // 내 쪽 버프(최종뎀 등)는 피해가 들어가는 때 것 (c = when)
-        if (n > 0 && coef > 0) hits.push({ t: when, c: when, sid, pct: coef * n * g * fd * mulNow, base, boss: d.boss / 10 + (bossAdd[sid] ?? 0), dot })
+        if (n > 0 && coef > 0) hits.push({ t: when, c: when, sid, pct: coef * n * g * fd * mulNow, base, boss: d.boss / 10 + bossOp, dot })
         // 적중 발동은 적중 시각 순서로 (투사체 틱과 같은 큐): 늦은 공격이 먼저 발동해 이른 공격을 쿨로 막던 것 (A12).
         // 발동 깊이·투사체 배율 등 지금 맥락은 들고 감
         if (n > 0) { const ctx = [inProc, mulNow, dotNow, fireCount] as const; later(when, t => {
@@ -431,7 +433,8 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
     fire(id, t, r, false)
     trig = prev; inProc--
   }
-  const onAttack = passives.filter(p => p.s.trig === 'OnAttack'), onHitList = passives.filter(p => p.s.trig === 'OnHit')
+  // OnTryAttack(공격 시도)도 공격당 1번: 인페르노라이즈 154071(154072 보스 적중 시 추가 6타) 등. (미확인 가정) 피해 작업 시각에 평가 — 실제 이벤트 시각은 미확인 (docs/job-damage-share-four.md 플레임위자드)
+  const onAttack = passives.filter(p => p.s.trig === 'OnAttack' || p.s.trig === 'OnTryAttack'), onHitList = passives.filter(p => p.s.trig === 'OnHit')
   /** 공격 한 번(타수 n): OnAttack은 공격당 1번, OnHit은 맞은 타마다 */
   const hitTrigger = (t: number, x: Trig, n = 1) => {
     if (inProc > 3) return // 발동이 발동을 부르는 고리 방지
@@ -499,6 +502,8 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
   for (const m of D.masteries) if (has(m.id)) m.ops.forEach((o, i) => { if (o) reg(m.id, i, o, 0, T + 1) })
   for (const { id, s } of passives) {
     if (s.trig === 'OnStart' && heroRoots.has(id)) fire(id, 0, 1, false) // 마스터리 시작 효과는 위에서 등록
+    // 보스전 = 웨이브 시작: OnWaveStart 연계 (플레임위자드 153045 = 보스가 있고 정령이 없으면 여우 정령 켬). 0ms에 한 번 → 153048 100ms → 여우 상태 200ms (Codex 1.19.0 예약 순서 확인, docs/fox-feather-hp-mp.md. 첫 갱신이 0ms인지 100ms인지만 미확인 가정)
+    else if (s.trig === 'OnWaveStart' && roots.has(id)) fire(id, 0, 1, false)
     else if (s.trig === 'OnTimer' && roots.has(id)) timer(id, 0)
   }
 

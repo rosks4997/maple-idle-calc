@@ -28,7 +28,9 @@ for (const f of readdirSync('src/data').filter(f => f.endsWith('-combat.json')))
       // 피해 큐 [q0, q1]은 합치지 않음 (q1은 거리 계수), dist = DistanceDelayMs
       dmg: s.damage.map(d => ({ op: d.operationNo, coef: d.coefficientRawLv1, dot: d.damageFlag === 'Dot', hits: d.hits, col: d.levelFactorColumn,
         delay: d.delayMs, queue: d.queueDelayMs.map(Number), dist: d.distanceDelayMs ?? 0, ticks: d.castTicksMs ?? [], flags: d.flags, mastery: d.enabledByMasteryId,
-        boss: d.modStats.reduce((a, m) => a + (m.stat === 'AttackPowerToBoss' ? m.valueRaw : 0), 0) })),
+        boss: d.modStats.reduce((a, m) => a + (m.stat === 'AttackPowerToBoss' ? m.valueRaw : 0), 0),
+        // 마스터리 ModStatAddValue는 이 작업의 ModStats 종류에 더해짐 → 보스 쪽인지 알아야 함 (docs/job-damage-share-four.md 신궁)
+        toBoss: d.modStats.some(m => m.stat === 'AttackPowerToBoss') })),
       attr: r.AttrFlag ?? null, ops: r.Operations ?? [],
     }
   }

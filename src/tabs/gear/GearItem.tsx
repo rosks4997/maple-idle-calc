@@ -55,13 +55,10 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
   const r = gear[part] ?? {}
   const e = items[part] ?? {}
   const it = e.item ? itemById.get(e.item) : undefined
-  // 끄는 동안은 이 화면만 갱신, 놓을 때 저장 (움직일 때마다 저장하면 앱 전체 재계산·워커 계산이 돌아 렉)
-  const [drag, setDrag] = useState<number | null>(null)
-  const star = drag ?? r.star ?? 0
+  const star = r.star ?? 0
   // 주·부 옵션 값도 새 성에 맞춰 바꿈 (성 올릴 때마다 값을 다 다시 넣던 것). 성은 칸 공통이라 이 부위를 가진 모든 프리셋 장비에
-  const commitStar = () => {
-    if (drag == null) return
-    const from = r.star ?? 0, to = drag
+  const setStar = (to: number) => {
+    const from = star
     update(d => {
       ;(d.gear ??= {})[part] ??= {}
       d.gear[part].star = to
@@ -75,12 +72,8 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
         })
       }
     })
-    setDrag(null)
   }
   const bonus = sf.bonuses[star]
-  // 끄는 동안 값도 새 성 기준으로 미리 보여줌 (성만 바뀌고 값은 옛 값이라 '밖' 경고가 떴다 사라지던 것)
-  const pv = (oid: number | undefined, slot: 'main' | 'sub', v: number, extra?: number) =>
-    drag != null && oid && e.level ? restarValue(oid, e.level, r.star ?? 0, drag, slot, v, extra) : v
   // 등급·티어가 바뀌면 일반 장비 우선. 주 옵션 구성이 달라지면 입력값 버림
   // 장비 바꾸기 (등급·티어·출처 공통). 주 옵션 구성이 다르면 버리고, 부 옵션은 새 장비 칸에 맞는 것만 남김
   const retarget = (next: Item | undefined) => setOwn(g => {
@@ -180,9 +173,17 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
       )}
       <div className="row">
         <span className="hint" style={{ minWidth: '4.5em' }}>스타포스</span>
-        <input type="range" className="grow" min={0} max={sf.maxStar} value={star} aria-label="스타포스"
-          onChange={e => setDrag(+e.target.value)} onPointerUp={commitStar} onKeyUp={commitStar} onBlur={commitStar} />
-        <b style={{ minWidth: '3em', textAlign: 'right' }}>★{star}</b>
+        <b>★{star}</b>
+      </div>
+      {/* 게임처럼 별을 눌러 정함: 5개 묶음 3개씩 2줄. 지금 성을 다시 누르면 한 칸 내림 (0성으로 갈 길). 슬라이더는 끌 때 렉·경고 깜빡임이 있던 것 */}
+      <div className="stars" role="group" aria-label="스타포스">
+        {Array.from({ length: sf.maxStar / 5 }, (_, g) => <span key={g}>
+          {Array.from({ length: 5 }, (_, k) => {
+            const n = g * 5 + k + 1
+            return <button key={n} type="button" className={n <= star ? 'on' : undefined} aria-label={`${n}성`} aria-pressed={n === star}
+              onClick={() => setStar(n === star ? n - 1 : n)}>★</button>
+          })}
+        </span>)}
       </div>
       {star > 0 && <small className="hint">
         주 옵션 +{bonus.mainPct}%{bonus.subPct ? ` · 부 옵션 +${bonus.subPct}%` : ''}{bonus.finalDamagePct ? ` · 최종 데미지 +${bonus.finalDamagePct}%` : ''}
@@ -191,7 +192,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
       {it && <>
         <h3 className="sec-title">주 옵션 <small className="hint">게임 표시값</small></h3>
         {it.main.map((oid, i) => {
-          const stat = optStat(oid), mv = pv(oid, 'main', e.main?.[i] ?? 0), s = step(oid, e.level, star, 'main', mv)
+          const stat = optStat(oid), mv = e.main?.[i] ?? 0, s = step(oid, e.level, star, 'main', mv)
           return (
             <div key={stat}>
               <div className="opt-row">
@@ -211,7 +212,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
             const l = sub[i] ?? (fixed[i] ? { stat: fixed[i], value: 0 } : null)
             const ev = l ? ench(l.stat) : []
             const oid = l ? [...(it.fixedSub ?? []), ...it.randomSub].find(o => optStat(o) === l.stat) : undefined
-            const sv = l ? pv(oid, 'sub', l.value, l.ench) : 0
+            const sv = l?.value ?? 0
             const s = l ? step(oid, e.level, star, 'sub', sv, l.ench) : {}
             return (
               <div key={i}>

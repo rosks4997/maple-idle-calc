@@ -132,3 +132,17 @@ test('나이트워커: 연계 투사체 피해도 ReplaceBaseAttack이면 기공
   expect(r.groups.some(g => g.sid === 134011 && g.base)).toBe(true) // 퀸터플 스로우 연계
   expect(r.bySkill.find(b => b.name === '배트 커뮤니온 II 연계')?.dmg ?? 0).toBeGreaterThan(0)
 })
+
+test('마스터리 보뎀 추가는 그 작업이 보스용일 때만 · 플레임위자드 보스전 시작 여우 정령 → 인페르노라이즈 (docs/job-damage-share-four.md)', () => {
+  const run = (job: string, slots: number[]) => simulate({ job, stats: { ...DEFAULT_STATS, attack: 1e6, attackSpeed: 90 }, target: { defense: 0, evasion: 0, isBoss: true },
+    charLevel: 125, baseLevels: [60, 90, 120, 75], bonus: [0, 0, 0, 0], allBonus: 0, masteries: new Set(JOBS[job].masteries.filter(m => m.req <= 125).map(m => m.id)), slots, ccImmune: true })
+  // 프리져 83021 = 일반 몬스터 데미지 작업 → 80195의 +100%가 보스에 들어가면 안 됨
+  const m = run('marksman', [83020, 84010, 84020, 84040, 84030])
+  const fr = m.groups.filter(g => g.sid === 83021)
+  expect(fr.length).toBeGreaterThan(0)
+  for (const g of fr) expect(g.boss).toBe(0)
+  // 여우 정령이 켜져야 인페르노라이즈(154072)가 나가고, 보스면 OnTryAttack 154071 → 154074 추가타
+  const f = run('flame-wizard', [153020, 153030, 154010, 154020, 154070, 154040])
+  expect(f.groups.some(g => g.sid === 154072 && g.w > 0)).toBe(true)
+  expect(f.groups.some(g => g.sid === 154074 && g.w > 0)).toBe(true)
+})
