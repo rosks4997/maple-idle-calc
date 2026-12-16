@@ -92,7 +92,8 @@ export function applyPools(s: StatsData, base: Record<string, number>, cur: Reco
   for (const [key, flat, pct] of POOLS) {
     const v = power[key], df = sum(cur, flat) - sum(base, flat), r0 = sum(base, pct), r1 = sum(cur, pct)
     if (v == null || (!df && r0 === r1)) continue
-    power[key] = Math.round((v / (1 + r0 / 100) + df) * (1 + r1 / 100))
+    // 정보창은 소수점 이하 절사 (Codex 1.19.0, docs/fox-feather-hp-mp.md)
+    power[key] = Math.trunc((v / (1 + r0 / 100) + df) * (1 + r1 / 100))
   }
   return { ...s, power }
 }

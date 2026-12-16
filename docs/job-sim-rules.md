@@ -33,6 +33,10 @@ Windows 클라이언트 1.19.0 · 테이블 133 · 챕터 보스 및 허수아�
 |OnActiveSkill|해당 시전 1회|사용 조건 검사 후의 이벤트다.|
 |OnAttack|적중한 공격당 1회|동일 시전에서 별도 공격이 일어나면 각각 판정한다.|
 |OnHit|적중한 타격당 1회, 전부 맞으면 5회|한 틱의 5타와 서로 다른 5틱을 구분한다.|
+|OnTryAttack|공격당 1회 (시뮬은 OnAttack과 같이 피해 작업 시각에 판정)|플레임위자드 154071 = 154072 보스 적중 시 154074 ×3. 실제 이벤트 시각은 미확인 ([job-damage-share-four.md](job-damage-share-four.md))|
+|OnWaveStart|보스전 시작 시 1회 (예약이 0ms 틱 전에 들어와 첫 틱에 100ms 경과)|플레임위자드 153045 → 153048 0ms → 여우 상태 100ms, 자동 시전은 200ms부터 인식 ([fox-feather-hp-mp.md](fox-feather-hp-mp.md))|
+
+**마스터리 ModStatAddValue**는 대상 작업의 ModStats 종류에 더한다 (0x74A5535 → TryGetModPlusStat 0x8006600 → GetModStatTypes 0x80064E0). 일반 몬스터 작업(신궁 83021, 보우마스터 73031, 불독 53032, 썬콜 43031, 플레임위자드 154073)의 증가분은 보스에 넣지 않고, 작업 번호별로 더한다 (op0 = 전체). 앱 자료의 `toBoss`(scripts/slim-jobs.mjs)가 이 구분이다.
 
 [저장된 공식 전투 가이드 417~423행](official/01-전투시스템.md#L417)에서 발동 단위를 확인했다. GetDamageR.ProcessDamage 0x71A9960과 0x74ACE69~0x74ACE93의 타격 이벤트·인덱스 증가가 관련 경로다. OnAttack.CheckSkillTriggerFlag 0x746A060과 OnHit.CheckSkillTriggerFlag 0x746BFF0은 피해 Dot 0x400과 트리거 CanTriggerOnDot 0x40000을 검사한다. 추가·지속 피해는 기본 제외하고 예외 플래그가 있는 52020·53031·70275 등은 조건과 쿨을 다시 검사한다. SkillTriggerManager.TriggerSkill은 0x7468EA4에서 확률, 0x7468FCC에서 사용을 처리한다. 판정 횟수가 성공 횟수는 아니다.
 

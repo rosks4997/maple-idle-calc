@@ -502,8 +502,10 @@ export function jobHooks({ inp, T, tr, hits, ready, coolLen, rateAt }: Ctx): Hoo
   for (const m of D.masteries) if (has(m.id)) m.ops.forEach((o, i) => { if (o) reg(m.id, i, o, 0, T + 1) })
   for (const { id, s } of passives) {
     if (s.trig === 'OnStart' && heroRoots.has(id)) fire(id, 0, 1, false) // 마스터리 시작 효과는 위에서 등록
-    // 보스전 = 웨이브 시작: OnWaveStart 연계 (플레임위자드 153045 = 보스가 있고 정령이 없으면 여우 정령 켬). 0ms에 한 번 → 153048 100ms → 여우 상태 200ms (Codex 1.19.0 예약 순서 확인, docs/fox-feather-hp-mp.md. 첫 갱신이 0ms인지 100ms인지만 미확인 가정)
-    else if (s.trig === 'OnWaveStart' && roots.has(id)) fire(id, 0, 1, false)
+    // 보스전 = 웨이브 시작: OnWaveStart 연계 (플레임위자드 153045 = 보스가 있고 정령이 없으면 여우 정령 켬).
+    // 웨이브 예약은 0ms 틱 전에 들어와 첫 틱에 100ms가 지난 것으로 처리 → -100ms에 발동: 153048 0ms → 여우 상태 100ms (Codex 1.19.0, docs/fox-feather-hp-mp.md).
+    // ponytail: 자동 시전은 200ms부터 여우를 봄(같은 틱은 시전 판정이 먼저) — 100~200ms 사이 시전은 시뮬이 하나 일찍 바꿔 봄. 챕터별 최초 보스 인식 시점은 미확인
+    else if (s.trig === 'OnWaveStart' && roots.has(id)) fire(id, -100, 1, false)
     else if (s.trig === 'OnTimer' && roots.has(id)) timer(id, 0)
   }
 

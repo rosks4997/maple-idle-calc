@@ -9,5 +9,7 @@ describe('세팅 변경 반영: 최대 HP·MP', () => {
     const out = applyPools(s, { '잠재|MaxMpR': 10 }, { '잠재|MaxMpR': 20, '장비|MaxMp': 100, '잠재|MaxHpR': 5 })
     expect(out.power?.maxMp).toBe(1320)
     expect(out.power?.maxHp).toBeUndefined()
+    // 정보창은 절사: 1000 × 1.1055 = 1105.5 → 1105 (반올림이면 1106)
+    expect(applyPools({ ...DEFAULT_STATS, power: { maxMp: 1000 } }, {}, { '잠재|MaxMpR': 10.55 }).power?.maxMp).toBe(1105)
   })
 })
