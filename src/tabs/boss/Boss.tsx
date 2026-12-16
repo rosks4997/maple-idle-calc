@@ -5,12 +5,15 @@ import type { Plan } from '../../calc/optimize'
 import { calc, useCalc } from '../../calc/useCalc'
 import { jobLevel } from '../../engine/sim/skillLevel'
 import { needMul, SUMMON_LAG, verdict } from '../../calc/combo'
-import { GUILD } from '../../engine/growth/guild'
+import { GUILD, factor } from '../../engine/growth/guild'
+import CB from '../../data/content-bosses.json'
 import GuildPanel from './GuildPanel'
+import FieldPanel from './FieldPanel'
+import { FIELD_KEYS, HUNT_SIM_MS, fieldRef } from '../../engine/sim/field'
 import { activeId, findPreset, selectStats, relicsOffOf, SKILL_SLOTS, JUMP_MS, type SkillPreset, type StatsData, type StoreData } from '../../state/store'
 import { Bars, Button, Card, Check, Field, Fold, NumberInput, Select, Stat, ThumbRow, useIcons } from '../../app/ui'
 import { powerText } from '../../engine/growth/combatPower'
-import { bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
+import { CONTENT_GUILD, CONTENT_GUILD_NAME, bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
 import BossPattern from './BossPattern'
 import ComboCard from './ComboCard'
 import { DpsChart, Sequence, big, hpPct, luckText, pctOf } from './SimCharts'
@@ -21,8 +24,12 @@ interface Props { store: StoreData; update: (fn: (d: StoreData) => void, label?:
 
 // 콘텐츠별 시뮬. 지금은 챕터 보스만 (다른 콘텐츠는 제한시간·HP·대상만 바꿔 여기에 추가)
 // 길드 콘텐츠도 공유판에 (2026-12-15 사용자 결정: 바이퍼 외는 다른 화면처럼 '검증 전' 안내). 현상수배도 공유판에 (같은 날 사용자 결정)
-const CONTENTS: { id: 'chapter' | 'guildBoss' | 'wolf' | 'dummy'; name: string }[] = [{ id: 'chapter', name: '챕터 보스' }, { id: 'guildBoss', name: '길드 토벌전' },
-  { id: 'wolf', name: '길드 현상수배' }, { id: 'dummy', name: '허수아비' }]
+const CONTENTS: { id: 'chapter' | 'hunt' | 'rush' | 'guildBoss' | 'wolf' | 'world' | 'weapon' | 'enhance' | 'dummy'; name: string }[] = [{ id: 'chapter', name: '챕터 보스' }, { id: 'hunt', name: '챕터 사냥' }, { id: 'rush', name: '챕터 도전' }, { id: 'guildBoss', name: '길드 토벌전' },
+  { id: 'wolf', name: '길드 현상수배' }, { id: 'world', name: '월드보스' }, { id: 'weapon', name: '무기 던전' }, { id: 'enhance', name: '강화 던전' }, { id: 'dummy', name: '허수아비' }]
+// 보스 한 마리 콘텐츠: 단계별 HP·방어·회피·시간 (src/data/content-bosses.json ← content-monsters.json, Codex 정리 docs/monster-sim-119.md).
+// ponytail: 보스 패턴(월드보스 무적·방어 버프·다운 등)은 안 넣음 = 가만히 맞는 보스. 콘텐츠 전용 유물 효과(램프·맑은 샘물)도 아직
+type CRow = { hp: number; def: number; eva: number; timeMs: number; cc: boolean }
+const CONTENT_ROWS: Partial<Record<string, CRow[]>> = CB
 const slot = (i: number) => `${Math.floor(i / 6) + 1}-${i % 6 + 1}번`
 const moveTextOf = (name: (id: number) => string) => (m: Move) => m.kind === 'remove' ? `${name(m.a)} 빼기` : m.kind === 'add' ? `${name(m.a)} ${slot(m.to!)}에 넣기`
   : m.kind === 'replace' ? `${name(m.a)} → ${name(m.b!)}` : m.kind === 'swap' ? `${name(m.a)} ↔ ${name(m.b!)} 자리 바꾸기` : `${name(m.a)} ${slot(m.to!)}으로 옮기기`
@@ -54,7 +61,15 @@ export default function Boss({ store, update, goStats }: Props) {
   const guild = content === 'guildBoss' ? 'boss' as const : content === 'wolf' ? 'wolf' as const : undefined
   const wolfLv = store.settings.wolfLv ?? 1 // 설정에 둬서 프리셋을 바꿔 탭이 다시 열려도·새로 고쳐도 유지
   const setWolfLv = (v: number) => update(d => { d.settings.wolfLv = v })
-  const custom = isDummy ? dummy : guild ? { defense: 0, timeMs: GUILD[guild].timeMs, ccImmune: true, summonAt: GUILD[guild].firstReadyMs, guild, level: wolfLv } : undefined
+  const rows = CONTENT_ROWS[content], lv = Math.min(store.settings.contentLv?.[content] ?? 1, rows?.length ?? 1), row = rows?.[lv - 1]
+  const setLv = (v: number) => update(d => { (d.settings.contentLv ??= {})[content] = v })
+  // 챕터 사냥·도전: 단계 = 챕터-번호 목록 위치 (처음엔 진행 챕터 첫 단계). 고른 단계 첫 일반 몬스터를 대상으로 시뮬 (FieldPanel)
+  const field = content === 'hunt' || content === 'rush' ? content : undefined
+  const fLv = field ? store.settings.contentLv?.[field] ?? FIELD_KEYS[field].findIndex(k => k.startsWith(`${store.profile.chapter}-`)) + 1 : 0
+  const fRef = field ? fieldRef(field, FIELD_KEYS[field][Math.max(1, fLv) - 1]) : undefined
+  const custom = fRef ? { defense: fRef.def, evasion: fRef.eva, hp: 0, timeMs: field === 'hunt' ? HUNT_SIM_MS : fRef.timeMs, ccImmune: false, summonAt: 6000, mob: true, content: field === 'hunt' ? 'hunt' as const : undefined }
+    : row ? { defense: row.def, evasion: row.eva, hp: row.hp, timeMs: row.timeMs, ccImmune: row.cc, summonAt: 6000, content: content === 'world' ? 'world' as const : 'growth' as const }
+    : isDummy ? dummy : guild ? { defense: 0, timeMs: GUILD[guild].timeMs, ccImmune: true, summonAt: GUILD[guild].firstReadyMs, guild, level: wolfLv } : undefined
   const ck = JSON.stringify(custom)
   const job = store.profile.job ?? DEFAULT_JOB
   // 추천은 계산한 조건(보스·콘텐츠·유물 + 저장 데이터 전체)을 달고, 무엇이든 바뀌면 안 보임 (계산 중에 바뀐 것도).
@@ -107,9 +122,12 @@ export default function Boss({ store, update, goStats }: Props) {
 
   // 콘텐츠·스탯 프리셋 고르기: 빈 프리셋을 골라 시뮬이 없을 때도 보여야 다시 바꿀 수 있음
   const head = <>
-    <div className="seg" role="tablist">
-      {CONTENTS.map(c => <button key={c.id} role="tab" aria-selected={content === c.id} onClick={() => { setContent(c.id); setSummonPick(null) }}>{c.name}</button>)}
-    </div>
+    {/* 콘텐츠가 7개라 탭이면 글자가 두 줄로 깨짐 → 고르기 상자 */}
+    <Field label="콘텐츠">
+      <Select value={content} onChange={e => { setContent(e.target.value as ContentId); setSummonPick(null) }}>
+        {CONTENTS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+      </Select>
+    </Field>
     <div className="pc-hide"><Field label="스탯 프리셋 (이 콘텐츠에서 기억, 연결된 스킬·장비·유물도 같이)">
       <Select value={activeId(store, 'stats')} onChange={e => update(d => selectStats(d, e.target.value))}>
         {store.presets.stats.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -139,6 +157,10 @@ export default function Boss({ store, update, goStats }: Props) {
   const summonTimes = (sim.events.filter(e => e[1] === -1).map(e => `${Math.round(e[0] / 100) / 10}초`).join(' → ')) || `${(summonAt ?? 0) / 1000}초`
   const kt = vd?.kill != null ? Math.ceil(vd.kill) : null
   const clear = kt != null
+  // 단계별 클리어: 지금 시뮬 피해를 단계마다 방어·회피 배율과 제한 시간까지의 피해로 환산 (단계마다 다시 돌리지 않음, 길드 콘텐츠와 같은 근사)
+  // 시뮬한 시간보다 긴 단계(월드보스 1·2단계 37초 → 3단계부터 75초)는 시간 비례로 늘림 (ponytail: 긴 쿨 스킬 횟수 차이는 무시)
+  const upTo = (t: number): number => t > bw.timeMs ? upTo(bw.timeMs) * t / bw.timeMs : sim.hitLog.reduce((a, h) => h[0] < t ? a + h[1] : a, 0)
+  const bestLv = rows && row ? rows.reduce((b, r, i) => r.hp > 0 && sim.total * upTo(r.timeMs) / (upTo(row.timeMs) || 1) * factor(bw.stats, r.def, r.eva, bw.curve) / factor(bw.stats, row.def, row.eva, bw.curve) >= r.hp ? i + 1 : b, 0) : 0
 
   return (
     <div className="stack split">{/* PC: 왼쪽 보스·판정·수치, 오른쪽 추천 세팅 / 상세 분석 */}
@@ -155,12 +177,28 @@ export default function Boss({ store, update, goStats }: Props) {
             <Field label="시간 (초)"><NumberInput min={1} max={600} value={dummy.timeMs / 1000} onValue={v => setDummy({ ...dummy, timeMs: Math.min(600, Math.max(1, Math.round(v))) * 1000 })} /></Field>
             <Field label="방어력"><NumberInput min={0} value={dummy.defense} onValue={v => setDummy({ ...dummy, defense: Math.max(0, v) })} /></Field>
             <Check checked={dummy.ccImmune} onChange={v => setDummy({ ...dummy, ccImmune: v })}>CC 면역 (기절 안 걸림)</Check>
-          </div> : <>
-            <Field label="목표 보스 (홈·성장 추천과 같이 바뀜)">
+          </div> : field ? <FieldPanel bw={bw} kind={field} lv={Math.max(1, fLv)} setLv={setLv} /> : <>
+            {row && <div className="grid">{/* 이 콘텐츠 전용 길드 스킬 (스탯창엔 없음, 활성 스탯 프리셋에 저장). 레벨별 데미지 6/12/20%, 월드보스 최종뎀 1/2/3% */}
+              {CONTENT_GUILD[content === 'world' ? 'world' : 'growth'].map(k => <Field key={k} label={`길드 ${CONTENT_GUILD_NAME[k]} (Lv)`}>
+                <NumberInput min={0} max={3} value={sd.guild?.[k] ?? 0} onValue={v => update(d => {
+                  const s = findPreset<StatsData>(d, 'stats', activeId(d, 'stats')).data; (s.guild ??= {})[k] = Math.min(3, Math.max(0, Math.round(v)))
+                })} />
+              </Field>)}
+            </div>}
+            {rows ? <Field label="단계">
+              <Select value={lv} onChange={e => { setLv(+e.target.value); setPlan(null) }}>
+                {rows.map((r, i) => <option key={i} value={i + 1}>{i + 1}단계{r.hp ? '' : ' (무한 HP · 점수만)'}{i + 1 === bestLv ? ' · 클리어 가능 최고' : ''}</option>)}
+              </Select>
+            </Field> : <Field label="목표 보스 (홈·성장 추천과 같이 바뀜)">
               <Select value={stage} onChange={e => { setStage(e.target.value); setPlan(null) }}>
                 {bosses.bosses.map(b => <option key={b.stage} value={b.stage}>{b.stage}{b.stage === best ? ' · 클리어 가능 최고' : ''}</option>)}
               </Select>
-            </Field>
+            </Field>}
+            {row && !row.hp ? <div className="verdict">
+              <span>점수 (보스에 준 피해 그대로)</span>
+              <b>{Math.floor(sim.total).toLocaleString()}</b>
+              <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
+            </div> : <>
             {/* 판정: 대표 숫자 하나를 크게, 나머지는 줄 맞춘 보조 정보 */}
             <div className={busy ? 'verdict stale' : 'verdict'} data-ok={clear || undefined} aria-busy={busy}>
               <span>{clear ? '클리어 예상' : '실패 예상'}{busy && ' · 계산 중…'}</span>
@@ -187,8 +225,11 @@ export default function Boss({ store, update, goStats }: Props) {
               </div>
             </Fold>}
             {exErr && <div className="notice" role="alert">추가 계산 실패: {exErr} (새로고침해 보세요)</div>}
-            <small className="hint">지금 스탯으로 깰 수 있는 가장 높은 챕터 보스: <b className={exStale ? 'stale' : undefined}>{best ?? '없음'}{exStale && ' (다시 계산 중)'}</b>
-              {bw.bossEvents.length > 0 && <> · 이 보스: {bw.bossEvents.map(e => `${e.t / 1000}초 ${e.kind === 'shield' ? '보호막' : '회복'} ${Math.round(e.amt / bossHp * 100)}%`).join(' · ')}</>}</small>
+            {rows ? <small className="hint">지금 스탯으로 깰 수 있는 가장 높은 단계: <b>{bestLv ? `${bestLv}단계` : '없음'}</b> (이 단계 시뮬을 방어·회피·시간만 바꿔 환산)</small>
+            : <small className="hint">지금 스탯으로 깰 수 있는 가장 높은 챕터 보스: <b className={exStale ? 'stale' : undefined}>{best ?? '없음'}{exStale && ' (다시 계산 중)'}</b>
+              {bw.bossEvents.length > 0 && <> · 이 보스: {bw.bossEvents.map(e => `${e.t / 1000}초 ${e.kind === 'shield' ? '보호막' : '회복'} ${Math.round(e.amt / bossHp * 100)}%`).join(' · ')}</>}</small>}
+            {rows && <small className="hint">보스 패턴(무적·방어 버프·다운)과 콘텐츠 전용 유물(램프·맑은 샘물)은 아직 안 넣었어요 — 가만히 맞는 보스로 계산. 길드 스킬은 이 콘텐츠 전용 것으로 바꿔 계산</small>}
+            </>}
           </>}
         </div>
       </Card>

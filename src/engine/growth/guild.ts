@@ -17,7 +17,7 @@ export const NOBLESSE: [string, string, string][] = [
 ]
 
 /** 방어·회피에 따른 타격 배율 (expectedHit의 방어 보정 × 명중) */
-const factor = (s: Stats, def: number, eva: number, curve?: AvoidCurve) =>
+export const factor = (s: Stats, def: number, eva: number, curve?: AvoidCurve) =>
   5000 / (def * (1 - Math.min(s.piercePower / 100, 1)) + 6000) * (1 - avoidChance(s.accuracy, eva, curve))
 
 /** 피해 → 토벌전 점수 (BossScoreCalculator: 누적 경계 초과분을 역산해 다음 구간으로) */

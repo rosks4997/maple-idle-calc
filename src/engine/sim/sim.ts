@@ -60,12 +60,12 @@ export interface SimInput {
 export interface SimGroup { at?: number; sid: number; base: boolean; boss: number; pierce: number; status: boolean; atk: number; comp?: number; cc?: number; dmgX?: number; def?: number; cyc?: RelicFx['cycle']; tm?: [OptionKey, number][]; w: number }
 export interface SimResult { groups: SimGroup[]; casts: Record<number, number>; rate: number; total: number; bySkill: { sid: number; name: string; dmg: number; casts: number }[]; uptime: Record<string, number>; timeline: number[]
   /** 그래프·시퀀스용: 시전 [초 ms, 스킬], 초별 스킬별 딜, 버프·상대 디버프 구간 */
-  /** 타격마다 [ms, 피해, 동료면 소환 ms + 1 (내 타격 0)] (보호막·회복·길드 콘텐츠 계산용) */
-  hitLog: [number, number, number][]
+  /** 타격마다 [ms, 피해, 동료면 소환 ms + 1 (내 타격 0), 스킬 (동료 -1)] (보호막·회복·길드 콘텐츠·몬스터 여럿 계산용) */
+  hitLog: [number, number, number, number][]
   /** 70초 경계에 걸린 스킬 (표시용, 첫 위상): 마지막 타격이 끝 1초 안 = 여유, 버려진 타격 = late */
   edge?: { sid: number; at: number; late: boolean }[]
   /** simulateAvg: 위상별 hitLog (피해 안 나눔). 처치·무적처럼 비선형인 계산은 위상마다 따로 한 뒤 평균 (Codex 점검 ②) */
-  phaseLogs?: [number, number, number][][]
+  phaseLogs?: [number, number, number, number][][]
   /** 내 공격 빈도 (피해 작업 수 / ms, Dot 표시 제외): 유물 '공격 시' 확률 발동용 */
   atkPerMs: number
   events: [number, number][]; perSecond: Record<number, number[]>; bars: { name: string; debuff: boolean; spans: [number, number][] }[]
@@ -339,10 +339,10 @@ export function simulate(inp: SimInput): SimResult {
   const perW = new Map(groups.map((g, i) => [g, g.w ? per[i] / g.w : 0]))
   const timeline = Array<number>(Math.ceil(T / 1000)).fill(0)
   const perSecond: Record<number, number[]> = {}
-  const hitLog: [number, number, number][] = []
+  const hitLog: [number, number, number, number][] = []
   for (const [ht, g, w] of placed) {
     const d = w * perW.get(g)!, sec = Math.floor(ht / 1000)
-    hitLog.push([ht, d, g.sid === -1 ? (g.at ?? 0) + 1 : 0])
+    hitLog.push([ht, d, g.sid === -1 ? (g.at ?? 0) + 1 : 0, g.sid])
     timeline[sec] += d
     ;(perSecond[g.sid] ??= Array<number>(timeline.length).fill(0))[sec] += d
   }
@@ -387,7 +387,7 @@ export function simulateAvg(inp: SimInput, phases = [0, 250, 500, 750]): SimResu
     timeline: avg(rs.map(r => r.timeline)),
     perSecond: Object.fromEntries([...new Set(rs.flatMap(r => Object.keys(r.perSecond)))].map(k => [k, avg(rs.map(r => r.perSecond[+k] ?? []))])),
     phaseLogs: rs.map(r => r.hitLog),
-    hitLog: rs.flatMap(r => r.hitLog.map(([t, d, c]) => [t, d / n, c] as [number, number, number])).sort((a, b) => a[0] - b[0]),
+    hitLog: rs.flatMap(r => r.hitLog.map(([t, d, c, s]) => [t, d / n, c, s] as [number, number, number, number])).sort((a, b) => a[0] - b[0]),
     bySkill: r0.bySkill.map(b => ({ ...b, dmg: by.get(b.name) ?? 0 })).sort((a, b) => b.dmg - a.dmg),
   }
 }

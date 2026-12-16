@@ -26,6 +26,11 @@ const GUILD_NAME: Record<string, [string, 1 | -1]> = {
   'GuildMemberSkillTable:51': ['일반 사냥 데미지', -1], 'GuildMemberSkillTable:71': ['챕터 보스(시련) 데미지', 1],
 }
 type GRow = { table: string; id: number; level: number; statData: { Type: string; Value: number } }
+/** 성장 던전·월드보스 전용 길드 스킬 (스탯창엔 없음 → 그 콘텐츠에서 더함). docs/content-sim-119.md '콘텐츠별 효과' */
+// hunt = 챕터 사냥: 스탯창(일반 사냥) 값 그대로. 일반 도전은 챕터 보스처럼 시련으로 봄 (Trial_ 맵, IsTrial 여부 미확인 가정)
+export type ContentKind = 'world' | 'growth' | 'hunt'
+export const CONTENT_GUILD: Record<ContentKind, string[]> = { hunt: [], growth: ['GuildMemberSkillTable:31'], world: ['GuildMemberSkillTable:101', 'GuildMasterySkillTable:41'] }
+export const CONTENT_GUILD_NAME: Record<string, string> = { 'GuildMemberSkillTable:31': '성장 던전 데미지', 'GuildMemberSkillTable:101': '월드보스 최종 데미지', 'GuildMasterySkillTable:41': '월드보스 데미지 (마스터리)' }
 export const GUILD_OFF = Object.entries(GUILD_NAME).map(([key, [name, sign]]) => {
   const rows = (presetPower.guildConditionalRows as GRow[]).filter(r => `${r.table}:${r.id}` === key).sort((a, b) => a.level - b.level)
   return { key, name, sign, stat: rows[0]?.statData.Type ?? '', values: rows.map(r => r.statData.Value / 10) }
@@ -34,17 +39,24 @@ export const GUILD_OFF = Object.entries(GUILD_NAME).map(([key, [name, sign]]) =>
  * 스탯창(일반 사냥) 값 → 챕터 보스(시련) 실전 값: 길드 스킬 51 빼고 71 더함.
  * kind = 길드 콘텐츠: 51·노블레스 빼고 그 콘텐츠 전용 길드 스킬 더함 (71 없음)
  */
-export function withoutGuild<S extends StatsData>(s: S, kind?: GuildKind): S {
+export function withoutGuild<S extends StatsData>(s: S, kind?: GuildKind, content?: ContentKind): S {
+  if (content === 'hunt') return s
   let n: Stats = s
   const add = (stat: string, v: number, sign: number) => { const o = v > 0 && optionOf(stat, v, 0, 0); if (o) n = sign < 0 ? subOption(n, o[0], o[1]) : applyOption(n, o[0], o[1]) }
   for (const g of GUILD_OFF) {
-    if (kind && g.sign > 0) continue
+    if ((kind || content) && g.sign > 0) continue // 시련 데미지(71)는 챕터 보스에서만
     const lv = s.guild?.[g.key] ?? 0
     if (lv > 0) add(g.stat, g.values[Math.min(lv, g.values.length) - 1], g.sign)
   }
   if (kind) {
     for (const [key, , stat] of NOBLESSE) add(stat, s.guild?.[key] ?? 0, -1)
     for (const [key, , k, stat, raw] of GUILD_SKILLS) { const lv = s.guild?.[key] ?? 0; if (k === kind && lv > 0) add(stat, raw[Math.min(lv, raw.length) - 1] / 10, 1) }
+  }
+  // 성장 던전·월드보스: 일반 사냥(51)은 위에서 빠지고, 그 콘텐츠 전용 길드 스킬을 더함
+  for (const key of content ? CONTENT_GUILD[content] : []) {
+    const rows = (presetPower.guildConditionalRows as GRow[]).filter(r => `${r.table}:${r.id}` === key).sort((a, b) => a.level - b.level)
+    const lv = s.guild?.[key] ?? 0
+    if (lv > 0 && rows.length) add(rows[0].statData.Type, rows[Math.min(lv, rows.length) - 1].statData.Value / 10, 1)
   }
   return { ...s, ...n }
 }
@@ -82,6 +94,10 @@ export function powerOf(store: StoreData, sd: StatsData, relicPresetId = activeI
 }
 /** guild = 길드 콘텐츠 (방어·시간은 무시하고 콘텐츠 자료로) */
 export interface CustomTarget { defense: number; timeMs: number; ccImmune: boolean; summonAt: number; guild?: GuildKind; level?: number
+  /** 월드보스·성장 던전 (src/data/content-bosses.json): 회피·HP(0 = 무한, 피해만)·전용 길드 스킬 */
+  evasion?: number; hp?: number; content?: ContentKind
+  /** 일반 몬스터 (챕터 사냥·도전): 보스 피해 대신 일반 몬스터 피해 */
+  mob?: boolean
   /** 현상수배: 서브 1·2를 준비된 뒤 몇 ms 늦게 부를지 (combo.ts bestSubDelays) */
   subDelays?: number[] }
 /** 시전 시점이 바뀌는 옵션 (공속·쿨감·명중 → 발동 확률): 묶음 재계산 대신 다시 시뮬 (쿨감 1초가 0%로 나오던 것, Codex 점검 ①) */
@@ -99,15 +115,15 @@ export interface Override { relics?: string[]; main?: string | null; subs?: stri
 export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarget, relicPresetId?: string, summonAt?: number, ov?: Override) {
   const job = setupJob(store).job
   // 쿨감(스탯창 '스킬 재사용 대기시간 감소' 초·%)은 캐릭터 탭 추가 항목에 적음 → 시뮬 스탯으로
-  const raw0 = withoutGuild(findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data, custom?.guild)
+  const raw0 = withoutGuild(findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data, custom?.guild, custom?.content)
   const raw: StatsData = { ...raw0, coolSec: (raw0.coolSec ?? 0) + (raw0.power?.coolSec ?? 0), coolPct: stackDiminishing(raw0.power?.coolPct ?? 0, raw0.coolPct ?? 0, 100) } // 스탯창 쿨감 % 위에 토벌전 길드 쿨감을 체감 누적 (Codex 2차 ①)
   const boss = bosses.bosses.find(b => b.stage === (stage ?? targetStage(store))) ?? bosses.bosses[bosses.bosses.length - 1]
   // 길드: 첫 티어·1단계 방어·회피로 돌리고 단계별로는 engine/guild.ts가 환산
   const g0 = custom?.guild === 'boss' ? GUILD.boss.tiers[0] : custom?.guild === 'wolf' ? GUILD.wolf.levels[0] : null
-  const tgt = g0 ? { defense: g0[1], evasion: g0[2], isBoss: true } : custom ? { defense: custom.defense, evasion: 0, isBoss: true } : { defense: boss.defense, evasion: boss.evasion, isBoss: true }
+  const tgt = g0 ? { defense: g0[1], evasion: g0[2], isBoss: true } : custom ? { defense: custom.defense, evasion: custom.evasion ?? 0, isBoss: !custom.mob } : { defense: boss.defense, evasion: boss.evasion, isBoss: true }
   // 챕터 보스 제한시간·HP·CC 면역 (src/data/chapter-bosses.json, Codex 정리)
   const cb = custom?.guild ? { timeLimitMs: custom.guild === 'boss' ? GUILD.boss.timeMs + GUILD.boss.death.bonusMs * GUILD.boss.death.bonusDeaths : GUILD.wolf.timeMs, bossHp: 0, ccImmune: true }
-    : custom ? { timeLimitMs: custom.timeMs, bossHp: 0, ccImmune: custom.ccImmune }
+    : custom ? { timeLimitMs: custom.timeMs, bossHp: custom.hp ?? 0, ccImmune: custom.ccImmune }
     : (chapterBosses.stages as Record<string, { timeLimitMs: number; bossHp: number; ccImmune: boolean }>)[boss.stage]
   // 스탯 = 연결된 동료(+설정에 따라 연결된 유물)를 낀 스탯창. 다른 조합이면 낀 것의 몫을 빼고 새 것을 더함
   const inStats = statRelics(store, findPreset<StatsData>(store, 'stats', activeId(store, 'stats')).data, activeId(store, 'relic'))
@@ -280,7 +296,7 @@ export function bossWorth(store: StoreData, stage?: string, custom?: CustomTarge
     }
   }
   return { job, boss, tgt, curve, stats, relics, team, main, hasStats, gain, gainCode, gainCodeWithout, gainLines, sim, run, slots, bonus, cur, baseLevels, timeMs: cb?.timeLimitMs ?? 60000, bossHp: cb?.bossHp, guild: custom?.guild, stunAt, guildLevel: custom?.level ?? 1,
-    bossEvents: custom ? [] : fight.events, shieldMul: 1 + (relic.lava?.shield ?? 0) / 100, healCut: relic.healCut ?? [] }
+    bossEvents: custom ? [] : fight.events, shieldMul: 1 + (relic.lava?.shield ?? 0) / 100, healCut: relic.healCut ?? [], masteries }
 }
 
 export const equippedRelics = (store: StoreData, presetId: string) =>

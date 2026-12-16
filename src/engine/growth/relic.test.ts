@@ -38,6 +38,9 @@ test('길드 스킬: 일반 사냥(51) 빼고 챕터 보스 시련(71) 더함', 
   expect(withoutGuild({ ...s, guild: { [k(51)]: 3 } }).damage).toBeCloseTo(80)
   expect(withoutGuild({ ...s, guild: { [k(51)]: 3, [k(71)]: 2 } }).damage).toBeCloseTo(92)
   expect(withoutGuild(s).damage).toBe(100)
+  // 성장 던전: 51 빼고(시련 71도 없음) 31 더함 · 월드보스: 101(최종뎀) + 마스터리 41(데미지)
+  expect(withoutGuild({ ...s, guild: { [k(51)]: 3, [k(71)]: 2, 'GuildMemberSkillTable:31': 2 } }, undefined, 'growth').damage).toBeCloseTo(92)
+  expect(withoutGuild({ ...s, guild: { 'GuildMasterySkillTable:41': 1 } }, undefined, 'world').damage).toBeCloseTo(106)
 })
 
 test('보스 버프 구간·보호막 시각 (B06·B08·B11)', async () => {

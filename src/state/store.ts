@@ -71,6 +71,8 @@ export interface Settings {
   contentStats?: Record<string, string>
   /** 길드 현상수배 단계 (1부터) */
   wolfLv?: number
+  /** 보스 탭 월드보스·성장 던전 단계 (콘텐츠 id → 1부터) */
+  contentLv?: Record<string, number>
   /** 보스 탭 허수아비 입력 (방어력·시간·CC 면역·동료 소환) */
   dummy?: CustomTarget
   /** 레벨업 계산기 입력 */
