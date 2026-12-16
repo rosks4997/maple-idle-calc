@@ -13,5 +13,6 @@ test('판정 괄호(보스 탭·홈 공용): 깎은 비율 → 남은 HP, 클리
   const { luckText } = await import('./SimCharts')
   expect(luckText([0.85, 0.9])).toBe(' (10.0%~15.0%)')
   expect(luckText([1.5, 1.75])).toBe(' (250~500초)')
-  expect(luckText([0.95, 1.2])).toBe(' (운 따라 실패)')
+  expect(luckText([0.95, 1.94])).toBe(' (운 따라 실패 · HP 5.0% 남음 ~ 60초 클리어)')
+  expect(luckText([0.978, 1.9399])).toBe(' (운 따라 실패 · HP 2.2% 남음 ~ 61초 클리어)')
 })

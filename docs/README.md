@@ -15,6 +15,7 @@
 
 - [chapter-bosses.md](chapter-bosses.md) — 챕터 보스 50곳 제한시간·스킬·보호막·회복
 - [guild-content.md](guild-content.md) — 길드 토벌전·현상수배
+- [monster-sim-119.md](monster-sim-119.md), [multi-target-119.json](multi-target-119.json), [content-sim-119.md](content-sim-119.md) — 챕터 사냥·일반 도전·성장 던전·월드보스 스폰·몬스터 스탯, 16직업 스킬 범위·대상 수 (`src/engine/sim/field.ts`, 계산 방식은 calc-notes.md)
 - [companion-combat.md](companion-combat.md) — 메인 동료 소환·버프·디버프
 - [relic-combat.md](relic-combat.md) — 유물 장착 효과와 스탯 창
 - [combat-timing-handoff.md](combat-timing-handoff.md), [job-timing.json](job-timing.json) — 행동 시간·예약 지연·거리·투사체·동료 만료 타이밍 (16직업 공통 엔진)

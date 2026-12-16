@@ -16,7 +16,7 @@ import { powerText } from '../../engine/growth/combatPower'
 import { CONTENT_GUILD, CONTENT_GUILD_NAME, bossWorth, powerOf, targetStage, type CustomTarget } from '../../calc/worth'
 import BossPattern from './BossPattern'
 import ComboCard from './ComboCard'
-import { DpsChart, Sequence, big, hpPct, luckText, pctOf } from './SimCharts'
+import { DpsChart, Sequence, big, clearSeconds, hpPct, luckText, pctOf } from './SimCharts'
 import { activesOf } from '../setup/Skills'
 import { DEFAULT_JOB, MOVE_ONLY, VERIFIED, jobData } from '../../engine/sim/jobData'
 
@@ -138,7 +138,7 @@ export default function Boss({ store, update, goStats }: Props) {
     {goStats && <Button variant="primary" onClick={goStats}>스탯 입력하러 가기</Button>}</div></Card>
   const vd = verdict(bw)
   // score 단위 → 화면 (score: 클리어면 2 - 초/1000, 아니면 깎은 비율, 허수아비는 총 피해)
-  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${Math.ceil((2 - v) * 1000)}초 클리어` : `HP ${hpPct(1 - v)} 남음`
+  const spText = (v: number) => !bossHp && guild !== 'wolf' ? (guild ? `점수 ${Math.floor(v).toLocaleString()}` : big(v)) : v > 1 ? `${clearSeconds(v)}초 클리어` : `HP ${hpPct(1 - v)} 남음`
   const spRange = ([lo, hi]: readonly [number, number]) => {
     if (bossHp && hi <= 1) return `HP ${hpPct(1 - hi)} ~ ${hpPct(1 - lo)} 남음` // score는 깎은 비율 → 남은 HP로
     const [a, b] = lo > 1 ? [hi, lo] : [lo, hi] // 클리어 시간은 빠른 쪽부터
@@ -154,7 +154,10 @@ export default function Boss({ store, update, goStats }: Props) {
   const { power, real, shown } = powerOf(store, sd)
   const mpOn = !!sd.mp && !sd.mp.off
   // 실제 소환된 시각들 (현상수배는 메인 → 서브 1 → 서브 2)
-  const summonTimes = (sim.events.filter(e => e[1] === -1).map(e => `${Math.round(e[0] / 100) / 10}초`).join(' → ')) || `${(summonAt ?? 0) / 1000}초`
+  // 인게임은 제한 시간 타이머가 줄어드는 방식이라 남은 시간(타이머 표시)도 같이 (사용자 지정)
+  const timer = (ms: number) => { const r = Math.max(0, Math.round((bw.timeMs - ms) / 100)) / 10; return `${Math.floor(r / 60)}:${(r % 60).toFixed(1).padStart(4, '0')}` }
+  const atText = (ms: number) => `${Math.round(ms / 100) / 10}초 (타이머 ${timer(ms)})`
+  const summonTimes = (sim.events.filter(e => e[1] === -1).map(e => atText(e[0])).join(' → ')) || atText(summonAt ?? 0)
   const kt = vd?.kill != null ? Math.ceil(vd.kill) : null
   const clear = kt != null
   // 단계별 클리어: 지금 시뮬 피해를 단계마다 방어·회피 배율과 제한 시간까지의 피해로 환산 (단계마다 다시 돌리지 않음, 길드 콘텐츠와 같은 근사)
@@ -205,11 +208,11 @@ export default function Boss({ store, update, goStats }: Props) {
               <b>{clear ? `약 ${kt}초` : `HP ${hpPct(1 - (vd?.done ?? 0))} 남음`}{luckNote && <small className="hint">{luckNote}</small>}</b>
               <div className="summary-bar"><i style={{ width: `${Math.min(100, (vd?.done ?? 0) * 100)}%` }} /></div>
               <div className="kv"><span>제한 시간</span><span>{bw.timeMs / 1000}초</span></div>
+              {summonAt != null && <div className="kv"><span>동료 소환{summonPick == null ? ' (추천)' : ''}</span><b>{summonTimes}</b></div>}
               {clear ? <div className="kv"><span>딜 여유</span><b>{pctOf(sim.total / effHp - 1)}</b></div>
                 : <div className="kv"><span>딜 더 필요</span><b>+{pctOf(effHp / sim.total - 1)}</b></div>}
             </div>
-            <small className="hint">기준: {findPreset(store, 'stats', activeId(store, 'stats')).name} 스탯 · 스킬 {findPreset(store, 'skill', activeId(store, 'skill')).name} · MP {mpOn ? '반영' : '무한'}
-              {summonAt != null && <><br />동료 소환 {summonTimes}</>}</small>
+            <small className="hint">기준: {findPreset(store, 'stats', activeId(store, 'stats')).name} 스탯 · 스킬 {findPreset(store, 'skill', activeId(store, 'skill')).name} · MP {mpOn ? '반영' : '무한'}</small>
             {/* 크확 100% 이상이면 크리 운은 없음. 최소~최대 데미지 운은 수천 타 평균이라 무시 (ponytail: 계산 안 함) */}
             {/* 70초 경계에 걸린 긴 쿨 스킬: 실전에서 몇백 ms 밀리면 빠짐 (노틸러스 3회차, 2026-12-15 실측 13% ↔ 18%) */}
             {!!sim.edge?.length && <small className="notice">경계 · {sim.edge.map(e => `${sim.bySkill.find(b => b.sid === e.sid)?.name ?? name(e.sid)} ${e.late ? `${(e.at / 1000).toFixed(1)}초 도착 → 시간 초과로 빠짐` : `마지막 타격 ${(e.at / 1000).toFixed(1)}초 (여유 ${((bw.timeMs - e.at) / 1000).toFixed(1)}초)`}`).join(' · ')}</small>}
@@ -255,8 +258,8 @@ export default function Boss({ store, update, goStats }: Props) {
               <small className="hint">MP는 캐릭터 탭 'MP · 물약'에서 켜요 (지금 {mpOn ? '반영' : '무한으로 계산'}).</small>
               {bestAt != null && <Field label="동료 소환">
                 <Select value={summonPick ?? ''} onChange={e => setSummonPick(e.target.value ? +e.target.value : null)}>
-                  <option value="">추천 · {bestAt / 1000}초</option>
-                  {Array.from({ length: Math.floor((bw.timeMs - (custom?.summonAt ?? 6000)) / 2000) }, (_, i) => (custom?.summonAt ?? 6000) + SUMMON_LAG + i * 2000).map(t => <option key={t} value={t}>{t / 1000}초</option>)}
+                  <option value="">추천 · {atText(bestAt)}</option>
+                  {Array.from({ length: Math.floor((bw.timeMs - (custom?.summonAt ?? 6000)) / 2000) }, (_, i) => (custom?.summonAt ?? 6000) + SUMMON_LAG + i * 2000).map(t => <option key={t} value={t}>{atText(t)}</option>)}
                 </Select>
               </Field>}
               {ex?.subDelays && <small className="hint">현상수배 서브 동료: 준비되면(앞 동료 소환 35초 뒤) {ex.subDelays.map((d, i) => `서브 ${i + 1} ${d ? `${d / 1000}초 늦게` : '바로'}`).join(' · ')} 부르는 게 가장 좋아요</small>}

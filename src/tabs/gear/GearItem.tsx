@@ -158,7 +158,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
         <Select value={it?.tier ?? 1} disabled={!it} aria-label="티어" onChange={e => it && pick(it.grade, +e.target.value)}>
           {G.tiers.map((t, i) => (!it || G.items.some(x => fits(x, part) && x.grade === it.grade && x.tier === i + 1)) && <option key={t} value={i + 1}>{t}</option>)}
         </Select>
-        <NumberInput value={e.level ?? 0} min={0} aria-label="장비 레벨" placeholder="레벨" onValue={v => setItem(g => { g.level = v })} />
+        <NumberInput lazy value={e.level ?? 0} min={0} aria-label="장비 레벨" placeholder="레벨" onValue={v => setItem(g => { g.level = v })} />
       </div>
       {special.length > 0 && (
         <Select value={it && it.source !== '일반' ? it.id : ''} aria-label="레이드·특수 장비" onChange={ev => ev.target.value && retarget(itemById.get(+ev.target.value))}>
@@ -197,7 +197,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
             <div key={stat}>
               <div className="opt-row">
                 <span>{label(stat)}</span>
-                <NumberInput value={mv} min={0} aria-label={label(stat)}
+                <NumberInput lazy value={mv} min={0} aria-label={label(stat)}
                   onValue={v => setItem(g => { const m = [...(g.main ?? [])]; m[i] = v; g.main = m })} />
                 {s.tag ?? <span />}
               </div>
@@ -223,7 +223,7 @@ export default function ItemDetail({ store, update, presetId, part, name, img, c
                       {randomStats.map(k => <option key={k} value={k}>{label(k)}</option>)}
                     </Select>
                   )}
-                  <NumberInput value={sv} min={0} step="any" disabled={!l} aria-label="수치"
+                  <NumberInput lazy value={sv} min={0} step="any" disabled={!l} aria-label="수치"
                     onValue={v => l && setSub(i, { ...l, value: v })} />
                   <Select value={l?.ench ?? ''} disabled={!ev.length} aria-label="마법 부여"
                     onChange={e => l && setSub(i, { ...l, ench: e.target.value ? +e.target.value : undefined })}>

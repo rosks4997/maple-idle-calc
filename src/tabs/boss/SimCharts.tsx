@@ -90,7 +90,11 @@ export function Sequence({ sim, name, base }: { sim: SimResult; name: (sid: numb
 /** 비율 표시: 1 미만은 %, 100 이상은 배 */
 /** 남은 HP: 소수 한 자리 (사용자 지정) */
 export const hpPct = (r: number) => `${(r * 100).toFixed(1)}%`
-/** 판정 옆 괄호: 운 범위 [lo, hi] (점수: 1 미만 = 깎은 비율, 1 넘으면 2 - 클리어초/1000). 보스 탭·홈 공용 */
+// 점수를 밀리초로 복원한 뒤 올림해야 60초가 부동소수점 오차로 61초가 되지 않는다.
+export const clearSeconds = (score: number) => Math.ceil(Math.round((2 - score) * 1e6) / 1000)
+/** 보스 탭과 홈에서 성공·실패가 섞이면 남은 HP와 클리어 시간을 함께 표시한다. */
 export const luckText = ([lo, hi]: readonly [number, number]) =>
-  lo > 1 ? ` (${Math.ceil((2 - hi) * 1000)}~${Math.ceil((2 - lo) * 1000)}초)` : hi > 1 ? ' (운 따라 실패)' : ` (${hpPct(1 - hi)}~${hpPct(1 - lo)})`
+  lo > 1 ? ` (${clearSeconds(hi)}~${clearSeconds(lo)}초)`
+    : hi > 1 ? ` (운 따라 실패 · HP ${hpPct(1 - lo)} 남음 ~ ${clearSeconds(hi)}초 클리어)`
+      : ` (${hpPct(1 - hi)}~${hpPct(1 - lo)})`
 export const pctOf = (r: number) => r >= 100 ? `${Math.round(r).toLocaleString()}배` : `${(r * 100).toFixed(r < 0.1 ? 1 : 0)}%`

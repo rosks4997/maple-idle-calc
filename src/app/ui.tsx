@@ -72,13 +72,15 @@ export function readNum(v: unknown, money = false): number | null {
  * 숫자 칸: 고치는 동안엔 친 글자 그대로 (지우거나 "1." "-" 중간 상태에서 0으로 안 바뀜), 읽히는 값이면 바로 반영.
  * "1,234" "23.5%" "1억 2500만" 붙여넣기 OK. 칸을 떠날 때 min·max 안으로.
  */
-export function NumberInput({ value, onValue, min, max, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'min' | 'max'> & { value: number; onValue: (v: number) => void; min?: number; max?: number }) {
+/** lazy: 칸을 벗어나거나 Enter일 때만 반영 (한 글자마다 저장 → 무거운 계산이 다시 돌아 입력이 끊기는 화면용) */
+export function NumberInput({ value, onValue, min, max, lazy, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'min' | 'max'> & { value: number; onValue: (v: number) => void; min?: number; max?: number; lazy?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null)
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n))
   return <input className="input" type="text" inputMode="decimal" autoComplete="off" value={draft ?? String(value ?? 0)}
     onFocus={e => { setDraft(String(value ?? 0)); e.target.select() }}
-    onChange={e => { setDraft(e.target.value); const n = readNum(e.target.value); if (n != null && n === clamp(n)) onValue(n) }}
-    onBlur={() => { const n = readNum(draft); const c = clamp(n ?? 0); if (n == null || c !== n) onValue(c); setDraft(null) }}
+    onChange={e => { setDraft(e.target.value); const n = readNum(e.target.value); if (!lazy && n != null && n === clamp(n)) onValue(n) }}
+    onKeyDown={e => { if (lazy && e.key === 'Enter') e.currentTarget.blur() }}
+    onBlur={() => { const n = readNum(draft); const c = clamp(n ?? 0); if (n == null || c !== n || (lazy && c !== value)) onValue(c); setDraft(null) }}
     {...rest} />
 }
 
