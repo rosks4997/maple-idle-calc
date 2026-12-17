@@ -249,7 +249,7 @@ export default function Boss({ store, update, goStats }: Props) {
             <div className="kv"><span>뻥 비율</span><b>{real ? `×${(power / real).toFixed(2)}` : '—'}</b></div>
           </div>
           {sim.mp && <small className={sim.mp.short != null ? 'notice' : 'hint'}>
-            MP {sim.mp.short != null ? <>부족 · <b>{(sim.mp.short / 1000).toFixed(1)}초</b>부터{sim.mp.waitMs ? ` · 기본 공격 못 하고 기다림 ${(sim.mp.waitMs / 1000).toFixed(1)}초` : ''}</> : `충분 · 최저 ${Math.round(sim.mp.min).toLocaleString()}`}
+            MP {sim.mp.short != null ? <>부족 · <b>{atText(sim.mp.short)}</b>부터{sim.mp.waitMs ? ` · 기본 공격 못 하고 기다림 ${(sim.mp.waitMs / 1000).toFixed(1)}초` : ''}</> : `충분 · 최저 ${Math.round(sim.mp.min).toLocaleString()}`}
             {' '}· 물약 {sim.mp.potions}회{mpGain && <> · MP 무한이면 {mpGain.free >= 0.01 ? `+${mpGain.free.toFixed(2)}%` : '차이 없음'}{mpGain.up != null && ` · 물약 다음 레벨이면 ${mpGain.up >= 0.01 ? `+${mpGain.up.toFixed(2)}%` : '차이 없음'}`}{mpGain.needMax && <> · <b>최대 MP {mpGain.needMax.toLocaleString()}이면 부족 없음</b></>}{mpGain.auto && <> · <b>자동 사용 {mpGain.auto.a}% 미만으로 바꾸면 +{mpGain.auto.g.toFixed(2)}%</b></>}</>}
           </small>}
           <small className="hint">실투력 = 전투력에서 HP·방어 등 딜과 무관한 항목을 뺀 값</small>
